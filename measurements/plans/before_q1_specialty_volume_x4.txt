@@ -1,0 +1,31 @@
+﻿                                                                   QUERY PLAN                                                                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ Incremental Sort  (cost=85349.75..95184.96 rows=26280 width=52) (actual time=1867.421..2700.931 rows=864 loops=1)
+   Sort Key: s.specialty_name, (((date_trunc('month'::text, (e.admission_date)::timestamp with time zone)))::date), e.visit_type
+   Presorted Key: s.specialty_name
+   Full-sort Groups: 12  Sort Method: quicksort  Average Memory: 30kB  Peak Memory: 30kB
+   Pre-sorted Groups: 12  Sort Method: quicksort  Average Memory: 30kB  Peak Memory: 30kB
+   Buffers: shared hit=13 read=6096, temp read=3617 written=3629
+   ->  GroupAggregate  (cost=84485.53..93398.11 rows=26280 width=52) (actual time=1826.567..2699.890 rows=864 loops=1)
+         Group Key: s.specialty_name, (date_trunc('month'::text, (e.admission_date)::timestamp with time zone)), e.visit_type
+         Buffers: shared hit=7 read=6096, temp read=3617 written=3629
+         ->  Sort  (cost=84485.53..85872.41 rows=554752 width=40) (actual time=1826.244..2513.854 rows=554752 loops=1)
+               Sort Key: s.specialty_name, (date_trunc('month'::text, (e.admission_date)::timestamp with time zone)), e.visit_type, e.patient_id
+               Sort Method: external merge  Disk: 28936kB
+               Buffers: shared hit=7 read=6096, temp read=3617 written=3629
+               ->  Hash Join  (cost=1.27..16389.07 rows=554752 width=40) (actual time=0.776..404.076 rows=554752 loops=1)
+                     Hash Cond: (e.specialty_id = s.specialty_id)
+                     Buffers: shared hit=1 read=6096
+                     ->  Seq Scan on encounters e  (cost=0.00..11643.52 rows=554752 width=22) (actual time=0.719..105.179 rows=554752 loops=1)
+                           Buffers: shared read=6096
+                     ->  Hash  (cost=1.12..1.12 rows=12 width=18) (actual time=0.019..0.020 rows=12 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                           Buffers: shared hit=1
+                           ->  Seq Scan on specialties s  (cost=0.00..1.12 rows=12 width=18) (actual time=0.007..0.009 rows=12 loops=1)
+                                 Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=124 read=25
+ Planning Time: 8.504 ms
+ Execution Time: 2704.713 ms
+(27 rows)
+

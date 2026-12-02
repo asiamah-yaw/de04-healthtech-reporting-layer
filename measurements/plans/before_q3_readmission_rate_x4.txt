@@ -1,0 +1,27 @@
+﻿                                                                                     QUERY PLAN                                                                                      
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=20525140734.91..20525140734.94 rows=12 width=62)
+   Sort Key: (round(((100.0 * (count(*) FILTER (WHERE (SubPlan 2)))::numeric) / (count(*))::numeric), 2)) DESC
+   ->  GroupAggregate  (cost=36234.48..20525140734.70 rows=12 width=62)
+         Group Key: s.specialty_name
+         ->  Gather Merge  (cost=36234.48..100571.03 rows=552404 width=26)
+               Workers Planned: 2
+               ->  Sort  (cost=35234.46..35809.88 rows=230168 width=26)
+                     Sort Key: s.specialty_name
+                     ->  Hash Join  (cost=1.27..9226.32 rows=230168 width=26)
+                           Hash Cond: (e.specialty_id = s.specialty_id)
+                           ->  Parallel Seq Scan on encounters e  (cost=0.00..8407.47 rows=230168 width=16)
+                                 Filter: (discharge_date IS NOT NULL)
+                           ->  Hash  (cost=1.12..1.12 rows=12 width=18)
+                                 ->  Seq Scan on specialties s  (cost=0.00..1.12 rows=12 width=18)
+         SubPlan 1
+           ->  Seq Scan on encounters nxt  (cost=0.00..18577.92 rows=1 width=0)
+                 Filter: ((encounter_id <> e.encounter_id) AND (admission_date >= e.discharge_date) AND (patient_id = e.patient_id) AND (admission_date <= (e.discharge_date + 30)))
+         SubPlan 2
+           ->  Seq Scan on encounters nxt_1  (cost=0.00..18577.92 rows=1 width=0)
+                 Filter: ((encounter_id <> e.encounter_id) AND (admission_date >= e.discharge_date) AND (patient_id = e.patient_id) AND (admission_date <= (e.discharge_date + 30)))
+ JIT:
+   Functions: 28
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+(23 rows)
+
