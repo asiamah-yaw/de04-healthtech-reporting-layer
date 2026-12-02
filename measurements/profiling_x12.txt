@@ -1,0 +1,243 @@
+﻿SET
+== P01 Row counts and data window
+ encounters | patients | providers | billing_rows | first_admission | last_admission 
+------------+----------+-----------+--------------+-----------------+----------------
+    1664256 |    40520 |       318 |      1639344 | 2024-09-01      | 2026-08-31
+
+== P02 Orphan references (no foreign keys, so nothing stops these)
+           check_name           | rows 
+--------------------------------+------
+ provider -> missing specialty  |    0
+ provider -> missing department |    0
+ encounter -> missing specialty |    0
+ encounter -> missing patient   | 1140
+ encounter -> missing provider  | 2880
+ procedure -> missing encounter |    0
+ bill -> missing encounter      | 3732
+ diagnosis -> missing encounter |    0
+
+== P03 Revenue lost when bills cannot reach a specialty (orphan bills)
+ orphan_bills | orphan_charge | pct_of_all_charges 
+--------------+---------------+--------------------
+         3732 |    7634130.72 |              0.240
+
+== P04 encounters.department_id by month (system upgrade boundary)
+   month    | encounters | with_department | pct_filled 
+------------+------------+-----------------+------------
+ 2024-09-01 |      66276 |               0 |        0.0
+ 2024-10-01 |      69996 |               0 |        0.0
+ 2024-11-01 |      67488 |               0 |        0.0
+ 2024-12-01 |      71940 |               0 |        0.0
+ 2025-01-01 |      71160 |               0 |        0.0
+ 2025-02-01 |      63816 |               0 |        0.0
+ 2025-03-01 |      70044 |               0 |        0.0
+ 2025-04-01 |      69708 |               0 |        0.0
+ 2025-05-01 |      70164 |               0 |        0.0
+ 2025-06-01 |      68616 |               0 |        0.0
+ 2025-07-01 |      70104 |           70104 |      100.0
+ 2025-08-01 |      69540 |           69540 |      100.0
+ 2025-09-01 |      67176 |           67176 |      100.0
+ 2025-10-01 |      71928 |           71928 |      100.0
+ 2025-11-01 |      69060 |           69060 |      100.0
+ 2025-12-01 |      70728 |           70728 |      100.0
+ 2026-01-01 |      71016 |           71016 |      100.0
+ 2026-02-01 |      63432 |           63432 |      100.0
+ 2026-03-01 |      71148 |           71148 |      100.0
+ 2026-04-01 |      68508 |           68508 |      100.0
+ 2026-05-01 |      72660 |           72660 |      100.0
+ 2026-06-01 |      68520 |           68520 |      100.0
+ 2026-07-01 |      71268 |           71268 |      100.0
+ 2026-08-01 |      69960 |           69960 |      100.0
+
+== P05 Specialty stored twice: encounter copy vs provider record
+ encounters_with_known_provider | specialty_disagrees | pct  
+--------------------------------+---------------------+------
+                        1661376 |               16764 | 1.01
+
+== P05b Where the disagreements fall (top pairs)
+        on_encounter        |   on_provider    | encounters 
+----------------------------+------------------+------------
+ Neurology                  | Oncology         |        252
+ Oncology                   | General Medicine |        240
+ Obstetrics and Gynaecology | Orthopaedics     |        240
+ Psychiatry                 | Oncology         |        228
+ Cardiology                 | Paediatrics      |        228
+ Psychiatry                 | General Medicine |        228
+ Obstetrics and Gynaecology | Paediatrics      |        204
+ Paediatrics                | Pulmonology      |        204
+ Emergency Medicine         | Paediatrics      |        204
+ Obstetrics and Gynaecology | General Medicine |        204
+
+== P05c Is the disagreement clustered in time or on a few providers?
+ providers_involved | first_seen | last_seen  
+--------------------+------------+------------
+                314 | 2024-09-01 | 2026-08-31
+
+== P06 Dates: missing, reversed, same-day, future
+ visit_type | encounters | never_discharged | discharge_before_admission | same_day | after_extract 
+------------+------------+------------------+----------------------------+----------+---------------
+ emergency  |     342504 |             1380 |                        444 |    63144 |             0
+ inpatient  |     353640 |             5400 |                        492 |    61800 |             0
+ outpatient |     968112 |                0 |                       1224 |   966888 |             0
+
+== P07 Discharge disposition by visit type (death, planned returns, transfers)
+ visit_type | discharge_disposition | encounters 
+------------+-----------------------+------------
+ emergency  | home                  |     267432
+ emergency  | home_health           |      24612
+ emergency  | transferred           |      20544
+ emergency  | against_advice        |      13056
+ emergency  | planned_readmission   |      10032
+ emergency  | expired               |       6828
+ inpatient  | home                  |     268284
+ inpatient  | home_health           |      22896
+ inpatient  | planned_readmission   |      21048
+ inpatient  | transferred           |      20700
+ inpatient  | against_advice        |      13572
+ inpatient  | expired               |       7140
+ outpatient | home                  |     760896
+ outpatient | home_health           |      66684
+ outpatient | transferred           |      57228
+ outpatient | against_advice        |      36540
+ outpatient | planned_readmission   |      28452
+ outpatient | expired               |      18312
+
+== P08 Bills per encounter (one encounter is not always one bill)
+ bills_per_encounter | encounters 
+---------------------+------------
+                   0 |      33672
+                   1 |    1625556
+                   2 |       5028
+
+== P08b Encounters with 2 bills: true duplicates or separate charges?
+ encounters_with_2plus_bills | identical_amount | identical_bill_date 
+-----------------------------+------------------+---------------------
+                        5052 |             5040 |                5040
+
+== P09 Negative, zero and odd charges
+ negative_charges | negative_total | zero_charges | paid_more_than_charged | null_charges 
+------------------+----------------+--------------+------------------------+--------------
+             1692 |    -3575775.60 |            0 |                   5232 |            0
+
+== P09b Negative charges: do they look like refunds of an earlier bill?
+ payment_status |    payer_type     | negative_rows | has_positive_bill_same_encounter 
+----------------+-------------------+---------------+----------------------------------
+ paid           | NHIS              |           396 |                                0
+ partially_paid | NHIS              |           240 |                                0
+ outstanding    | NHIS              |           144 |                                0
+ paid           | corporate         |           132 |                                0
+ paid           | private_insurance |           108 |                                0
+ partially_paid | corporate         |            96 |                                0
+ paid           | self_pay          |            96 |                                0
+ written_off    | self_pay          |            84 |                                0
+ written_off    | corporate         |            72 |                                0
+ written_off    | NHIS              |            72 |                                0
+ outstanding    | private_insurance |            60 |                                0
+ outstanding    | corporate         |            48 |                                0
+ partially_paid | private_insurance |            48 |                                0
+ partially_paid | self_pay          |            48 |                                0
+ written_off    | private_insurance |            36 |                                0
+ outstanding    | self_pay          |            12 |                                0
+
+== P10 Bill date relative to the encounter
+ billed_before_admission | billed_in_different_month 
+-------------------------+---------------------------
+                       0 |                         0
+
+== P11 patients.sex coding
+ sex_value | patients 
+-----------+----------
+ F         |     6713
+ M         |     6557
+ f         |     3511
+ m         |     3467
+ Female    |     3431
+ U         |     3403
+ 1         |     3375
+ (blank)   |     3372
+ Male      |     3354
+ 2         |     3337
+
+== P12 Possible duplicate patients (same first name, last name and date of birth)
+ duplicate_groups | patient_rows_involved 
+------------------+-----------------------
+              240 |                   481
+
+== P12b Are duplicates likely the same person? (same city, different registration date)
+ groups_same_city | groups 
+------------------+--------
+              207 |    240
+
+== P13 Patient dates that cannot be true
+ born_after_registration | born_in_future | born_before_1900 
+-------------------------+----------------+------------------
+                    1645 |             24 |               70
+
+== P14 ICD-10 codes written more than one way
+ normalised_code |     spellings      |  rows  
+-----------------+--------------------+--------
+ C50911          | C50.911 | C50911   | 161976
+ R079            | R07.9 | R079       | 154320
+ I509            | I50.9 | I509       | 154128
+ N183            | N18.3 | N183       | 153900
+ B509            | B50.9 | B509       | 153312
+ S72001A         | S72.001A | S72001A | 153312
+ N390            | N39.0 | N390       | 153204
+ F329            | F32.9 | F329       | 153192
+ J189            | J18.9 | J189       | 153084
+ I639            | I63.9 | I639       | 152976
+ E119            | E11.9 | E119       | 152892
+ E785            | E78.5 | E785       | 152700
+ J449            | J44.9 | J449       | 152508
+ D571            | D57.1 | D571       | 152508
+ Z3800           | Z38.00 | Z3800     | 152472
+ J45909          | J45.909 | J45909   | 152316
+ K3580           | K35.80 | K3580     | 150660
+
+== P15 Primary diagnosis flag per encounter
+ primaries | encounters 
+-----------+------------
+         1 |    1612404
+         2 |      18156
+         3 |         24
+
+== P16 Provider activity vs hire date and active flag
+ encounters_before_provider_hired | encounters_by_inactive_providers 
+----------------------------------+----------------------------------
+                                0 |                            62748
+
+== P17 Departments: hospital name repeated on each row (deliberate denormalisation?)
+ hospital_id | name_spellings | departments 
+-------------+----------------+-------------
+           1 |              1 |          12
+           2 |              1 |          12
+           3 |              1 |           9
+
+== P18 Provider department history: what the encounters reveal
+                provider_group                 | providers | avg_encounters_each | total_changes 
+-----------------------------------------------+-----------+---------------------+---------------
+ A: one department throughout, matches current |       289 |                3061 |             0
+ B: one clean move, ends in current dept       |         2 |                2934 |             2
+ C: mixed or conflicting departments           |        27 |                3066 |          1342
+
+== P18b Encounters recorded in a department other than the provider's current one
+ post_upgrade_encounters | in_other_department | pct  
+-------------------------+---------------------+------
+                  973272 |               43788 | 4.50
+
+== P19 Readmission definition: how big is each hole?
+                             measure                              | encounters 
+------------------------------------------------------------------+------------
+ index discharges (denominator)                                   |    1657476
+   of which outpatient visits                                     |     968112
+   of which discharged in last 30 days (follow-up not observable) |      67332
+   of which patient died (expired)                                |      32148
+ readmitted by the literal definition                             |    1354043
+   only return is same day as discharge                           |      18906
+   index was a planned readmission                                |      49636
+   index was a transfer                                           |      80088
+   index patient had died (impossible return)                     |      26671
+   return was in a different specialty                            |    1301642
+ discharges with no discharge date (excluded silently)            |       6780
+ encounters overlapping another of same patient                   |      69010
+
