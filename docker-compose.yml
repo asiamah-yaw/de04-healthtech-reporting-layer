@@ -1,0 +1,30 @@
+# HealthTech reporting-layer lab: one small PostgreSQL 16 server.
+# The limits below are deliberate (see the brief): 1 CPU, 1 GB memory,
+# shared_buffers = 128MB, everything else default. Do not raise them to make
+# a query pass; any change needs its own ADR.
+
+services:
+  db:
+    image: postgres:16
+    container_name: healthtech-db
+    env_file: .env                     # holds POSTGRES_PASSWORD; never committed
+    environment:
+      POSTGRES_USER: healthtech
+      POSTGRES_DB: healthtech
+    command: ["postgres", "-c", "shared_buffers=128MB"]
+    cpus: 1
+    mem_limit: 1g
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data  # the database itself survives restarts
+      - ./:/lab                          # this folder, so psql can read the SQL and CSVs
+    working_dir: /lab
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U healthtech -d healthtech"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
