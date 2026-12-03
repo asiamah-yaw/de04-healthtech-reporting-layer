@@ -1,0 +1,34 @@
+﻿                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=44.41..45.16 rows=300 width=132) (actual time=3.013..3.027 rows=300 loops=1)
+   Sort Key: a.encounters_with_both DESC, d.icd10_code, p.cpt_code
+   Sort Method: quicksort  Memory: 60kB
+   Buffers: shared hit=72 read=6
+   ->  Nested Loop  (cost=0.32..32.07 rows=300 width=132) (actual time=2.291..2.776 rows=300 loops=1)
+         Buffers: shared hit=66 read=6
+         ->  Nested Loop  (cost=0.16..19.35 rows=300 width=72) (actual time=1.214..1.521 rows=300 loops=1)
+               Buffers: shared hit=38 read=4
+               ->  Seq Scan on agg_dx_px_combination a  (cost=0.00..5.00 rows=300 width=12) (actual time=0.593..0.631 rows=300 loops=1)
+                     Buffers: shared read=2
+               ->  Memoize  (cost=0.16..0.34 rows=1 width=68) (actual time=0.002..0.002 rows=1 loops=300)
+                     Cache Key: a.diagnosis_sk
+                     Cache Mode: logical
+                     Hits: 280  Misses: 20  Evictions: 0  Overflows: 0  Memory Usage: 3kB
+                     Buffers: shared hit=38 read=2
+                     ->  Index Scan using dim_diagnosis_pkey on dim_diagnosis d  (cost=0.15..0.33 rows=1 width=68) (actual time=0.032..0.032 rows=1 loops=20)
+                           Index Cond: (diagnosis_sk = a.diagnosis_sk)
+                           Buffers: shared hit=38 read=2
+         ->  Memoize  (cost=0.16..0.34 rows=1 width=68) (actual time=0.004..0.004 rows=1 loops=300)
+               Cache Key: a.procedure_sk
+               Cache Mode: logical
+               Hits: 285  Misses: 15  Evictions: 0  Overflows: 0  Memory Usage: 3kB
+               Buffers: shared hit=28 read=2
+               ->  Index Scan using dim_procedure_pkey on dim_procedure p  (cost=0.15..0.33 rows=1 width=68) (actual time=0.072..0.072 rows=1 loops=15)
+                     Index Cond: (procedure_sk = a.procedure_sk)
+                     Buffers: shared hit=28 read=2
+ Planning:
+   Buffers: shared hit=157 read=5
+ Planning Time: 3.521 ms
+ Execution Time: 3.240 ms
+(30 rows)
+

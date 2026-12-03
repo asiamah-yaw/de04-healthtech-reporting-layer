@@ -1,0 +1,28 @@
+﻿                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=35.72..36.22 rows=200 width=128) (actual time=0.680..0.681 rows=12 loops=1)
+   Sort Key: (round(((100.0 * (sum(a.readmissions))::numeric) / (NULLIF(sum(a.discharges), 0))::numeric), 2)) DESC
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=27 read=2
+   ->  HashAggregate  (cost=20.08..28.08 rows=200 width=128) (actual time=0.613..0.626 rows=12 loops=1)
+         Group Key: s.specialty_name
+         Batches: 1  Memory Usage: 40kB
+         Buffers: shared hit=24 read=2
+         ->  Nested Loop  (cost=0.16..16.47 rows=289 width=48) (actual time=0.392..0.538 rows=289 loops=1)
+               Buffers: shared hit=24 read=2
+               ->  Seq Scan on agg_readmission_month a  (cost=0.00..4.89 rows=289 width=20) (actual time=0.371..0.398 rows=289 loops=1)
+                     Buffers: shared read=2
+               ->  Memoize  (cost=0.16..0.35 rows=1 width=36) (actual time=0.000..0.000 rows=1 loops=289)
+                     Cache Key: a.specialty_sk
+                     Cache Mode: logical
+                     Hits: 277  Misses: 12  Evictions: 0  Overflows: 0  Memory Usage: 2kB
+                     Buffers: shared hit=24
+                     ->  Index Scan using dim_specialty_pkey on dim_specialty s  (cost=0.15..0.34 rows=1 width=36) (actual time=0.002..0.002 rows=1 loops=12)
+                           Index Cond: (specialty_sk = a.specialty_sk)
+                           Buffers: shared hit=24
+ Planning:
+   Buffers: shared hit=205 read=3
+ Planning Time: 1.518 ms
+ Execution Time: 0.874 ms
+(24 rows)
+
