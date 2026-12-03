@@ -1,0 +1,45 @@
+# ADR-005: The refresh rebuilds in one transaction and takes an advisory lock, so a second refresh started at the same time stops instead of doubling the numbers
+
+- **Status:** Accepted
+- **Date:** 2026-12-03
+- **Decision owner:** Yaw Asiamah
+
+## Context
+
+The layer is refreshed on a schedule, and schedules fail or get re-run by hand. Two separate risks: running the refresh again after a failure (it must give the same result), and two refreshes running at the same moment (a scheduled one and a manual one). The second was reproduced (`measurements/tests_race_demo.txt`): two copies of a delete-and-reload, started 3 seconds apart without a lock, left the demo table with 48 rows and 1,109,504 visits instead of 24 and 554,752. Both copies reported success. Cause: at the default isolation level, the second copy's delete waited for the first, then could not see the first copy's newly inserted rows, so it inserted a second full set.
+
+## Decision
+
+`02_refresh.sql` (1) takes `pg_try_advisory_lock` at the start; if another refresh holds it, it records `skipped_already_running` and stops without waiting; (2) writes a `running` log row on its own; (3) deletes and rebuilds every fact, bridge and summary inside one transaction, and marks the run `succeeded` just before the commit. It is a full rebuild, not incremental.
+
+## Alternatives considered
+
+### Alternative A: raise the isolation level to serializable and retry
+
+- **How it would work:** one of two overlapping refreshes fails with a serialisation error and is re-run.
+- **Why it is attractive:** correct in theory.
+- **Why rejected:** only correct if the retry is written and tested; more complex than a lock for a job that should never run twice at once.
+
+### Alternative B: unique keys plus "insert or update"
+
+- **How it would work:** every table has a unique key; two loaders converge on the same rows.
+- **Why it is attractive:** strongest under concurrency.
+- **Why rejected:** the summary and fact tables do have primary keys, so an overlap would now fail with a duplicate-key error rather than double; but a failure in front of the team is still worse than a clean skip, and the lock makes the intent obvious in the log.
+
+### Alternative C: incremental load by date window
+
+- **How it would work:** reload only recent months.
+- **Why it is attractive:** less work each night.
+- **Why rejected:** a full rebuild takes 57 s at today's size and 2 min 15 s at three times it (20% yearly growth would reach 3x in about six years); readmission flags depend on later visits and would need overlapping windows; and a timestamp watermark can miss rows committed late. Simplicity wins at this size.
+
+## Consequences
+
+- **What this buys:** re-running after a failure is always safe (test: identical fingerprint before and after a second refresh); readers see yesterday's numbers or today's, never half (one transaction); two refreshes at once cannot double the numbers (demo, with lock: 24 rows, 554,752).
+- **What this costs:** a second refresh started by mistake does nothing, so a missed window is possible; it is visible in `refresh_log` and in the refresh health check (check 3). Deleting and re-inserting all rows leaves dead rows behind that the database's routine clean-up must reclaim.
+- **What it costs the client if I am wrong:** a wrong number is more expensive to Dr Mensah than a late one; this design chooses late over wrong.
+- **What would make me revisit this:** a refresh taking longer than the overnight window (then incremental loading would be worth its complexity).
+
+## What this survives
+
+- A crash half way: the transaction rolls back, yesterday's numbers stay, and the `running` row left behind is reported as FAIL by `reporting.refresh_health`.
+- Someone running it by hand during the scheduled run: skipped, logged.
