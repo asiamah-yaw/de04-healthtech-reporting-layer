@@ -1,0 +1,25 @@
+# Refresh flow (`sql/03_load/02_refresh.sql`)
+
+Runs every night at 02:00 from the scheduler that already runs on the database server. Takes about 1 minute at today's volume and about 2 minutes 15 seconds at three times it (measured, lab server). Details: `docs/refresh.md`.
+
+```mermaid
+flowchart TD
+    A["Scheduler starts the refresh at 02:00"] --> B{"Is another refresh already running?<br/>(advisory lock)"}
+    B -- yes --> C["Write skipped_already_running to refresh_log and stop"]
+    B -- no --> D["Write running to refresh_log<br/>(saved on its own)"]
+    D --> E["BEGIN one transaction"]
+    E --> F["Dimensions: specialties, departments, patients,<br/>diagnosis codes, procedures, dates"]
+    F --> G["Provider history (Type 2):<br/>close changed versions, open new ones"]
+    G --> H["fact_encounter: rebuild every visit,<br/>work out readmission flags"]
+    H --> I["fact_billing: rebuild,<br/>exact duplicate bill lines counted once"]
+    I --> J["Bridges: visit to diagnoses, visit to procedures"]
+    J --> K["Four summary tables for Q1 to Q4"]
+    K --> L["Mark the run succeeded"]
+    L --> M["COMMIT: readers switch from<br/>yesterday's numbers to today's at once"]
+    M --> N["Refresh statistics, release the lock"]
+    N --> Z["refresh_health shows OK"]
+    E -. "any error" .-> X["ROLLBACK: yesterday's numbers stay;<br/>the running row is left behind"]
+    X --> Y["refresh_health shows FAIL"]
+```
+
+Read it top to bottom: only one refresh can run at a time; everything between BEGIN and COMMIT appears to readers at once or not at all; a failure leaves yesterday's complete numbers in place and a visible FAIL in the health check.
