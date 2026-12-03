@@ -1,0 +1,11 @@
+﻿ check_no |                         check_name                         | status |                                       detail                                        
+----------+------------------------------------------------------------+--------+-------------------------------------------------------------------------------------
+        1 | Last refresh                                               | OK     | last attempt #1 succeeded at 2026-12-02 23:43; last success 00 days 06 h 54 min ago
+        2 | Stuck or crashed refresh                                   | OK     | no refresh left half-finished
+        3 | Overlapping refresh attempts (last 7 days)                 | OK     | 0 attempt(s) stopped by the lock because another refresh was running
+        4 | Visits: layer vs clinical                                  | OK     | clinical 1664256, layer 1664256, difference 0
+        5 | Bills: layer vs clinical (after removing exact duplicates) | OK     | clinical 1634304, layer 1634304, difference 0
+        6 | Revenue: layer vs clinical                                 | OK     | clinical 3172816636.92, layer 3172816636.92, difference 0.00
+        7 | Most recent visit present in the layer                     | OK     | clinical latest visit 2026-08-31, layer latest visit 2026-08-31
+(7 rows)
+
