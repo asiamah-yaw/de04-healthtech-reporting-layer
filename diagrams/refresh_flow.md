@@ -6,7 +6,8 @@ Runs every night at 02:00 from the scheduler that already runs on the database s
 flowchart TD
     A["Scheduler starts the refresh at 02:00"] --> B{"Is another refresh already running?<br/>(advisory lock)"}
     B -- yes --> C["Write skipped_already_running to refresh_log and stop"]
-    B -- no --> D["Write running to refresh_log<br/>(saved on its own)"]
+    B -- no --> B2["Close any earlier run still marked running<br/>(it crashed): mark it failed"]
+    B2 --> D["Write running to refresh_log<br/>(saved on its own)"]
     D --> E["BEGIN one transaction"]
     E --> F["Dimensions: specialties, departments, patients,<br/>diagnosis codes, procedures, dates"]
     F --> G["Provider history (Type 2):<br/>close changed versions, open new ones"]

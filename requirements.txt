@@ -1,0 +1,7 @@
+# Python packages for scale_up.py, the only Python in this repo.
+# Tested with Python 3.15.2 only. If installing fails on an older Python, use 3.15.
+# pip also installs pandas' own dependencies (python-dateutil, tzdata); they are not listed here.
+
+# Used directly (scale_up.py imports both)
+pandas==3.1.1
+numpy==2.5.5

@@ -20,6 +20,7 @@ Example cron entry (Linux database host):
 | # | Step | Why here |
 |---|---|---|
 | 1 | Take the advisory lock; if already held, log `skipped_already_running` and stop | Two refreshes at once can double the numbers (demo in `measurements/tests_race_demo.txt`) |
+| 1b | Mark any earlier run still logged as `running` as `failed` | This run holds the lock, so such a run must have crashed; closing it lets the health check clear after a successful re-run |
 | 2 | Log `running` (saved on its own) | If anything later crashes, this note stays behind for the health check |
 | 3 | `BEGIN` | Everything below appears to readers at once, or not at all |
 | 4 | Dimensions: specialties, departments, patients, diagnosis codes (standardised), procedures, dates | Facts point at them, so they come first |
@@ -37,7 +38,8 @@ Dimensions before facts, the same order every time, so two parts of the load can
 
 - **Any error stops the script** (`ON_ERROR_STOP`) and the transaction rolls back: **reports keep showing yesterday's complete numbers**, never a half-loaded mix.
 - The `running` row stays in `reporting.refresh_log`, so `reporting.refresh_health` shows **FAIL** on checks 1 and 2 the next time anyone looks.
-- **Fix:** read the error in the scheduler's log, fix the cause, and simply **run the refresh again**. It is safe to run any number of times (`measurements/tests_refresh_twice_x4.txt`: identical fingerprint before and after).
+- **Fix:** read the error in the scheduler's log, fix the cause, and simply **run the refresh again**. It is safe to run any number of times (`measurements/tests_refresh_twice_x4.txt`: identical fingerprint before and after). The re-run closes the failed run in the log, and the health check returns to all OK.
+- **Tested with a real failure** (`.\run_crash_test.ps1`, output in `measurements/tests_crash_then_rerun_sample.txt`): a refresh stopped half way left the layer identical, the health check showed FAIL, and a normal re-run brought every check back to OK.
 - If someone starts a refresh while another is running, the second one does nothing and says so; no harm done.
 
 ## Who can run it

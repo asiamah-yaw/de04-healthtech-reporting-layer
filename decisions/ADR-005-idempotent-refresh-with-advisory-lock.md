@@ -34,12 +34,12 @@ The layer is refreshed on a schedule, and schedules fail or get re-run by hand. 
 
 ## Consequences
 
-- **What this buys:** re-running after a failure is always safe (test: identical fingerprint before and after a second refresh); readers see yesterday's numbers or today's, never half (one transaction); two refreshes at once cannot double the numbers (demo, with lock: 24 rows, 554,752).
+- **What this buys:** re-running is safe: a second refresh gives an identical fingerprint (`measurements/tests_refresh_twice_x4.txt`), and a refresh made to fail half way left the layer unchanged, after which a normal re-run brought every health check back to OK (`measurements/tests_crash_then_rerun_sample.txt`); readers see yesterday's numbers or today's, never half (one transaction); two refreshes at once cannot double the numbers (demo, with lock: 24 rows, 554,752).
 - **What this costs:** a second refresh started by mistake does nothing, so a missed window is possible; it is visible in `refresh_log` and in the refresh health check (check 3). Deleting and re-inserting all rows leaves dead rows behind that the database's routine clean-up must reclaim.
 - **What it costs the client if I am wrong:** a wrong number is more expensive to Dr Mensah than a late one; this design chooses late over wrong.
 - **What would make me revisit this:** a refresh taking longer than the overnight window (then incremental loading would be worth its complexity).
 
 ## What this survives
 
-- A crash half way: the transaction rolls back, yesterday's numbers stay, and the `running` row left behind is reported as FAIL by `reporting.refresh_health`.
+- A crash half way: the transaction rolls back, yesterday's numbers stay, and the `running` row left behind is reported as FAIL by `reporting.refresh_health`. The next refresh closes that row as `failed`, so the warning clears once a re-run succeeds. (Testing a real crash showed that, without this, the old row would have kept check 2 on FAIL for ever; the close-off was added to `02_refresh.sql` after the timings were taken and is one update on a table of a few rows.)
 - Someone running it by hand during the scheduled run: skipped, logged.

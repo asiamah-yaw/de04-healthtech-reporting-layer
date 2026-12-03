@@ -17,7 +17,7 @@ Q1 and Q2 slow down faster than the data grows (Q2: 8.4x slower for 3x the data)
 
 **Correctness:** the three most serious problems are that the readmission definition counts things that are not readmissions, that provider department history before 1 July 2025 was never recorded, and that every diagnosis code is written two ways (which splits the Q2 answer).
 
-All counts come from `sql/00_profiling/profile_checks.sql` (checks P01 to P21; P22 in `p22_procedure_provider.sql`), saved in `measurements/profiling_sample.txt`, `profiling_x4.txt`, `profiling_x12.txt` and `profiling_p22_sample.txt`. The answers to the four questions, before and after, are saved in `measurements/answers/`. Unless stated, figures are from the original sample extract; the scaled copies show the same proportions at every size (e.g. 1.01%, 4.50%, 0.240%).
+All counts come from `sql/00_profiling/profile_checks.sql` (checks P01 to P21; P22 in `p22_procedure_provider.sql`), saved in `measurements/profiling_sample.txt`, `profiling_x4.txt`, `profiling_x12.txt` and `profiling_p22_sample.txt`. The answers to the four questions, before and after, are saved in `measurements/answers/`. Money is in the billing system's own currency, which the extract does not name, and is not adjusted for inflation. Unless stated, figures are from the original sample extract; the scaled copies show the same proportions at every size (e.g. 1.01%, 4.50%, 0.240%).
 
 ## Reconciliation
 
@@ -35,7 +35,7 @@ All counts come from `sql/00_profiling/profile_checks.sql` (checks P01 to P21; P
 | Revenue: reporting layer (x4) | 1,057,605,545.64 | -3,491,282.40 | Exactly the value of the duplicate lines (test T03; health check line 6) |
 | Q3 discharges: clinical visits with a discharge date (x4) | 552,492 | | |
 | Q3 discharges in the layer's summary (x4) | 552,492 | 0 | 2,260 visits never discharged are excluded, as in the literal rule (test T07) |
-| Q2 combinations: before answer / layer (sample) | 555 / 300 | -255 | Same combination split by two code spellings in the before answer (F-03); `measurements/answers/before_q2_...` vs `after_q2_..._sample.txt` |
+| Q2 combinations: before answer / layer (sample) | 555 / 300 | -255 | Same combination split by two code spellings in the before answer (F-03); `measurements/answers/before_q2_dx_px_combinations_sample.txt` vs `after_q2_dx_px_combinations_sample.txt` |
 
 ## Findings, ranked by risk
 

@@ -10,7 +10,7 @@ A separate reporting layer, on the same PostgreSQL 16.15 server, that answers fo
 |---|---|---|
 | 1 | Written diagnosis: four questions as-is with timings, findings ranked by risk | [`data_findings.md`](data_findings.md), queries in [`sql/01_before/`](sql/01_before), checks in [`sql/00_profiling/`](sql/00_profiling), answers in [`measurements/answers/`](measurements/answers) |
 | 2 | Reporting layer: ERDs, DDL, load and refresh, four questions re-answered with timings at x4 and x12 | [`diagrams/`](diagrams), [`sql/02_layer/`](sql/02_layer), [`sql/03_load/`](sql/03_load), [`sql/04_after/`](sql/04_after), [`measurement_report.md`](measurement_report.md), change request [`sql/07_change_request/`](sql/07_change_request), [`docs/layer_explained.md`](docs/layer_explained.md), [`docs/refresh.md`](docs/refresh.md) |
-| 3 | Decision notes: 6 ADRs and the NoSQL memo | [`decisions/`](decisions) |
+| 3 | Decision notes: 6 ADRs and the NoSQL memo | [ADR-001 grain](decisions/ADR-001-grain-one-row-per-encounter.md), [ADR-002 diagnosis-procedure bridge](decisions/ADR-002-diagnosis-procedure-bridge.md), [ADR-003 what is pre-computed](decisions/ADR-003-precompute-answers-at-question-grain.md), [ADR-004 provider department history](decisions/ADR-004-provider-department-history-type2.md), [ADR-005 safe refresh](decisions/ADR-005-idempotent-refresh-with-advisory-lock.md), [ADR-006 separate schema](decisions/ADR-006-separate-schema-same-database.md), [NoSQL memo](decisions/nosql_memo.md) |
 | 4 | One-page memo to Dr Mensah | [`client_memo.md`](client_memo.md) |
 | 5 | Improvement beyond the brief, built | [`improvement.md`](improvement.md), [`sql/06_improvement/`](sql/06_improvement) |
 
@@ -43,7 +43,8 @@ sql/07_change_request/ a new question answered with no schema change (LO4)
 sql/tests/            13 correctness checks, run-twice fingerprint, race-condition demo
 measurements/         every timing run (results.csv), query plans, profiling, test output, answers/
 measure.ps1, run_before.ps1, run_after.ps1, run_index_only.ps1, save_answers.ps1   timing harness
-docker-compose.yml, .env.example, scale_up.py, schema.sql, load.sql, data/   environment and clinical extract
+run_crash_test.ps1    a refresh made to fail half way, then re-run
+docker-compose.yml, .env.example, requirements.txt, scale_up.py, schema.sql, load.sql, data/   environment and clinical extract
 ```
 
 ## How to run everything (Windows PowerShell)
@@ -59,7 +60,7 @@ docker compose ps                     # wait for (healthy)
 # 2. Clinical extract: sample, then x4 (default) and x12 (3x default) in their own databases
 docker compose exec db psql -U healthtech -d healthtech -v ON_ERROR_STOP=1 -f schema.sql
 docker compose exec db psql -U healthtech -d healthtech -v ON_ERROR_STOP=1 -f load.sql
-pip install pandas
+pip install -r requirements.txt       # tested with Python 3.15.2
 python scale_up.py                    # -> scaled/x4
 python scale_up.py --factor 12        # -> scaled/x12
 docker compose exec db createdb -U healthtech healthtech_x4
@@ -83,9 +84,16 @@ docker compose exec -T db psql -U healthtech -d healthtech_x4 -X -f /lab/sql/06_
 docker compose exec -T db psql -U healthtech -d healthtech_x4 -X -f /lab/sql/tests/01_layer_checks.sql
 .\run_index_only.ps1                  # after sql/05_index_only/00_setup_index_only_copy.sql
 .\save_answers.ps1                    # needs the layer built on healthtech (sample) too
+.\run_crash_test.ps1                  # sample only: refresh fails half way, then is re-run
 ```
 
-PowerShell blocks scripts by default; run `Set-ExecutionPolicy -Scope Process Bypass` once per terminal. The password lives only in `.env`, which git ignores.
+PowerShell blocks scripts by default; run `Set-ExecutionPolicy -Scope Process Bypass` once per terminal.
+
+**Password and port:** the password is for this local lab server only; choose your own in `.env`, which git ignores and which is never committed. The server listens on port 5432 of this computer only (`127.0.0.1` in `docker-compose.yml`), so nothing on the network can reach it. If 5432 is already in use, change the first number of that line (for example `127.0.0.1:5433:5432`).
+
+## Checked from a clean copy
+
+The public repo was cloned into an empty PostgreSQL 16.15 on a separate Linux machine (no Docker) and built from scratch on the sample data, following the steps above: clinical load, layer, provider history back-fill, refresh, health check. All 13 tests passed, all 7 health checks were OK, and the four answers were identical, row for row, to the saved files in `measurements/answers/`. The same run found that a crashed refresh left a "running" note that kept health check 2 on FAIL even after a successful re-run; the refresh now closes it (ADR-005), confirmed on the lab server by `run_crash_test.ps1` (`measurements/tests_crash_then_rerun_sample.txt`).
 
 ## Notes
 

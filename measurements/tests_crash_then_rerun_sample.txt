@@ -1,0 +1,87 @@
+﻿Crash-then-rerun test on the sample database, 2026-12-03T15:11:19
+
+== 0. Make sure the health check view exists on this database
+ check_no |                         check_name                         | status |                                       detail                                        
+----------+------------------------------------------------------------+--------+-------------------------------------------------------------------------------------
+        1 | Last refresh                                               | OK     | last attempt #1 succeeded at 2026-12-03 09:08; last success 00 days 06 h 02 min ago
+        2 | Stuck or crashed refresh                                   | OK     | no refresh left half-finished
+        3 | Overlapping refresh attempts (last 7 days)                 | OK     | 0 attempt(s) stopped by the lock because another refresh was running
+        4 | Visits: layer vs clinical                                  | OK     | clinical 138688, layer 138688, difference 0
+        5 | Bills: layer vs clinical (after removing exact duplicates) | OK     | clinical 136192, layer 136192, difference 0
+        6 | Revenue: layer vs clinical                                 | OK     | clinical 264401386.41, layer 264401386.41, difference 0.00
+        7 | Most recent visit present in the layer                     | OK     | clinical latest visit 2026-08-31, layer latest visit 2026-08-31
+(7 rows)
+
+
+== 1. Fingerprint before
+SET
+ encounters | bills  |   revenue    | readmissions | provider_versions |           fingerprint            
+------------+--------+--------------+--------------+-------------------+----------------------------------
+     138688 | 136192 | 264401386.41 |        34589 |               667 | 77246fff976f3e29f0a7f6251bf7e312
+(1 row)
+
+
+== 2. Refresh made to fail half way (statement_timeout = 1.5 s)
+psql:/lab/sql/03_load/02_refresh.sql:189: ERROR:  canceling statement due to statement timeout
+
+== 3. Log and health check after the failure
+ run_id |  status   |             notes              
+--------+-----------+--------------------------------
+      2 | running   | 
+      1 | succeeded | encounters=138688 bills=136192
+(2 rows)
+
+ check_no |                         check_name                         | status 
+----------+------------------------------------------------------------+--------
+        1 | Last refresh                                               | FAIL
+        2 | Stuck or crashed refresh                                   | OK
+        3 | Overlapping refresh attempts (last 7 days)                 | OK
+        4 | Visits: layer vs clinical                                  | OK
+        5 | Bills: layer vs clinical (after removing exact duplicates) | OK
+        6 | Revenue: layer vs clinical                                 | OK
+        7 | Most recent visit present in the layer                     | OK
+(7 rows)
+
+
+== 4. Fingerprint after the failure (must equal step 1)
+SET
+ encounters | bills  |   revenue    | readmissions | provider_versions |           fingerprint            
+------------+--------+--------------+--------------+-------------------+----------------------------------
+     138688 | 136192 | 264401386.41 |        34589 |               667 | 77246fff976f3e29f0a7f6251bf7e312
+(1 row)
+
+
+== 5. Normal re-run
+ run_id |  status   |      took       |             notes              
+--------+-----------+-----------------+--------------------------------
+      3 | succeeded | 00:00:14.147147 | encounters=138688 bills=136192
+(1 row)
+
+
+== 6. Log and health check after the re-run
+ run_id |  status   |                   notes                    
+--------+-----------+--------------------------------------------
+      3 | succeeded | encounters=138688 bills=136192
+      2 | failed    | never finished; closed by the next refresh
+      1 | succeeded | encounters=138688 bills=136192
+(3 rows)
+
+ check_no |                         check_name                         | status 
+----------+------------------------------------------------------------+--------
+        1 | Last refresh                                               | OK
+        2 | Stuck or crashed refresh                                   | OK
+        3 | Overlapping refresh attempts (last 7 days)                 | OK
+        4 | Visits: layer vs clinical                                  | OK
+        5 | Bills: layer vs clinical (after removing exact duplicates) | OK
+        6 | Revenue: layer vs clinical                                 | OK
+        7 | Most recent visit present in the layer                     | OK
+(7 rows)
+
+
+== 7. Fingerprint after the re-run (must equal step 1)
+SET
+ encounters | bills  |   revenue    | readmissions | provider_versions |           fingerprint            
+------------+--------+--------------+--------------+-------------------+----------------------------------
+     138688 | 136192 | 264401386.41 |        34589 |               667 | 77246fff976f3e29f0a7f6251bf7e312
+(1 row)
+

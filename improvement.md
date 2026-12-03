@@ -18,11 +18,12 @@ The reporting layer is only worth having if it is up to date and agrees with the
 | 6 | Revenue: layer vs clinical | totals differ by any amount |
 | 7 | Most recent visit | the newest visit in the clinical system is missing from the layer |
 
-It works because the refresh writes "running" to its log before it starts and "succeeded" only in its final transaction: a crash leaves the "running" note behind, while yesterday's numbers stay in place.
+It works because the refresh writes "running" to its log before it starts and "succeeded" only in its final transaction: a crash leaves the "running" note behind, while yesterday's numbers stay in place. The next refresh closes that note as "failed", so once a re-run succeeds the check clears by itself.
 
 **Evidence that it works** (`measurements/`):
 - `improvement_health_x4.txt`, `improvement_health_x12.txt`: all seven OK; at x12 the layer matches the clinical system to the cent (3,172,816,636.92).
 - `improvement_demo_failure_x4.txt`: `02_demo_failed_refresh.sql` simulates a crashed refresh; checks 1 and 2 turn FAIL ("1 run(s) still marked running"), and the demo removes its own test row.
+- `tests_crash_then_rerun_sample.txt` (`.\run_crash_test.ps1`): a real refresh stopped half way; the layer's fingerprint is unchanged, check 1 turns FAIL, and a normal re-run brings all seven checks back to OK. This test found one flaw, now fixed: the crashed run's "running" note was never closed, so an hour later check 2 would have shown FAIL for ever even after a successful re-run.
 
 **To show the team:** `SELECT * FROM reporting.refresh_health ORDER BY check_no;` (all OK), then run `sql/06_improvement/02_demo_failed_refresh.sql` and watch checks 1 and 2 turn FAIL.
 

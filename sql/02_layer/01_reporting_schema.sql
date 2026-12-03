@@ -9,6 +9,11 @@
 -- Run once:  psql -d healthtech_x4 -f sql/02_layer/01_reporting_schema.sql
 -- Re-running it DROPS the reporting schema (including provider history) and starts again.
 
+\set ON_ERROR_STOP on
+-- One transaction: if any statement fails, nothing is dropped or created, so a
+-- broken run cannot leave a half-built reporting schema behind.
+BEGIN;
+
 DROP SCHEMA IF EXISTS reporting CASCADE;
 CREATE SCHEMA reporting;
 SET search_path TO reporting;
@@ -174,7 +179,7 @@ CREATE TABLE refresh_log (
     run_id        bigserial PRIMARY KEY,
     started_at    timestamptz NOT NULL DEFAULT now(),
     finished_at   timestamptz,
-    status        text NOT NULL,                -- running | succeeded | skipped_already_running
+    status        text NOT NULL,                -- running | succeeded | failed | skipped_already_running
     as_of_date    date NOT NULL DEFAULT current_date,
     notes         text
 );
@@ -185,3 +190,5 @@ INSERT INTO dim_department VALUES (0, 'Unknown', NULL, NULL);
 INSERT INTO dim_patient    VALUES (0, 'U', NULL, false);
 INSERT INTO dim_provider (provider_sk, provider_id, full_name, specialty_sk, department_sk, valid_from, history_source, confidence)
 VALUES (0, 0, 'Unknown provider', 0, 0, DATE '1900-01-01', 'unknown', 'low');
+
+COMMIT;

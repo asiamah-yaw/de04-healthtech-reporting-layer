@@ -27,6 +27,16 @@ SELECT pg_try_advisory_lock(20260401) AS got_lock \gset
     \quit
 \endif
 
+-- ---- 1b. Close off any earlier run that crashed ------------------------------------
+-- This run holds the lock, so no other refresh can be running right now. A row still
+-- marked "running" therefore belongs to a run that crashed or was stopped. Marking it
+-- "failed" lets the health check clear once a later refresh has succeeded, instead of
+-- reporting the old crash for ever. (Found by testing a real crash, then a re-run.)
+UPDATE refresh_log
+SET status = 'failed', finished_at = now(),
+    notes = concat_ws('; ', notes, 'never finished; closed by the next refresh')
+WHERE status = 'running';
+
 -- ---- 2. Log the start (committed on its own, so a crash leaves a visible "running") --
 INSERT INTO refresh_log (status) VALUES ('running') RETURNING run_id \gset
 
