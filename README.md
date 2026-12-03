@@ -89,7 +89,7 @@ docker compose exec -T db psql -U healthtech -d healthtech_x4 -X -f /lab/sql/tes
 
 PowerShell blocks scripts by default; run `Set-ExecutionPolicy -Scope Process Bypass` once per terminal.
 
-**Password and port:** the password is for this local lab server only; choose your own in `.env`, which git ignores and which is never committed. The server listens on port 5432 of this computer only (`127.0.0.1` in `docker-compose.yml`), so nothing on the network can reach it. If 5432 is already in use, change the first number of that line (for example `127.0.0.1:5433:5432`).
+**Password and port:** the password is for this local lab server only; choose your own in `.env`, which git ignores and which is never committed. The server listens on port 5433 of this computer only (`127.0.0.1:5433:5432` in `docker-compose.yml`), so nothing on the network can reach it. 5433 rather than the usual 5432 because 5432 was already taken on the lab machine; if 5433 is taken on yours, change that first number. Every script talks to the database through `docker compose exec`, so the port only matters for outside tools such as a database viewer.
 
 ## Checked from a clean copy
 
