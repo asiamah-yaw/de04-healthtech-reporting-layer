@@ -32,7 +32,7 @@ data_findings.md, measurement_report.md, client_memo.md, improvement.md   delive
 decisions/            ADR-001 to ADR-006, nosql_memo.md
 docs/                 layer_explained.md (non-DBA walkthrough), refresh.md (schedule, steps, failure, who runs it)
 diagrams/             erd_source.md, erd_reporting_layer.md, refresh_flow.md (render on GitHub)
-sql/00_profiling/     the query behind every finding (P01 to P21)
+sql/00_profiling/     the query behind every finding (P01 to P21, and P22 in its own file)
 sql/01_before/        Q1 to Q4 on the clinical schema as it is
 sql/02_layer/         reporting schema DDL (star schema)
 sql/03_load/          one-time provider history back-fill; the nightly refresh
@@ -70,6 +70,7 @@ docker compose exec -w /lab/scaled/x4 db psql -U healthtech -d healthtech_x4 -v 
 # 3. Before timings and profiling
 .\run_before.ps1
 docker compose exec -T db psql -U healthtech -d healthtech_x4 -X -f /lab/sql/00_profiling/profile_checks.sql
+docker compose exec -T db psql -U healthtech -d healthtech -X -f /lab/sql/00_profiling/p22_procedure_provider.sql
 
 # 4. Build the reporting layer (per database)
 docker compose exec -T db psql -U healthtech -d healthtech_x4 -X -q -f /lab/sql/02_layer/01_reporting_schema.sql
