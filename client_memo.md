@@ -6,7 +6,7 @@
 
 ## What has changed for you
 
-All four reports now answer in about 2 thousandths of a second, at today's volume and at three times it. Before, they took 2 to 40 seconds on the clinical system. Readmission never finished when worked out the obvious way; even worked out well, it takes 3.5 seconds today and 14 seconds at three times today's volume, on the system nurses and doctors use.
+All four reports now answer in about 2 thousandths of a second, at today's volume and at three times it. Before, they took 2 to 5 seconds today, and up to 40 seconds at three times today's volume. Readmission never finished when worked out the obvious way; even worked out well, it takes 3.5 seconds today and 14 seconds at three times today's volume, on the system nurses and doctors use.
 
 ## What I found
 

@@ -1,0 +1,55 @@
+﻿== Health check isolation test, sample database (healthtech)
+
+== Part 1. Every table the health check view depends on (from the catalog: pg_depend joined to pg_rewrite)
+A view that depends on no clinical table cannot be affected by new clinical data, and reading it never reads the clinical system.
+  schema   |    depends_on     | kind  
+-----------+-------------------+-------
+ reporting | agg_revenue_month | table
+ reporting | dim_date          | table
+ reporting | fact_billing      | table
+ reporting | fact_encounter    | table
+ reporting | refresh_log       | table
+
+ clinical_tables_depended_on | non_reporting_tables_depended_on 
+-----------------------------+----------------------------------
+                           0 |                                0
+
+
+== Part 2. A visit lost from the layer is caught (inside a transaction that is rolled back)
+BEGIN
+-- 2a. Health check before (expect all OK)
+ check_no |                            check_name                            | status |                                       detail                                        
+----------+------------------------------------------------------------------+--------+-------------------------------------------------------------------------------------
+        1 | Last refresh                                                     | OK     | last attempt #6 succeeded at 2026-12-03 15:56; last success 00 days 00 h 11 min ago
+        2 | Stuck or crashed refresh                                         | OK     | no refresh left half-finished
+        3 | Overlapping refresh attempts (last 7 days)                       | OK     | 0 attempt(s) stopped by the lock because another refresh was running
+        4 | Visits: layer vs clinical at last refresh                        | OK     | clinical 138688 (refresh #6), layer 138688, difference 0
+        5 | Bills: layer vs clinical at last refresh (exact duplicates once) | OK     | clinical 136192, layer 136192, difference 0
+        6 | Revenue: layer vs clinical at last refresh                       | OK     | clinical 264401386.41, layer 264401386.41, difference 0.00
+        7 | Most recent visit present in the layer                           | OK     | clinical latest visit 2026-08-31, layer latest visit 2026-08-31
+
+-- 2b. Remove one visit from the reporting layer (fact_encounter only; clinical is not touched)
+DELETE 1
+-- 2c. Health check with one visit missing (expect check 4 FAIL, difference 1)
+ check_no |                            check_name                            | status |                                       detail                                        
+----------+------------------------------------------------------------------+--------+-------------------------------------------------------------------------------------
+        1 | Last refresh                                                     | OK     | last attempt #6 succeeded at 2026-12-03 15:56; last success 00 days 00 h 11 min ago
+        2 | Stuck or crashed refresh                                         | OK     | no refresh left half-finished
+        3 | Overlapping refresh attempts (last 7 days)                       | OK     | 0 attempt(s) stopped by the lock because another refresh was running
+        4 | Visits: layer vs clinical at last refresh                        | FAIL   | clinical 138688 (refresh #6), layer 138687, difference 1
+        5 | Bills: layer vs clinical at last refresh (exact duplicates once) | OK     | clinical 136192, layer 136192, difference 0
+        6 | Revenue: layer vs clinical at last refresh                       | OK     | clinical 264401386.41, layer 264401386.41, difference 0.00
+        7 | Most recent visit present in the layer                           | OK     | clinical latest visit 2026-08-31, layer latest visit 2026-08-31
+
+ROLLBACK
+-- 2d. After ROLLBACK: health check again (expect all OK; nothing was changed)
+ check_no |                            check_name                            | status |                                       detail                                        
+----------+------------------------------------------------------------------+--------+-------------------------------------------------------------------------------------
+        1 | Last refresh                                                     | OK     | last attempt #6 succeeded at 2026-12-03 15:56; last success 00 days 00 h 11 min ago
+        2 | Stuck or crashed refresh                                         | OK     | no refresh left half-finished
+        3 | Overlapping refresh attempts (last 7 days)                       | OK     | 0 attempt(s) stopped by the lock because another refresh was running
+        4 | Visits: layer vs clinical at last refresh                        | OK     | clinical 138688 (refresh #6), layer 138688, difference 0
+        5 | Bills: layer vs clinical at last refresh (exact duplicates once) | OK     | clinical 136192, layer 136192, difference 0
+        6 | Revenue: layer vs clinical at last refresh                       | OK     | clinical 264401386.41, layer 264401386.41, difference 0.00
+        7 | Most recent visit present in the layer                           | OK     | clinical latest visit 2026-08-31, layer latest visit 2026-08-31
+
