@@ -18,7 +18,7 @@ All four reports now answer in about 2 thousandths of a second, at today's volum
 
 - One to three minutes of work each night.
 - **Reports show figures up to last night, not today.** Bear this in mind before quoting a number in a meeting.
-- One person on your team who can re-run the nightly update and reads a short morning check saying whether it worked and whether its totals match the clinical system.
+- One person on your team who can re-run the nightly update. They do not have to remember to check: by 06:30 each morning the system tells them if last night's update failed or did not run.
 
 ## What I did not do, and why
 
@@ -28,16 +28,17 @@ All four reports now answer in about 2 thousandths of a second, at today's volum
 
 ## What you can and cannot rely on
 
-- **Department history:** high confidence for 289 of 318 doctors since July 2025; medium for the 29 who moved (known to within weeks); low before July 2025, where it is an assumption covering 57,434 visits in the extract. The exact day of any move is unknown.
+- **Department history from now on is done:** every change is recorded each night, dated to within a day, so reports about the past show where a doctor was then.
+- **Department history before now:** high confidence for 289 of 318 doctors since July 2025; medium for the 29 who moved (known to within weeks); low before July 2025, where it is an assumption covering 57,434 visits in the extract. The exact day of any move is unknown.
 - The 2-second target is mine; I found no official figure.
 - Billing and records need to confirm whether the duplicate bills, duplicate patients and negative charges are errors.
 - Readmission rates are quoted from the original extract, because my enlarged test data gives each patient more visits.
 
 ## What I recommend
 
-1. **Choose the readmission rule before the penalty year starts:** which visits count, which specialty owns a return, and whether deaths, planned returns and transfers are excluded. Both versions are shown side by side; switching is a small change.
+1. **Choose the readmission rule before the penalty year starts:** which visits count, which specialty owns a return, and whether deaths, planned returns and transfers are excluded. Both are shown; switching is a small change.
 2. **Ask billing** whether the 420 duplicate bills are errors, and **records** to review 240 possible duplicate patients.
-3. **Name one person** to read the morning check and re-run the update.
+3. **Name one person** to act on the morning alert.
 4. **Add no shortcuts to the clinical system and do not move it.**
 
 The evidence for every figure is in the project folder and available on request.

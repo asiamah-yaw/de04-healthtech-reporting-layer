@@ -15,6 +15,28 @@ Example cron entry (Linux database host):
 0 2 * * *  psql -d healthtech -v ON_ERROR_STOP=1 -f /path/to/sql/03_load/02_refresh.sql >> /var/log/reporting_refresh.log 2>&1
 ```
 
+## Morning alert (06:30, its own job)
+
+`sql/06_improvement/03_alert_if_unhealthy.sql` reads the health check and ends with an error (psql exits with a non-zero code) if any check is FAIL, or if the last refresh is not OK: it failed, or there has been no successful refresh in the last 26 hours. If all is well it prints one line and exits normally.
+
+It runs as **its own job at 06:30**, not straight after the refresh. If the night's refresh never ran at all (the server was off, or the job did not start), a check attached to the refresh would not run either; a separate morning job still runs and catches "no refresh last night".
+
+Linux (cron): the alert's output is shown only when it fails, so cron emails it to the job owner (as it already does for job output on a server with mail set up) only when there is a problem:
+
+```
+30 6 * * *  psql -d healthtech -X -q -f /path/to/sql/06_improvement/03_alert_if_unhealthy.sql > /var/log/reporting_alert.log 2>&1 || cat /var/log/reporting_alert.log
+```
+
+Windows (Task Scheduler), the same thing:
+
+```
+schtasks /create /tn "Reporting layer morning alert" /sc daily /st 06:30 /tr "psql -d healthtech -X -q -f C:\path\to\sql\06_improvement\03_alert_if_unhealthy.sql"
+```
+
+Task Scheduler then shows the job's last result as failed (a non-zero code instead of 0); where the server already sends notices for failed tasks, the team receives one. No new product either way.
+
+Always run the alert with `-f`, as above: tested, if it is included in another script with `\i`, the error stops the file but psql still exits 0. Tested on the sample database (`measurements/improvement_alert_test_sample.txt`): healthy, exit code 0; a crashed refresh, exit code 3; no successful refresh for 2 days, exit code 3; every test change rolled back.
+
 ## Order of steps (and why in this order)
 
 | # | Step | Why here |

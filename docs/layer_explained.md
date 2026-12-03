@@ -21,7 +21,7 @@ The clinical system is built like a till: excellent at recording one visit at a 
 - **Provider history (`dim_provider`)**: one row per *period* a doctor spent in a department, each with a confidence level, so a report about last March shows where the doctor was last March.
 - **Two lists per visit (bridges)**: its diagnoses and its procedures. Never used to add up money, because a visit appears once per diagnosis.
 - **Four ready-answer tables**: one per question, rebuilt every night.
-- **Refresh log and health check**: a record of every refresh and a one-line check that it worked and still matches the clinical system.
+- **Refresh log and health check**: a record of every refresh and a one-line check that it worked and still matches the clinical system at the last refresh, plus a morning alert that tells the team if it did not.
 
 ## What it costs
 

@@ -40,7 +40,7 @@ sql/02_layer/         reporting schema DDL (star schema); 02_add_refresh_snapsho
 sql/03_load/          one-time provider history back-fill; the nightly refresh
 sql/04_after/         Q1 to Q4 on the reporting layer
 sql/05_index_only/    the "just add indexes" alternative, on a throwaway copy
-sql/06_improvement/   refresh health check and a failure demo
+sql/06_improvement/   refresh health check, a failure demo, and the 06:30 morning alert
 sql/07_change_request/ a new question answered with no schema change (LO4)
 sql/08_facts_direct/  ADR-003's alternative: the four questions straight from the fact tables, timed
 sql/tests/            13 correctness checks, run-twice fingerprint, race-condition demo, clinical data fingerprint, production roles check
@@ -82,6 +82,7 @@ docker compose exec -T db psql -U healthtech -d healthtech_x4 -X -q -f /lab/sql/
 docker compose exec -T db psql -U healthtech -d healthtech_x4 -X -f /lab/sql/03_load/01_backfill_provider_history.sql
 docker compose exec -T db psql -U healthtech -d healthtech_x4 -X -q -f /lab/sql/03_load/02_refresh.sql
 docker compose exec -T db psql -U healthtech -d healthtech_x4 -X -f /lab/sql/06_improvement/01_refresh_health.sql
+docker compose exec -T db psql -U healthtech -d healthtech_x4 -X -q -f /lab/sql/06_improvement/03_alert_if_unhealthy.sql   # the morning alert; schedule in docs/refresh.md
 
 # 5. After timings, checks, alternative
 .\run_after.ps1

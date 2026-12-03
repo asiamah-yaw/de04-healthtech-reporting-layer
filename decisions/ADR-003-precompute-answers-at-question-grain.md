@@ -28,13 +28,13 @@ The refresh builds four summary tables from the facts, inside the same transacti
 
 ### Alternative C: add indexes to the clinical tables instead
 
-- **Why rejected:** measured (`measurement_report.md`): Q3 drops to 4 to 15 s but Q1, Q2 and Q4 do not improve, and it adds 67 to 201 MB of indexes to the bedside system, which the brief rules out.
+- **Why rejected:** measured (`measurement_report.md`): the obvious Q3 drops to 4 to 15 s, but the well-written Q3 with no indexes at all is faster (3.47 s / 14.02 s), so the indexes fix a badly written query rather than the schema. Q1, Q2 and Q4 do not improve, and it adds 67 to 201 MB of indexes to the bedside system, which the brief rules out.
 
 ## Consequences
 
 - **What this buys:** all four answers in about 2 ms (cold under 30 ms) at both sizes; answers no longer grow with the data.
 - **What this costs:** the work moves into the nightly refresh (57 s at x4, 2 min 15 s at x12; 1 min 10 s and 2 min 54 s after the review changes), and answers are as fresh as the last refresh (up to one day old).
-- **What it costs the client if I am wrong:** a summary that disagrees with its facts would show a wrong number quickly. Tests T04 to T07 and the refresh health check compare them on every run.
+- **What it costs the client if I am wrong:** a summary that disagrees with its facts would show a wrong number quickly. Tests T04 to T07 compare them with the facts; the refresh health check reconciles revenue from the summary table with what the clinical system held at every refresh.
 - **What would make me revisit this:** a need for same-day figures, or questions that the summaries' grains cannot serve (they would then go to the fact tables, which still exist).
 
 ## What this survives

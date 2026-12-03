@@ -1,0 +1,46 @@
+﻿Morning alert test on the sample database (healthtech), 2026-12-03T16:17:59
+Script: sql/06_improvement/03_alert_if_unhealthy.sql, run with psql -f as the scheduler would.
+A non-zero exit code is what makes the scheduler mark the job as failed.
+
+== (a) Layer healthy: run the alert
+Reporting layer healthy: last refresh succeeded within 26 hours and no health check is FAIL.
+exit code: 0
+
+== (b) One psql session: BEGIN; insert the failure demo's fake crashed-run row (2 hours old); run the alert with -f; ROLLBACK
+The alert's error ends the session before ROLLBACK runs; the uncommitted insert is discarded with the session (checked in (c)).
+psql:/lab/sql/06_improvement/03_alert_if_unhealthy.sql:33: ERROR:  REPORTING LAYER NOT HEALTHY. Do not quote today's report figures until this is fixed. check 1 "Last refresh" is FAIL (last attempt #12 running at 2026-12-03 14:18; last success 00 days 00 h 21 min ago); check 2 "Stuck or crashed refresh" is FAIL (1 run(s) still marked running since 2026-12-03 14:18)
+HINT:  Read the refresh log, fix the cause, re-run sql/03_load/02_refresh.sql (safe to re-run), then run this check again.
+CONTEXT:  PL/pgSQL function inline_code_block line 12 at RAISE
+exit code: 3
+
+== (c) Afterwards: nothing left behind
+ demo_rows_left 
+----------------
+              0
+(1 row)
+
+ check_no | status 
+----------+--------
+        1 | OK
+        2 | OK
+        3 | OK
+        4 | OK
+        5 | OK
+        6 | OK
+        7 | OK
+(7 rows)
+
+
+== (d) The alert again: healthy
+Reporting layer healthy: last refresh succeeded within 26 hours and no health check is FAIL.
+exit code: 0
+
+== (e) No refresh last night. One psql session: BEGIN; make every successful run 2 days older (reporting.refresh_log only); run the alert with -f; ROLLBACK
+psql:/lab/sql/06_improvement/03_alert_if_unhealthy.sql:33: ERROR:  REPORTING LAYER NOT HEALTHY. Do not quote today's report figures until this is fixed. check 1 "Last refresh" is WARN (last attempt #6 succeeded at 2026-12-01 15:56; last success 02 days 00 h 21 min ago)
+HINT:  Read the refresh log, fix the cause, re-run sql/03_load/02_refresh.sql (safe to re-run), then run this check again.
+CONTEXT:  PL/pgSQL function inline_code_block line 12 at RAISE
+exit code: 3
+
+== (f) Afterwards: the alert is healthy again (the change was discarded)
+Reporting layer healthy: last refresh succeeded within 26 hours and no health check is FAIL.
+exit code: 0
