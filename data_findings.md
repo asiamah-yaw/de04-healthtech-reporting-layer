@@ -1,10 +1,10 @@
-# Data findings — HealthTech Analytics
+# Data findings: HealthTech Analytics
 
 ## Summary
 
 The clinical extract records care correctly one visit at a time, but it cannot answer leadership's four questions fast enough, and several of its answers would be wrong even if it could.
 
-**Speed (lab server: 1 CPU, 1 GB memory, PostgreSQL 16, default settings; median of 5 warm runs after 1 cold run; full method in `measurement_report.md`):**
+**Speed (lab server: 1 CPU, 1 GB memory, PostgreSQL 16.15, default settings; median of 5 warm runs after 1 cold run; full method in `measurement_report.md`):**
 
 | Question | Default size (x4: 554,752 visits) | 3x the default (x12: 1,664,256 visits) |
 |---|---|---|
@@ -17,7 +17,7 @@ Q1 and Q2 slow down faster than the data grows (Q2: 8.4x slower for 3x the data)
 
 **Correctness:** the three most serious problems are that the readmission definition counts things that are not readmissions, that provider department history before 1 July 2025 was never recorded, and that every diagnosis code is written two ways (which splits the Q2 answer).
 
-All counts come from `sql/00_profiling/profile_checks.sql` (checks P01 to P21), saved in `measurements/profiling_sample.txt`, `profiling_x4.txt` and `profiling_x12.txt`. Unless stated, figures are from the original sample extract; the scaled copies show the same proportions at every size (e.g. 1.01%, 4.50%, 0.240%).
+All counts come from `sql/00_profiling/profile_checks.sql` (checks P01 to P21), saved in `measurements/profiling_sample.txt`, `profiling_x4.txt` and `profiling_x12.txt`. The answers to the four questions, before and after, are saved in `measurements/answers/`. Unless stated, figures are from the original sample extract; the scaled copies show the same proportions at every size (e.g. 1.01%, 4.50%, 0.240%).
 
 ## Reconciliation
 
@@ -35,13 +35,13 @@ All counts come from `sql/00_profiling/profile_checks.sql` (checks P01 to P21), 
 | Revenue: reporting layer (x4) | 1,057,605,545.64 | -3,491,282.40 | Exactly the value of the duplicate lines (test T03; health check line 6) |
 | Q3 discharges: clinical visits with a discharge date (x4) | 552,492 | | |
 | Q3 discharges in the layer's summary (x4) | 552,492 | 0 | 2,260 visits never discharged are excluded, as in the literal rule (test T07) |
-| Q2 combinations: before answer / layer | 555 / 300 | -255 | Same combination split by two code spellings in the before answer (F-03) |
+| Q2 combinations: before answer / layer (sample) | 555 / 300 | -255 | Same combination split by two code spellings in the before answer (F-03); `measurements/answers/before_q2_...` vs `after_q2_..._sample.txt` |
 
 ## Findings, ranked by risk
 
 Ranking basis: how much the finding changes one of the four answers, multiplied by how many rows it touches, raised if a reader would be unlikely to notice it.
 
-### F-01: The readmission definition counts things that are not readmissions — Severity: High
+### F-01: The readmission definition counts things that are not readmissions (Severity: High)
 
 - **What it is:** "A discharge followed by a new encounter for the same patient within 30 days" includes outpatient visits, patients who died, planned returns, transfers and same-day returns, and does not say which specialty owns a readmission.
 - **How I detected it:** P19 (readmission holes), P07 (discharge outcome by visit type), P06 (dates).
@@ -52,11 +52,11 @@ Ranking basis: how much the finding changes one of the four answers, multiplied 
   - 1,681 follow a discharge marked "planned readmission"; 2,038 follow a transfer; 1,363 are same-day returns only.
   - 5,611 discharges fall in the last 30 days of the data, so their outcome cannot be seen yet.
   - 565 visits have no discharge date and drop out of the count without any message.
-- **Effect on the client's number:** the literal rule gives 25.0% (34,589 / 138,123). Excluding outpatient and emergency visits, deaths, planned returns, transfers and the last 30 days, and counting only a new inpatient admission 1 to 30 days later, gives 6.0% (1,429 / 23,931). The specialty that owns a readmission is undecided for 87% of them.
+- **Effect on the client's number:** the literal rule gives 25.0% (34,589 / 138,123). Excluding outpatient and emergency visits, deaths, planned returns, transfers and the last 30 days, and counting only a new inpatient admission 1 to 30 days later, gives 6.0% (1,429 / 23,931). The specialty that owns a readmission is undecided for 87% of them. The rule also changes which specialty looks worst: Oncology under the literal rule (27.85%), General Surgery (6.67%) and Orthopaedics (6.56%) under the adjusted one, with Oncology fourth (`measurements/answers/after_q3_readmission_rate_sample.txt`).
 - **What I did about it:** the layer stores, per visit, the days to the patient's next visit, the literal readmission flag, and whether the visit counts under the adjusted rule. Q3 shows both rates side by side per specialty. The rule lives in one place in `02_refresh.sql`; changing it is one expression and a re-run. Readmissions are attributed to the discharging specialty.
 - **Residual risk:** the choice of rule is a clinical and financial decision for Dr Mensah. Until she makes it, the penalty figure is uncertain by a factor of about four.
 
-### F-02: Provider department history before 1 July 2025 was never recorded — Severity: High
+### F-02: Provider department history before 1 July 2025 was never recorded (Severity: High)
 
 - **What it is:** providers store only their current department. Visits record a department only from a system upgrade on 1 July 2025.
 - **How I detected it:** P04 (department filled 0.0% every month to June 2025, 100.0% every month from July 2025), P18, P18b.
@@ -65,7 +65,7 @@ Ranking basis: how much the finding changes one of the four answers, multiplied 
 - **What I did about it:** `dim_provider` is a Type 2 history (ADR-004), back-filled from the visits: 289 providers high confidence, 29 movers medium confidence (move placed after the last visit in the old department), everyone before July 2025 low confidence. After the upgrade, each visit uses its own recorded department. From now on every refresh records department changes.
 - **Residual risk:** before July 2025 nothing can be confirmed; the exact day of each move is unknown; a future move is dated to the refresh that notices it (at most a day late).
 
-### F-03: Every diagnosis code is written two ways — Severity: High
+### F-03: Every diagnosis code is written two ways (Severity: High)
 
 - **What it is:** the same code appears with and without the dot (for example `E11.9` and `E119`), because codes are typed by hand in more than one system.
 - **How I detected it:** P14, P21.
@@ -74,7 +74,7 @@ Ranking basis: how much the finding changes one of the four answers, multiplied 
 - **What I did about it:** codes are standardised (dot removed, upper case) before counting; Q2 now returns the 300 real combinations, and the counts match a direct count from the clinical tables (test T05).
 - **Residual risk:** low; a future third spelling would need the one rule extended.
 
-### F-04: Some visits are billed twice — Severity: Medium
+### F-04: Some visits are billed twice (Severity: Medium)
 
 - **What it is:** two identical bill lines (same visit, same amount, same bill date).
 - **How I detected it:** P08, P08b, P20.
@@ -83,7 +83,7 @@ Ranking basis: how much the finding changes one of the four answers, multiplied 
 - **What I did about it:** exact copies are counted once in `fact_billing`; the one two-bill visit with different amounts is kept as two charges. Layer revenue equals clinical revenue minus exactly this amount (test T03).
 - **Residual risk:** I cannot confirm with the billing team that these are errors rather than two genuine identical charges.
 
-### F-05: Bills that point to a visit that does not exist — Severity: Medium
+### F-05: Bills that point to a visit that does not exist (Severity: Medium)
 
 - **What it is:** no rule in the database stops a bill referring to a missing visit.
 - **How I detected it:** P02, P03.
@@ -92,7 +92,7 @@ Ranking basis: how much the finding changes one of the four answers, multiplied 
 - **What I did about it:** kept in `fact_billing` under "Unknown" specialty, so revenue totals still match billing.
 - **Residual risk:** the specialty of this money cannot be recovered.
 
-### F-06: Specialty is stored twice and the two copies disagree — Severity: Medium
+### F-06: Specialty is stored twice and the two copies disagree (Severity: Medium)
 
 - **What it is:** each visit carries its own copy of the specialty, written by the front end, as well as the provider's specialty.
 - **How I detected it:** P05, P05b, P05c.
@@ -101,7 +101,7 @@ Ranking basis: how much the finding changes one of the four answers, multiplied 
 - **What I did about it:** the layer uses the provider's specialty, the copy the front end did not write; the visit's copy is used only where the provider is unknown.
 - **Residual risk:** if some visits were genuinely seen under another specialty, they are counted under the provider's.
 
-### F-07: Missing and impossible discharge dates — Severity: Medium
+### F-07: Missing and impossible discharge dates (Severity: Medium)
 
 - **What it is:** visits never closed, and visits discharged before they were admitted.
 - **How I detected it:** P06, P19.
@@ -110,7 +110,7 @@ Ranking basis: how much the finding changes one of the four answers, multiplied 
 - **What I did about it:** marked `valid_discharge = false` and excluded from the adjusted readmission rate; never-discharged visits are excluded from both rates (they have no discharge to count from); all are still counted in visit volumes.
 - **Residual risk:** small (under 1%).
 
-### F-08: Possible duplicate patients — Severity: Low
+### F-08: Possible duplicate patients (Severity: Low)
 
 - **What it is:** the same name and date of birth under two patient numbers.
 - **How I detected it:** P12, P12b.
@@ -119,7 +119,7 @@ Ranking basis: how much the finding changes one of the four answers, multiplied 
 - **What I did about it:** not merged, because I cannot confirm they are the same person; flagged as `possible_duplicate` in `dim_patient` for the records team.
 - **Residual risk:** readmissions slightly understated.
 
-### F-09: Visits pointing to missing providers or patients — Severity: Low
+### F-09: Visits pointing to missing providers or patients (Severity: Low)
 
 - **What it is:** no rule in the database stops these.
 - **How I detected it:** P02.
@@ -128,7 +128,7 @@ Ranking basis: how much the finding changes one of the four answers, multiplied 
 - **What I did about it:** kept under "Unknown" rather than dropped (test T10).
 - **Residual risk:** small.
 
-### F-10: Negative charges and payments above the charge — Severity: Low
+### F-10: Negative charges and payments above the charge (Severity: Low)
 
 - **What it is:** charges below zero, and payments larger than the charge.
 - **How I detected it:** P09, P09b.
@@ -137,7 +137,7 @@ Ranking basis: how much the finding changes one of the four answers, multiplied 
 - **What I did about it:** kept as recorded; listed under Could not verify.
 - **Residual risk:** if they are entry errors, revenue is slightly understated.
 
-### F-11: Problems in fields none of the four questions use — Severity: Low
+### F-11: Problems in fields none of the four questions use (Severity: Low)
 
 - **What it is:** 1,515 visits with two or three "primary" diagnoses (P15); 1,645 patients born after they registered, 24 with a future birth date and 70 born before 1900 (P13).
 - **Effect on the client's number:** none of the four answers use these fields.
@@ -154,6 +154,7 @@ Ranking basis: how much the finding changes one of the four answers, multiplied 
 | Bill month might differ from visit month | Revenue could land in the wrong month | Never happens in this extract: 0 bills in a different month from their visit (P10) |
 | Almost every outpatient visit discharged the same day | Looks like a default value | Normal for outpatient care |
 | 12 inactive providers with 5,229 visits | Inactive staff recording care | They left after treating patients; no visit is dated before any provider's hire date (P16) |
+| 208 procedures performed by a different provider from the one on the visit | Looks like a mismatch | Normal: a procedure (an X-ray, a scan) is often done by someone other than the doctor who saw the patient; none of the four questions depends on it |
 | No foreign keys in the clinical schema | Looks like a design fault | Only a fault where bad rows actually got in: 0 broken links for diagnoses, procedures and providers' departments (P02). The broken ones are listed above |
 
 ## Could not verify

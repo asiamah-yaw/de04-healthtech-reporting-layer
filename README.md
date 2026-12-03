@@ -1,6 +1,6 @@
 # HealthTech Analytics: reporting layer (DE04 Data Modeling and Storage)
 
-A separate reporting layer, on the same PostgreSQL server, that answers four leadership questions in about **2 milliseconds** at today's volume and at three times it, **without touching the clinical system**. Before it, the same questions took 2 to 40 seconds, and readmission did not finish in 10 minutes.
+A separate reporting layer, on the same PostgreSQL 16.15 server, that answers four leadership questions in about **2 milliseconds** at today's volume and at three times it, **without touching the clinical system**. Before it, the same questions took 2 to 40 seconds, and readmission did not finish in 10 minutes.
 
 **Grain of the central table: one row of `fact_encounter` is one patient visit (encounter).**
 
@@ -8,8 +8,8 @@ A separate reporting layer, on the same PostgreSQL server, that answers four lea
 
 | # | Deliverable | Where |
 |---|---|---|
-| 1 | Written diagnosis: four questions as-is with timings, findings ranked by risk | [`data_findings.md`](data_findings.md), queries in [`sql/01_before/`](sql/01_before), checks in [`sql/00_profiling/`](sql/00_profiling) |
-| 2 | Reporting layer: ERDs, DDL, load and refresh, four questions re-answered with timings at x4 and x12 | [`diagrams/`](diagrams), [`sql/02_layer/`](sql/02_layer), [`sql/03_load/`](sql/03_load), [`sql/04_after/`](sql/04_after), [`measurement_report.md`](measurement_report.md), [`docs/layer_explained.md`](docs/layer_explained.md), [`docs/refresh.md`](docs/refresh.md) |
+| 1 | Written diagnosis: four questions as-is with timings, findings ranked by risk | [`data_findings.md`](data_findings.md), queries in [`sql/01_before/`](sql/01_before), checks in [`sql/00_profiling/`](sql/00_profiling), answers in [`measurements/answers/`](measurements/answers) |
+| 2 | Reporting layer: ERDs, DDL, load and refresh, four questions re-answered with timings at x4 and x12 | [`diagrams/`](diagrams), [`sql/02_layer/`](sql/02_layer), [`sql/03_load/`](sql/03_load), [`sql/04_after/`](sql/04_after), [`measurement_report.md`](measurement_report.md), change request [`sql/07_change_request/`](sql/07_change_request), [`docs/layer_explained.md`](docs/layer_explained.md), [`docs/refresh.md`](docs/refresh.md) |
 | 3 | Decision notes: 6 ADRs and the NoSQL memo | [`decisions/`](decisions) |
 | 4 | One-page memo to Dr Mensah | [`client_memo.md`](client_memo.md) |
 | 5 | Improvement beyond the brief, built | [`improvement.md`](improvement.md), [`sql/06_improvement/`](sql/06_improvement) |
@@ -22,6 +22,7 @@ A separate reporting layer, on the same PostgreSQL server, that answers four lea
 | Q2 Diagnosis and procedure combinations | 4.8 s / 40.3 s | 4.4 s / 38.2 s | 2.2 ms / 2.3 ms |
 | Q3 Readmission rate by specialty | > 10 min / > 10 min | 4.2 s / 14.6 s | 2.6 ms / 2.1 ms |
 | Q4 Revenue by specialty and month | 2.0 s / 6.0 s | 2.5 s / 8.8 s | 2.0 ms / 1.9 ms |
+| Change request CR-1 (new question, no schema change) | | | 241 ms / 754 ms |
 | Nightly refresh | | | 57 s / 2 min 15 s |
 
 ## Repository map
@@ -38,13 +39,16 @@ sql/03_load/          one-time provider history back-fill; the nightly refresh
 sql/04_after/         Q1 to Q4 on the reporting layer
 sql/05_index_only/    the "just add indexes" alternative, on a throwaway copy
 sql/06_improvement/   refresh health check and a failure demo
+sql/07_change_request/ a new question answered with no schema change (LO4)
 sql/tests/            13 correctness checks, run-twice fingerprint, race-condition demo
-measurements/         every timing run (results.csv), query plans, profiling and test output
-measure.ps1, run_before.ps1, run_after.ps1, run_index_only.ps1   timing harness
+measurements/         every timing run (results.csv), query plans, profiling, test output, answers/
+measure.ps1, run_before.ps1, run_after.ps1, run_index_only.ps1, save_answers.ps1   timing harness
 docker-compose.yml, .env.example, scale_up.py, schema.sql, load.sql, data/   environment and clinical extract
 ```
 
-## How to run everything (Windows PowerShell; commands are the same on Linux/macOS)
+## How to run everything (Windows PowerShell)
+
+The `docker compose` and `psql` lines work the same on Linux or macOS; the `.ps1` timing scripts are PowerShell.
 
 ```powershell
 # 1. Server (1 CPU, 1 GB, shared_buffers=128MB): set your own password in .env
@@ -77,6 +81,7 @@ docker compose exec -T db psql -U healthtech -d healthtech_x4 -X -f /lab/sql/06_
 .\run_after.ps1
 docker compose exec -T db psql -U healthtech -d healthtech_x4 -X -f /lab/sql/tests/01_layer_checks.sql
 .\run_index_only.ps1                  # after sql/05_index_only/00_setup_index_only_copy.sql
+.\save_answers.ps1                    # needs the layer built on healthtech (sample) too
 ```
 
 PowerShell blocks scripts by default; run `Set-ExecutionPolicy -Scope Process Bypass` once per terminal. The password lives only in `.env`, which git ignores.
