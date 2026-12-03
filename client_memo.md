@@ -19,6 +19,7 @@ All four reports now answer in about 2 thousandths of a second, at today's volum
 - One to three minutes of work each night.
 - **Reports show figures up to last night, not today.** Bear this in mind before quoting a number in a meeting.
 - One person on your team who can re-run the nightly update. They do not have to remember to check: by 06:30 each morning the system tells them if last night's update failed or did not run.
+- **Not a black box:** the nightly update is written down step by step, with a one-page diagram and the reason for each choice, so anyone on your team can follow and run it, not one analyst alone.
 
 ## What I did not do, and why
 
