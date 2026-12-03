@@ -45,7 +45,7 @@ The brief asks for answers "fast enough to pull up mid-meeting" and for "inside 
 | Q4 indexes only, x12 | 1 + 5 | 8.83 s | 9.21 s | 11.25 s | No |
 | Change request CR-1 (new question, no schema change), x4 | 1 + 5 | 241 ms | 556 ms | 1.27 s | Yes |
 | Change request CR-1, x12 | 1 + 5 | 754 ms | 1.04 s | 1.04 s | Yes |
-| Refresh (whole layer), x4 | 1 | 56.7 s | | | Runs overnight |
+| Refresh (whole layer), x4 | 2 | 56.7 s first run, 70.6 s on the re-run (`tests_refresh_twice_x4.txt`) | | | Runs overnight |
 | Refresh (whole layer), x12 | 1 | 2 min 15.5 s | | | Runs overnight |
 
 ## Before / after
