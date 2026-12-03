@@ -1,0 +1,49 @@
+# Refresh: schedule, steps, failure handling, who runs it
+
+Flow diagram: `diagrams/refresh_flow.md`. Code: `sql/03_load/02_refresh.sql` (plain, commented SQL, read top to bottom). Decision record: `decisions/ADR-005`.
+
+## Schedule
+
+- **Every night at 02:00**, after the day's clinical activity and well before the first morning meeting.
+- **Run by the scheduler that already exists on the database server** (cron on Linux, Task Scheduler on Windows). No new product.
+- **Duration (measured on the lab server):** 57 seconds at today's volume, 2 minutes 15 seconds at three times it. Even at 20% growth a year this stays far inside the overnight window.
+- **Freshness:** reports show data up to the previous night.
+
+Example cron entry (Linux database host):
+
+```
+0 2 * * *  psql -d healthtech -v ON_ERROR_STOP=1 -f /path/to/sql/03_load/02_refresh.sql >> /var/log/reporting_refresh.log 2>&1
+```
+
+## Order of steps (and why in this order)
+
+| # | Step | Why here |
+|---|---|---|
+| 1 | Take the advisory lock; if already held, log `skipped_already_running` and stop | Two refreshes at once can double the numbers (demo in `measurements/tests_race_demo.txt`) |
+| 2 | Log `running` (saved on its own) | If anything later crashes, this note stays behind for the health check |
+| 3 | `BEGIN` | Everything below appears to readers at once, or not at all |
+| 4 | Dimensions: specialties, departments, patients, diagnosis codes (standardised), procedures, dates | Facts point at them, so they come first |
+| 5 | Provider history: close versions whose department changed, open new ones | Must be done before visits are matched to provider versions |
+| 6 | `fact_encounter`: every visit, plus readmission flags | The grain; everything else depends on it |
+| 7 | `fact_billing`: every distinct bill (exact duplicates once; unlinked bills under Unknown) | Needs the visit's specialty |
+| 8 | Bridges: visit to diagnoses, visit to procedures | |
+| 9 | Four summary tables (Q1 to Q4) | Built from the facts just loaded |
+| 10 | Mark the run `succeeded`, `COMMIT` | Readers switch to the new numbers here |
+| 11 | Refresh statistics, release the lock | So the database plans the next queries well |
+
+Dimensions before facts, the same order every time, so two parts of the load can never wait on each other in a circle (deadlock).
+
+## What happens on failure
+
+- **Any error stops the script** (`ON_ERROR_STOP`) and the transaction rolls back: **reports keep showing yesterday's complete numbers**, never a half-loaded mix.
+- The `running` row stays in `reporting.refresh_log`, so `reporting.refresh_health` shows **FAIL** on checks 1 and 2 the next time anyone looks.
+- **Fix:** read the error in the scheduler's log, fix the cause, and simply **run the refresh again**. It is safe to run any number of times (`measurements/tests_refresh_twice_x4.txt`: identical fingerprint before and after).
+- If someone starts a refresh while another is running, the second one does nothing and says so; no harm done.
+
+## Who can run it
+
+- **Scheduled:** the server's scheduler, nightly.
+- **By hand:** anyone on the clinical informatics team with access to the reporting schema:
+  `psql -d healthtech -v ON_ERROR_STOP=1 -f sql/03_load/02_refresh.sql`
+- **Checking it worked:** `SELECT * FROM reporting.refresh_health;` (all OK = good).
+- **One-time setup only** (new server): `sql/02_layer/01_reporting_schema.sql`, then `sql/03_load/01_backfill_provider_history.sql`, then the refresh. Re-running the schema script drops provider history, so it is not part of the nightly job.
