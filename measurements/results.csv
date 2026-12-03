@@ -155,3 +155,17 @@
 2026-12-03T06:33:24,x12-index-only,healthtech_x12,q4_revenue,warm4,9012.672,ok
 2026-12-03T06:33:34,x12-index-only,healthtech_x12,q4_revenue,warm5,8652.29,ok
 2026-12-03T06:33:34,x12-index-only,healthtech_x12,q4_revenue,warm_median,8825.598,ok
+2026-12-03T09:15:42,x4-change-request,healthtech_x4,cr1_readmission_by_department_quarter,cold,1268.907,ok
+2026-12-03T09:15:43,x4-change-request,healthtech_x4,cr1_readmission_by_department_quarter,warm1,556.145,ok
+2026-12-03T09:15:44,x4-change-request,healthtech_x4,cr1_readmission_by_department_quarter,warm2,231.44,ok
+2026-12-03T09:15:45,x4-change-request,healthtech_x4,cr1_readmission_by_department_quarter,warm3,222.822,ok
+2026-12-03T09:15:46,x4-change-request,healthtech_x4,cr1_readmission_by_department_quarter,warm4,432.621,ok
+2026-12-03T09:15:46,x4-change-request,healthtech_x4,cr1_readmission_by_department_quarter,warm5,241.172,ok
+2026-12-03T09:15:46,x4-change-request,healthtech_x4,cr1_readmission_by_department_quarter,warm_median,241.172,ok
+2026-12-03T09:15:56,x12-change-request,healthtech_x12,cr1_readmission_by_department_quarter,cold,807.237,ok
+2026-12-03T09:15:57,x12-change-request,healthtech_x12,cr1_readmission_by_department_quarter,warm1,753.979,ok
+2026-12-03T09:15:59,x12-change-request,healthtech_x12,cr1_readmission_by_department_quarter,warm2,678.59,ok
+2026-12-03T09:16:00,x12-change-request,healthtech_x12,cr1_readmission_by_department_quarter,warm3,620.625,ok
+2026-12-03T09:16:01,x12-change-request,healthtech_x12,cr1_readmission_by_department_quarter,warm4,1037.611,ok
+2026-12-03T09:16:03,x12-change-request,healthtech_x12,cr1_readmission_by_department_quarter,warm5,968.82,ok
+2026-12-03T09:16:03,x12-change-request,healthtech_x12,cr1_readmission_by_department_quarter,warm_median,753.979,ok
