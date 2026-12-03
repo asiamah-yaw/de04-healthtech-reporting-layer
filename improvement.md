@@ -13,12 +13,16 @@ The reporting layer is only worth having if it is up to date and agrees with the
 | 1 | Last refresh | last attempt did not succeed (FAIL) or last success older than 26 hours (WARN) |
 | 2 | Stuck or crashed refresh | a run still marked "running" after an hour: the refresh died half way |
 | 3 | Overlapping attempts | a second refresh was stopped by the lock in the last 7 days |
-| 4 | Visits: layer vs clinical | counts differ |
-| 5 | Bills: layer vs clinical | counts differ after removing exact duplicates |
-| 6 | Revenue: layer vs clinical | totals differ by any amount |
-| 7 | Most recent visit | the newest visit in the clinical system is missing from the layer |
+| 4 | Visits: layer vs clinical at last refresh | counts differ |
+| 5 | Bills: layer vs clinical at last refresh | counts differ, with exact duplicates counted once |
+| 6 | Revenue: layer vs clinical at last refresh | totals differ by any amount |
+| 7 | Most recent visit present in the layer | the newest visit the clinical system held at the last refresh is missing from the layer |
 
 It works because the refresh writes "running" to its log before it starts and "succeeded" only in its final transaction: a crash leaves the "running" note behind, while yesterday's numbers stay in place. The next refresh closes that note as "failed", so once a re-run succeeds the check clears by itself.
+
+For checks 4 to 7, the refresh records what the clinical system held, from the same moment it loads from, and the health check compares the layer with those figures. It never reads the clinical tables, so it is safe to look at any time of day, and new visits arriving after the night's refresh do not raise false alarms.
+
+**What an independent review changed:** the first version compared the layer with the live clinical tables. On a live system that would show FAIL every morning, because new visits arrive after 02:00, and it would read the clinical system during the day. It now compares with the recorded figures. Tested both ways on a separate test server: a new visit added to clinical after the refresh left every check OK; a visit removed from the layer turned check 4 to FAIL.
 
 **Evidence that it works** (`measurements/`):
 - `improvement_health_x4.txt`, `improvement_health_x12.txt`: all seven OK; at x12 the layer matches the clinical system to the cent (3,172,816,636.92).
@@ -36,5 +40,5 @@ It works because the refresh writes "running" to its log before it starts and "s
 ## What it cost
 
 - About one hour to build and test; one view and one demo script, plain SQL, no new product.
-- Running it reads the clinical visit and bill tables once (a few seconds at today's size), so it should be run outside clinical peak hours, for example straight after the nightly refresh.
+- Reading it touches only the reporting tables.
 - Limits: it reports, it does not send alerts (that would need an email or messaging service, a new product this year); it checks totals, not every row.

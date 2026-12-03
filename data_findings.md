@@ -10,14 +10,14 @@ The clinical extract records care correctly one visit at a time, but it cannot a
 |---|---|---|
 | Q1 How busy is each specialty, by month | 3.0 s | 14.1 s |
 | Q2 Which diagnoses and procedures go together | 4.8 s | 40.3 s |
-| Q3 Readmission rate by specialty | did not finish in 10 minutes | did not finish in 10 minutes |
+| Q3 Readmission rate by specialty | did not finish in 10 minutes written the obvious way; 3.47 s written well | did not finish in 10 minutes written the obvious way; 14.02 s written well |
 | Q4 Revenue by specialty, by month | 2.0 s | 6.0 s |
 
-Q1 and Q2 slow down faster than the data grows (Q2: 8.4x slower for 3x the data), because their working space no longer fits in memory and spills to disk (plan: `measurements/plans/before_q2_dx_px_combinations_x12.txt`, "external merge Disk"). Q3 re-reads every visit for every discharge (about 300 billion comparisons at x4), so it cannot be answered on the clinical system at all. The reporting layer answers all four in about 2 ms at both sizes.
+Q1 and Q2 slow down faster than the data grows (Q2: 8.4x slower for 3x the data), because their working space no longer fits in memory and spills to disk (plan: `measurements/plans/before_q2_dx_px_combinations_x12.txt`, "external merge Disk"). Q3 written the obvious way re-reads every visit for every discharge (about 300 billion comparisons at x4) and never finishes. Written well (one pass with a window function, `sql/01_before/q3b_readmission_rate_window.sql`), it takes 3.47 s at x4 and 14.02 s at x12, misses the 2-second target at both sizes, and still reads every visit on the system bedside care depends on. The reporting layer answers all four in about 2 ms at both sizes.
 
 **Correctness:** the three most serious problems are that the readmission definition counts things that are not readmissions, that provider department history before 1 July 2025 was never recorded, and that every diagnosis code is written two ways (which splits the Q2 answer).
 
-All counts come from `sql/00_profiling/profile_checks.sql` (checks P01 to P21; P22 in `p22_procedure_provider.sql`), saved in `measurements/profiling_sample.txt`, `profiling_x4.txt`, `profiling_x12.txt` and `profiling_p22_sample.txt`. The answers to the four questions, before and after, are saved in `measurements/answers/`. Money is in the billing system's own currency, which the extract does not name, and is not adjusted for inflation. Unless stated, figures are from the original sample extract; the scaled copies show the same proportions at every size (e.g. 1.01%, 4.50%, 0.240%).
+All counts come from `sql/00_profiling/profile_checks.sql` (checks P01 to P21; P22 in `p22_procedure_provider.sql`), saved in `measurements/profiling_sample.txt`, `profiling_x4.txt`, `profiling_x12.txt` and `profiling_p22_sample.txt`. The answers to the four questions, before and after, are saved in `measurements/answers/`, including the well-written readmission before-answer, `before_q3b_readmission_rate_window_sample.txt`. Money is in the billing system's own currency, which the extract does not name, and is not adjusted for inflation. Unless stated, figures are from the original sample extract; the scaled copies show the same proportions at every size (e.g. 1.01%, 4.50%, 0.240%).
 
 ## Reconciliation
 
@@ -35,6 +35,8 @@ All counts come from `sql/00_profiling/profile_checks.sql` (checks P01 to P21; P
 | Revenue: reporting layer (x4) | 1,057,605,545.64 | -3,491,282.40 | Exactly the value of the duplicate lines (test T03; health check line 6) |
 | Q3 discharges: clinical visits with a discharge date (x4) | 552,492 | | |
 | Q3 discharges in the layer's summary (x4) | 552,492 | 0 | 2,260 visits never discharged are excluded, as in the literal rule (test T07) |
+| Q3 readmissions: before answer (well written) / layer, literal rule (sample) | 34,589 / 34,589 | 0 | Same rule, same count; each specialty's figures differ slightly (under 1% per specialty, e.g. General Surgery 7,481 / 7,438 discharges) because the before-queries use the specialty copy stored on the visit and the layer uses the provider's (F-06) |
+| Q1 and Q4: before answers / layer (sample) | | 1.01% of visits counted under a different specialty | Same reason (F-06): the before-queries use the visit's specialty copy, the layer the provider's |
 | Q2 combinations: before answer / layer (sample) | 555 / 300 | -255 | Same combination split by two code spellings in the before answer (F-03); `measurements/answers/before_q2_dx_px_combinations_sample.txt` vs `after_q2_dx_px_combinations_sample.txt` |
 
 ## Findings, ranked by risk

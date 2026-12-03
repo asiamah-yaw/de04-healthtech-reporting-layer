@@ -181,7 +181,13 @@ CREATE TABLE refresh_log (
     finished_at   timestamptz,
     status        text NOT NULL,                -- running | succeeded | failed | skipped_already_running
     as_of_date    date NOT NULL DEFAULT current_date,
-    notes         text
+    notes         text,
+    -- what the clinical system held at this refresh (same snapshot as the load);
+    -- the health check compares the layer with these instead of reading clinical by day
+    src_visits        bigint,
+    src_bills         bigint,
+    src_revenue       numeric,
+    src_latest_visit  date
 );
 
 -- Fixed "Unknown" members, so a reference to something missing is counted, not dropped.

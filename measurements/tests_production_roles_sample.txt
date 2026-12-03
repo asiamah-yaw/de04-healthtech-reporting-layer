@@ -1,0 +1,29 @@
+﻿BEGIN
+CREATE ROLE
+CREATE ROLE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+ result |                  check_name                   | expected | actual 
+--------+-----------------------------------------------+----------+--------
+ PASS   | R1 loader can read clinical visits            | t        | t
+ PASS   | R2 loader cannot add clinical visits          | f        | f
+ PASS   | R3 loader cannot change clinical bills        | f        | f
+ PASS   | R4 loader cannot delete clinical diagnoses    | f        | f
+ PASS   | R5 loader can reload the reporting fact table | t        | t
+ PASS   | R6 reader can read the reports                | t        | t
+ PASS   | R7 reader can read the health check           | t        | t
+ PASS   | R8 reader cannot read clinical data           | f        | f
+ PASS   | R9 reader cannot change the reports           | f        | f
+(9 rows)
+
+ROLLBACK
+ roles_left_behind 
+-------------------
+                 0
+(1 row)
+

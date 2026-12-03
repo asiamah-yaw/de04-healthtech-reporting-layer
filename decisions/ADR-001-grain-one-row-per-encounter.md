@@ -41,6 +41,6 @@ One row of `fact_encounter` is one patient visit (encounter). Bills live in a se
 
 ## What this survives
 
-- 3x the data: refresh 2 min 15 s, every answer about 2 ms (measurement report).
+- 3x the data: refresh 2 min 15 s (2 min 54 s after the review changes), every answer about 2 ms (measurement report).
 - A change request, tested: "readmissions by department by quarter, in the department each visit actually happened in" (`sql/07_change_request/cr1_readmission_by_department_quarter.sql`) is one new query on `fact_encounter` joined to `dim_department` and `dim_date`, with no table or load change. It answers in 241 ms at x4 and 754 ms at x12 (`measurement_report.md`). A coarser grain (Alternative A) could not answer it at all.
 - Running the refresh twice: identical results (test fingerprint).

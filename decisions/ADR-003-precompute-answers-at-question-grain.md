@@ -18,7 +18,7 @@ The refresh builds four summary tables from the facts, inside the same transacti
 
 - **How it would work:** the four questions query `fact_encounter` and `fact_billing` directly.
 - **Why it is attractive:** nothing extra to keep in step.
-- **Why rejected:** correct, but seconds rather than milliseconds at 3x on this hardware, and it grows with the data.
+- **Why rejected:** measured (`sql/08_facts_direct/`, `measurement_report.md`). Straight from the fact tables the four questions take 2.04 s, 1.89 s, 403 ms and 387 ms at x4, and 11.27 s, 16.94 s, 1.44 s and 1.25 s at x12. Q1 and Q2 need the summary tables to stay under 2 seconds at x12 (Q1 already misses at x4). Q3 and Q4 would stay under 2 seconds without them, but still grow with the data; they are summarised too for consistency: one pattern, one refresh, and answers that do not grow with the data.
 
 ### Alternative B: materialised views
 
@@ -33,7 +33,7 @@ The refresh builds four summary tables from the facts, inside the same transacti
 ## Consequences
 
 - **What this buys:** all four answers in about 2 ms (cold under 30 ms) at both sizes; answers no longer grow with the data.
-- **What this costs:** the work moves into the nightly refresh (57 s at x4, 2 min 15 s at x12), and answers are as fresh as the last refresh (up to one day old).
+- **What this costs:** the work moves into the nightly refresh (57 s at x4, 2 min 15 s at x12; 1 min 10 s and 2 min 54 s after the review changes), and answers are as fresh as the last refresh (up to one day old).
 - **What it costs the client if I am wrong:** a summary that disagrees with its facts would show a wrong number quickly. Tests T04 to T07 and the refresh health check compare them on every run.
 - **What would make me revisit this:** a need for same-day figures, or questions that the summaries' grains cannot serve (they would then go to the fact tables, which still exist).
 

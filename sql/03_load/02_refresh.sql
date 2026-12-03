@@ -40,7 +40,10 @@ WHERE status = 'running';
 -- ---- 2. Log the start (committed on its own, so a crash leaves a visible "running") --
 INSERT INTO refresh_log (status) VALUES ('running') RETURNING run_id \gset
 
-BEGIN;
+-- REPEATABLE READ: every statement below reads the clinical tables as they were at the
+-- first one. On a live system, a bill saved half way through the load cannot point to a
+-- visit the load has not seen (it would otherwise land under "Unknown").
+BEGIN ISOLATION LEVEL REPEATABLE READ;
 
 -- ---- 3. Small dimensions: insert new rows, update changed names ---------------
 INSERT INTO dim_specialty (specialty_sk, specialty_name)
@@ -246,14 +249,30 @@ SELECT b.specialty_sk, d.month_start, sum(b.charge_amount), count(*)
 FROM fact_billing b JOIN dim_date d ON d.date_key = b.billed_date_key
 GROUP BY 1, 2;
 
--- ---- 9. Done: log success and commit everything at once ---------------------------
+-- ---- 9. Record what the clinical system held, from the same snapshot as the load -------
+-- The health check compares the layer with these figures, so it never has to read the
+-- clinical tables during the day, and new visits arriving after the refresh do not
+-- make it raise false alarms.
+UPDATE refresh_log r SET
+       src_visits       = (SELECT count(*) FROM clinical.encounters),
+       src_latest_visit = (SELECT max(admission_date) FROM clinical.encounters),
+       src_bills        = b.bills,
+       src_revenue      = b.revenue
+  FROM (SELECT count(*) FILTER (WHERE copy_no = 1) AS bills,               -- exact duplicates once (F-04)
+               sum(charge_amount) FILTER (WHERE copy_no = 1) AS revenue
+          FROM (SELECT charge_amount, row_number() OVER (PARTITION BY encounter_id, charge_amount, billed_at
+                                                         ORDER BY billing_id) AS copy_no
+                  FROM clinical.billing) x) b
+ WHERE r.run_id = :run_id;
+
+-- ---- 10. Done: log success and commit everything at once --------------------------
 UPDATE refresh_log SET status = 'succeeded', finished_at = clock_timestamp(),
        notes = format('encounters=%s bills=%s', (SELECT count(*) FROM fact_encounter), (SELECT count(*) FROM fact_billing))
  WHERE run_id = :run_id;
 
 COMMIT;
 
--- ---- 10. Fresh statistics so the planner knows the new sizes --------------------
+-- ---- 11. Fresh statistics so the planner knows the new sizes --------------------
 ANALYZE reporting.fact_encounter, reporting.fact_billing,
         reporting.bridge_encounter_diagnosis, reporting.bridge_encounter_procedure,
         reporting.agg_specialty_month, reporting.agg_dx_px_combination,

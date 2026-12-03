@@ -1,0 +1,59 @@
+﻿                                                                                                                                       QUERY PLAN                                                                                                                                       
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=251173.58..251173.61 rows=12 width=62) (actual time=3524.035..3524.156 rows=12 loops=1)
+   Sort Key: (round(((100.0 * (count(*) FILTER (WHERE ((counted.admissions_next_30d - CASE WHEN ((counted.admission_date >= counted.discharge_date) AND (counted.admission_date <= (counted.discharge_date + 30))) THEN 1 ELSE 0 END) > 0)))::numeric) / (count(*))::numeric), 2)) DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=220 read=12107, temp read=7371 written=7400
+   ->  GroupAggregate  (cost=251165.62..251173.36 rows=12 width=62) (actual time=3362.520..3524.103 rows=12 loops=1)
+         Group Key: s.specialty_name
+         Buffers: shared hit=217 read=12107, temp read=7371 written=7400
+         ->  Sort  (cost=251165.62..251166.45 rows=332 width=30) (actual time=3353.458..3421.831 rows=552492 loops=1)
+               Sort Key: s.specialty_name
+               Sort Method: external merge  Disk: 24272kB
+               Buffers: shared hit=217 read=12107, temp read=7371 written=7400
+               ->  Hash Join  (cost=86207.75..251151.72 rows=332 width=30) (actual time=1156.503..3079.101 rows=552492 loops=1)
+                     Hash Cond: (counted.specialty_id = s.specialty_id)
+                     Buffers: shared hit=214 read=12107, temp read=4337 written=4355
+                     ->  Subquery Scan on counted  (cost=86206.48..251135.61 rows=5536 width=20) (actual time=1120.469..2922.804 rows=552492 loops=1)
+                           Filter: (counted.kind = 'D'::text)
+                           Rows Removed by Filter: 554752
+                           Buffers: shared hit=214 read=12106, temp read=4337 written=4355
+                           ->  WindowAgg  (cost=86206.48..237296.16 rows=1107156 width=64) (actual time=1120.463..2787.160 rows=1107244 loops=1)
+                                 Buffers: shared hit=214 read=12106, temp read=4337 written=4355
+                                 ->  Gather Merge  (cost=86206.48..215153.04 rows=1107156 width=52) (actual time=1120.406..1621.818 rows=1107244 loops=1)
+                                       Workers Planned: 2
+                                       Workers Launched: 2
+                                       Buffers: shared hit=214 read=12106, temp read=4337 written=4355
+                                       ->  Sort  (cost=85206.45..86359.74 rows=461315 width=52) (actual time=1093.031..1171.829 rows=369081 loops=3)
+                                             Sort Key: "*SELECT* 1".patient_id, "*SELECT* 1".d
+                                             Sort Method: external merge  Disk: 12424kB
+                                             Buffers: shared hit=214 read=12106, temp read=4337 written=4355
+                                             Worker 0:  Sort Method: external merge  Disk: 11712kB
+                                             Worker 1:  Sort Method: external merge  Disk: 10560kB
+                                             ->  Result  (cost=0.00..26036.34 rows=461315 width=52) (actual time=7.311..537.291 rows=369081 loops=3)
+                                                   Buffers: shared hit=86 read=12106
+                                                   ->  Parallel Append  (cost=0.00..21423.19 rows=461315 width=52) (actual time=7.305..369.043 rows=369081 loops=3)
+                                                         Buffers: shared hit=86 read=12106
+                                                         ->  Subquery Scan on "*SELECT* 1"  (cost=0.00..10709.15 rows=230168 width=52) (actual time=3.444..181.268 rows=184164 loops=3)
+                                                               Buffers: shared hit=85 read=6011
+                                                               ->  Parallel Seq Scan on encounters encounters_1  (cost=0.00..8407.47 rows=230168 width=56) (actual time=3.440..139.824 rows=184164 loops=3)
+                                                                     Filter: (discharge_date IS NOT NULL)
+                                                                     Rows Removed by Filter: 753
+                                                                     Buffers: shared hit=85 read=6011
+                                                         ->  Parallel Seq Scan on encounters  (cost=0.00..8407.47 rows=231147 width=52) (actual time=5.851..239.149 rows=277376 loops=2)
+                                                               Buffers: shared hit=1 read=6095
+                     ->  Hash  (cost=1.12..1.12 rows=12 width=18) (actual time=36.010..36.011 rows=12 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                           Buffers: shared read=1
+                           ->  Seq Scan on specialties s  (cost=0.00..1.12 rows=12 width=18) (actual time=35.980..35.984 rows=12 loops=1)
+                                 Buffers: shared read=1
+ Planning:
+   Buffers: shared hit=111 read=18
+ Planning Time: 6.988 ms
+ JIT:
+   Functions: 45
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 3.322 ms, Inlining 0.000 ms, Optimization 2.299 ms, Emission 54.155 ms, Total 59.776 ms
+ Execution Time: 3552.350 ms
+(55 rows)
+

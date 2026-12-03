@@ -14,7 +14,7 @@ Your records are tightly connected: a visit belongs to a patient and a provider,
 
 A document store is fast when you fetch or save one whole record at a time by its key, such as one patient's chart. It is weak when the question crosses many records in a way the designer did not plan for, which is what reporting is. The reporting layer we built is already "shaped for the questions", the main idea document stores borrow, but it keeps exact joins and totals. For the other answer to be right, your reports would need to be about single records fetched by key, or your data would need no reliable links between records. Neither is true.
 
-On the indexes camp: we tested it on a copy. It rescues the readmission report (from not finishing in 10 minutes to 4 to 15 seconds) but does not speed up the other three, and it adds 67 to 201 MB of indexes that the bedside system would have to update on every new visit and bill.
+On the indexes camp: we tested it on a copy. Indexes bring the readmission report from not finishing to 4 to 15 seconds, but a well-written report with no indexes at all is faster (3.47 to 14.02 seconds). So indexes fix a badly written report, not the problem. They do not speed up the other three reports, and they add 67 to 201 MB of indexes that the bedside system would have to update on every new visit and bill.
 
 ## Where a document or key-value store would fit
 

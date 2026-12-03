@@ -1,6 +1,6 @@
 # Refresh flow (`sql/03_load/02_refresh.sql`)
 
-Runs every night at 02:00 from the scheduler that already runs on the database server. Takes about 1 minute at today's volume and about 2 minutes 15 seconds at three times it (measured, lab server). Details: `docs/refresh.md`.
+Runs every night at 02:00 from the scheduler that already runs on the database server. Takes about 1 minute at today's volume and about 3 minutes at three times it (measured, lab server: 1 min 10 s and 2 min 54 s). Details: `docs/refresh.md`.
 
 ```mermaid
 flowchart TD
@@ -8,14 +8,15 @@ flowchart TD
     B -- yes --> C["Write skipped_already_running to refresh_log and stop"]
     B -- no --> B2["Close any earlier run still marked running<br/>(it crashed): mark it failed"]
     B2 --> D["Write running to refresh_log<br/>(saved on its own)"]
-    D --> E["BEGIN one transaction"]
+    D --> E["BEGIN one transaction<br/>(REPEATABLE READ: one moment in time)"]
     E --> F["Dimensions: specialties, departments, patients,<br/>diagnosis codes, procedures, dates"]
     F --> G["Provider history (Type 2):<br/>close changed versions, open new ones"]
     G --> H["fact_encounter: rebuild every visit,<br/>work out readmission flags"]
     H --> I["fact_billing: rebuild,<br/>exact duplicate bill lines counted once"]
     I --> J["Bridges: visit to diagnoses, visit to procedures"]
     J --> K["Four summary tables for Q1 to Q4"]
-    K --> L["Mark the run succeeded"]
+    K --> K2["Record what the clinical system held,<br/>for the health check"]
+    K2 --> L["Mark the run succeeded"]
     L --> M["COMMIT: readers switch from<br/>yesterday's numbers to today's at once"]
     M --> N["Refresh statistics, release the lock"]
     N --> Z["refresh_health shows OK"]

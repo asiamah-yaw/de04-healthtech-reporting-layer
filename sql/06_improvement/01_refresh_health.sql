@@ -9,8 +9,12 @@
 --   * Did the last refresh succeed, and when?          (stale or failed refresh)
 --   * Is a refresh stuck or did one crash half way?    ("running" for too long)
 --   * Did someone try to run two at once?              (skipped runs, ADR-005)
---   * Does the layer still agree with the clinical system? (visits, bills, revenue)
---   * Is the layer missing recent visits?              (latest visit date vs source)
+--   * Does the layer agree with what the clinical system held at the last refresh?
+--     (visits, bills, revenue, latest visit). The refresh records those figures from the
+--     same snapshot it loads from, so this view NEVER reads the clinical tables: it is
+--     safe to look at any time of day, and new visits arriving after the refresh do not
+--     raise false alarms. (Changed after review: the first version compared with the live
+--     clinical tables, which would show FAIL every morning on a live system.)
 -- Each line says OK, WARN or FAIL, with the numbers behind it.
 --
 -- Install once:  psql -d healthtech_x4 -f sql/06_improvement/01_refresh_health.sql
@@ -31,16 +35,11 @@ WITH last_ok AS (
 ), skipped AS (
     SELECT count(*) AS n FROM refresh_log
     WHERE status = 'skipped_already_running' AND started_at > now() - interval '7 days'
-), dup AS (
-    SELECT count(*) AS n, coalesce(sum(charge_amount), 0) AS value
-    FROM (SELECT charge_amount, row_number() OVER (PARTITION BY encounter_id, charge_amount, billed_at
-                                                  ORDER BY billing_id) AS copy_no
-          FROM clinical.billing) x WHERE copy_no > 1
 ), src AS (
-    SELECT (SELECT count(*) FROM clinical.encounters)                      AS visits,
-           (SELECT count(*) FROM clinical.billing) - (SELECT n FROM dup)   AS bills,
-           (SELECT sum(charge_amount) FROM clinical.billing) - (SELECT value FROM dup) AS revenue,
-           (SELECT max(admission_date) FROM clinical.encounters)           AS latest_visit
+    -- what the clinical system held at the last successful refresh (recorded by the refresh)
+    SELECT run_id, src_visits AS visits, src_bills AS bills, src_revenue AS revenue,
+           src_latest_visit AS latest_visit
+    FROM refresh_log WHERE status = 'succeeded' ORDER BY run_id DESC LIMIT 1
 ), lyr AS (
     SELECT (SELECT count(*) FROM fact_encounter)          AS visits,
            (SELECT count(*) FROM fact_billing)            AS bills,
@@ -67,25 +66,29 @@ SELECT 3, 'Overlapping refresh attempts (last 7 days)',
        format('%s attempt(s) stopped by the lock because another refresh was running', k.n)
 FROM skipped k
 UNION ALL
-SELECT 4, 'Visits: layer vs clinical',
-       CASE WHEN l.visits = s.visits THEN 'OK' ELSE 'FAIL' END,
-       format('clinical %s, layer %s, difference %s', s.visits, l.visits, s.visits - l.visits)
-FROM src s, lyr l
+SELECT 4, 'Visits: layer vs clinical at last refresh',
+       CASE WHEN s.visits IS NULL THEN 'WARN' WHEN l.visits = s.visits THEN 'OK' ELSE 'FAIL' END,
+       CASE WHEN s.visits IS NULL THEN 'no clinical figures recorded yet: run the refresh once'
+            ELSE format('clinical %s (refresh #%s), layer %s, difference %s', s.visits, s.run_id, l.visits, s.visits - l.visits) END
+FROM lyr l LEFT JOIN src s ON true
 UNION ALL
-SELECT 5, 'Bills: layer vs clinical (after removing exact duplicates)',
-       CASE WHEN l.bills = s.bills THEN 'OK' ELSE 'FAIL' END,
-       format('clinical %s, layer %s, difference %s', s.bills, l.bills, s.bills - l.bills)
-FROM src s, lyr l
+SELECT 5, 'Bills: layer vs clinical at last refresh (exact duplicates once)',
+       CASE WHEN s.bills IS NULL THEN 'WARN' WHEN l.bills = s.bills THEN 'OK' ELSE 'FAIL' END,
+       CASE WHEN s.bills IS NULL THEN 'no clinical figures recorded yet: run the refresh once'
+            ELSE format('clinical %s, layer %s, difference %s', s.bills, l.bills, s.bills - l.bills) END
+FROM lyr l LEFT JOIN src s ON true
 UNION ALL
-SELECT 6, 'Revenue: layer vs clinical',
-       CASE WHEN l.revenue = s.revenue THEN 'OK' ELSE 'FAIL' END,
-       format('clinical %s, layer %s, difference %s', s.revenue, l.revenue, s.revenue - l.revenue)
-FROM src s, lyr l
+SELECT 6, 'Revenue: layer vs clinical at last refresh',
+       CASE WHEN s.revenue IS NULL THEN 'WARN' WHEN l.revenue = s.revenue THEN 'OK' ELSE 'FAIL' END,
+       CASE WHEN s.revenue IS NULL THEN 'no clinical figures recorded yet: run the refresh once'
+            ELSE format('clinical %s, layer %s, difference %s', s.revenue, l.revenue, s.revenue - l.revenue) END
+FROM lyr l LEFT JOIN src s ON true
 UNION ALL
 SELECT 7, 'Most recent visit present in the layer',
-       CASE WHEN l.latest_visit = s.latest_visit THEN 'OK' ELSE 'WARN' END,
-       format('clinical latest visit %s, layer latest visit %s', s.latest_visit, l.latest_visit)
-FROM src s, lyr l;
+       CASE WHEN s.latest_visit IS NULL THEN 'WARN' WHEN l.latest_visit = s.latest_visit THEN 'OK' ELSE 'WARN' END,
+       CASE WHEN s.latest_visit IS NULL THEN 'no clinical figures recorded yet: run the refresh once'
+            ELSE format('clinical latest visit %s, layer latest visit %s', s.latest_visit, l.latest_visit) END
+FROM lyr l LEFT JOIN src s ON true;
 
 -- Show it straight away
 SELECT * FROM refresh_health ORDER BY check_no;

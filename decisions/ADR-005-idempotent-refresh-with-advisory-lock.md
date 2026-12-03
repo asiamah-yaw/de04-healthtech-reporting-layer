@@ -12,6 +12,8 @@ The layer is refreshed on a schedule, and schedules fail or get re-run by hand. 
 
 `02_refresh.sql` (1) takes `pg_try_advisory_lock` at the start; if another refresh holds it, it records `skipped_already_running` and stops without waiting; (2) writes a `running` log row on its own; (3) deletes and rebuilds every fact, bridge and summary inside one transaction, and marks the run `succeeded` just before the commit. It is a full rebuild, not incremental.
 
+The transaction runs at REPEATABLE READ, so every statement reads the clinical tables as they were at the first one. On a live system, a bill saved half way through the load cannot point to a visit the load has not seen. Just before marking the run `succeeded`, the refresh records what the clinical system held (visits, distinct bills, revenue, latest visit) from that same snapshot, in `refresh_log`, so the health check can compare the layer with it without reading the clinical tables.
+
 ## Alternatives considered
 
 ### Alternative A: raise the isolation level to serializable and retry
@@ -30,7 +32,7 @@ The layer is refreshed on a schedule, and schedules fail or get re-run by hand. 
 
 - **How it would work:** reload only recent months.
 - **Why it is attractive:** less work each night.
-- **Why rejected:** a full rebuild takes 57 s at today's size and 2 min 15 s at three times it (20% yearly growth would reach 3x in about six years); readmission flags depend on later visits and would need overlapping windows; and a timestamp watermark can miss rows committed late. Simplicity wins at this size.
+- **Why rejected:** a full rebuild takes 57 s at today's size and 2 min 15 s at three times it (1 min 10 s and 2 min 54 s after the review changes) (20% yearly growth would reach 3x in about six years); readmission flags depend on later visits and would need overlapping windows; and a timestamp watermark can miss rows committed late. Simplicity wins at this size.
 
 ## Consequences
 
@@ -43,3 +45,4 @@ The layer is refreshed on a schedule, and schedules fail or get re-run by hand. 
 
 - A crash half way: the transaction rolls back, yesterday's numbers stay, and the `running` row left behind is reported as FAIL by `reporting.refresh_health`. The next refresh closes that row as `failed`, so the warning clears once a re-run succeeds. (Testing a real crash showed that, without this, the old row would have kept check 2 on FAIL for ever; the close-off was added to `02_refresh.sql` after the timings were taken and is one update on a table of a few rows.)
 - Someone running it by hand during the scheduled run: skipped, logged.
+- The clinical data itself: a row count and a fingerprint of every row of all 8 clinical tables are identical before and after two refreshes, one crashed and one normal (`measurements/tests_crash_then_rerun_sample.txt`, steps 1b and 7b).

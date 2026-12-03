@@ -1,15 +1,15 @@
-﻿Crash-then-rerun test on the sample database, 2026-12-03T15:11:19
+﻿Crash-then-rerun test on the sample database, 2026-12-03T15:55:52
 
 == 0. Make sure the health check view exists on this database
- check_no |                         check_name                         | status |                                       detail                                        
-----------+------------------------------------------------------------+--------+-------------------------------------------------------------------------------------
-        1 | Last refresh                                               | OK     | last attempt #1 succeeded at 2026-12-03 09:08; last success 00 days 06 h 02 min ago
-        2 | Stuck or crashed refresh                                   | OK     | no refresh left half-finished
-        3 | Overlapping refresh attempts (last 7 days)                 | OK     | 0 attempt(s) stopped by the lock because another refresh was running
-        4 | Visits: layer vs clinical                                  | OK     | clinical 138688, layer 138688, difference 0
-        5 | Bills: layer vs clinical (after removing exact duplicates) | OK     | clinical 136192, layer 136192, difference 0
-        6 | Revenue: layer vs clinical                                 | OK     | clinical 264401386.41, layer 264401386.41, difference 0.00
-        7 | Most recent visit present in the layer                     | OK     | clinical latest visit 2026-08-31, layer latest visit 2026-08-31
+ check_no |                            check_name                            | status |                                       detail                                        
+----------+------------------------------------------------------------------+--------+-------------------------------------------------------------------------------------
+        1 | Last refresh                                                     | OK     | last attempt #4 succeeded at 2026-12-03 15:43; last success 00 days 00 h 12 min ago
+        2 | Stuck or crashed refresh                                         | OK     | no refresh left half-finished
+        3 | Overlapping refresh attempts (last 7 days)                       | OK     | 0 attempt(s) stopped by the lock because another refresh was running
+        4 | Visits: layer vs clinical at last refresh                        | OK     | clinical 138688 (refresh #4), layer 138688, difference 0
+        5 | Bills: layer vs clinical at last refresh (exact duplicates once) | OK     | clinical 136192, layer 136192, difference 0
+        6 | Revenue: layer vs clinical at last refresh                       | OK     | clinical 264401386.41, layer 264401386.41, difference 0.00
+        7 | Most recent visit present in the layer                           | OK     | clinical latest visit 2026-08-31, layer latest visit 2026-08-31
 (7 rows)
 
 
@@ -21,25 +21,40 @@ SET
 (1 row)
 
 
+== 1b. Clinical data fingerprint before
+ clinical_table |  rows  |           fingerprint            
+----------------+--------+----------------------------------
+ billing        | 136612 | bf83825fdb0b15845b47fc745ab4d70d
+ departments    |     33 | be61d62c3dca088131565d0dfded3037
+ diagnoses      | 255612 | ee991344825543d43904fd74eb5568be
+ encounters     | 138688 | d27d9fed7e8a630c2057b4e5bfa92585
+ patients       |  40520 | fd412a9881e665f2a5b268174f64d952
+ procedures     | 126377 | dea6b1d7053f4394132e0241e635c38d
+ providers      |    318 | 4eefd82c75a9011c009067cef81b06b0
+ specialties    |     12 | 1a12679404d08bf6dec615b42d0442ef
+(8 rows)
+
+
 == 2. Refresh made to fail half way (statement_timeout = 1.5 s)
-psql:/lab/sql/03_load/02_refresh.sql:189: ERROR:  canceling statement due to statement timeout
+psql:/lab/sql/03_load/02_refresh.sql:192: ERROR:  canceling statement due to statement timeout
 
 == 3. Log and health check after the failure
  run_id |  status   |             notes              
 --------+-----------+--------------------------------
-      2 | running   | 
-      1 | succeeded | encounters=138688 bills=136192
-(2 rows)
+      5 | running   | 
+      4 | succeeded | encounters=138688 bills=136192
+      3 | succeeded | encounters=138688 bills=136192
+(3 rows)
 
- check_no |                         check_name                         | status 
-----------+------------------------------------------------------------+--------
-        1 | Last refresh                                               | FAIL
-        2 | Stuck or crashed refresh                                   | OK
-        3 | Overlapping refresh attempts (last 7 days)                 | OK
-        4 | Visits: layer vs clinical                                  | OK
-        5 | Bills: layer vs clinical (after removing exact duplicates) | OK
-        6 | Revenue: layer vs clinical                                 | OK
-        7 | Most recent visit present in the layer                     | OK
+ check_no |                            check_name                            | status 
+----------+------------------------------------------------------------------+--------
+        1 | Last refresh                                                     | FAIL
+        2 | Stuck or crashed refresh                                         | OK
+        3 | Overlapping refresh attempts (last 7 days)                       | OK
+        4 | Visits: layer vs clinical at last refresh                        | OK
+        5 | Bills: layer vs clinical at last refresh (exact duplicates once) | OK
+        6 | Revenue: layer vs clinical at last refresh                       | OK
+        7 | Most recent visit present in the layer                           | OK
 (7 rows)
 
 
@@ -54,27 +69,27 @@ SET
 == 5. Normal re-run
  run_id |  status   |      took       |             notes              
 --------+-----------+-----------------+--------------------------------
-      3 | succeeded | 00:00:14.147147 | encounters=138688 bills=136192
+      6 | succeeded | 00:00:12.355989 | encounters=138688 bills=136192
 (1 row)
 
 
 == 6. Log and health check after the re-run
  run_id |  status   |                   notes                    
 --------+-----------+--------------------------------------------
-      3 | succeeded | encounters=138688 bills=136192
-      2 | failed    | never finished; closed by the next refresh
-      1 | succeeded | encounters=138688 bills=136192
+      6 | succeeded | encounters=138688 bills=136192
+      5 | failed    | never finished; closed by the next refresh
+      4 | succeeded | encounters=138688 bills=136192
 (3 rows)
 
- check_no |                         check_name                         | status 
-----------+------------------------------------------------------------+--------
-        1 | Last refresh                                               | OK
-        2 | Stuck or crashed refresh                                   | OK
-        3 | Overlapping refresh attempts (last 7 days)                 | OK
-        4 | Visits: layer vs clinical                                  | OK
-        5 | Bills: layer vs clinical (after removing exact duplicates) | OK
-        6 | Revenue: layer vs clinical                                 | OK
-        7 | Most recent visit present in the layer                     | OK
+ check_no |                            check_name                            | status 
+----------+------------------------------------------------------------------+--------
+        1 | Last refresh                                                     | OK
+        2 | Stuck or crashed refresh                                         | OK
+        3 | Overlapping refresh attempts (last 7 days)                       | OK
+        4 | Visits: layer vs clinical at last refresh                        | OK
+        5 | Bills: layer vs clinical at last refresh (exact duplicates once) | OK
+        6 | Revenue: layer vs clinical at last refresh                       | OK
+        7 | Most recent visit present in the layer                           | OK
 (7 rows)
 
 
@@ -84,4 +99,18 @@ SET
 ------------+--------+--------------+--------------+-------------------+----------------------------------
      138688 | 136192 | 264401386.41 |        34589 |               667 | 77246fff976f3e29f0a7f6251bf7e312
 (1 row)
+
+
+== 7b. Clinical data fingerprint after two refreshes (must equal step 1b)
+ clinical_table |  rows  |           fingerprint            
+----------------+--------+----------------------------------
+ billing        | 136612 | bf83825fdb0b15845b47fc745ab4d70d
+ departments    |     33 | be61d62c3dca088131565d0dfded3037
+ diagnoses      | 255612 | ee991344825543d43904fd74eb5568be
+ encounters     | 138688 | d27d9fed7e8a630c2057b4e5bfa92585
+ patients       |  40520 | fd412a9881e665f2a5b268174f64d952
+ procedures     | 126377 | dea6b1d7053f4394132e0241e635c38d
+ providers      |    318 | 4eefd82c75a9011c009067cef81b06b0
+ specialties    |     12 | 1a12679404d08bf6dec615b42d0442ef
+(8 rows)
 
