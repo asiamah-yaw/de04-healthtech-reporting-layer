@@ -17,7 +17,7 @@ Q1 and Q2 slow down faster than the data grows (Q2: 8.4x slower for 3x the data)
 
 **Correctness:** the three most serious problems are that the readmission definition counts things that are not readmissions, that provider department history before 1 July 2025 was never recorded, and that every diagnosis code is written two ways (which splits the Q2 answer).
 
-All counts come from `sql/00_profiling/profile_checks.sql` (checks P01 to P21), saved in `measurements/profiling_sample.txt`, `profiling_x4.txt` and `profiling_x12.txt`. The answers to the four questions, before and after, are saved in `measurements/answers/`. Unless stated, figures are from the original sample extract; the scaled copies show the same proportions at every size (e.g. 1.01%, 4.50%, 0.240%).
+All counts come from `sql/00_profiling/profile_checks.sql` (checks P01 to P21; P22 in `p22_procedure_provider.sql`), saved in `measurements/profiling_sample.txt`, `profiling_x4.txt`, `profiling_x12.txt` and `profiling_p22_sample.txt`. The answers to the four questions, before and after, are saved in `measurements/answers/`. Unless stated, figures are from the original sample extract; the scaled copies show the same proportions at every size (e.g. 1.01%, 4.50%, 0.240%).
 
 ## Reconciliation
 
@@ -154,7 +154,7 @@ Ranking basis: how much the finding changes one of the four answers, multiplied 
 | Bill month might differ from visit month | Revenue could land in the wrong month | Never happens in this extract: 0 bills in a different month from their visit (P10) |
 | Almost every outpatient visit discharged the same day | Looks like a default value | Normal for outpatient care |
 | 12 inactive providers with 5,229 visits | Inactive staff recording care | They left after treating patients; no visit is dated before any provider's hire date (P16) |
-| 208 procedures performed by a different provider from the one on the visit | Looks like a mismatch | Normal: a procedure (an X-ray, a scan) is often done by someone other than the doctor who saw the patient; none of the four questions depends on it |
+| 208 procedures performed by a different provider from the one on the visit | Looks like a mismatch | Normal: a procedure (an X-ray, a scan) is often done by someone other than the doctor who saw the patient. Only 0.16% of procedures, every one by a real provider (P22); none of the four questions depends on it |
 | No foreign keys in the clinical schema | Looks like a design fault | Only a fault where bad rows actually got in: 0 broken links for diagnoses, procedures and providers' departments (P02). The broken ones are listed above |
 
 ## Could not verify

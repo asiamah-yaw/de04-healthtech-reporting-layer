@@ -6,7 +6,7 @@
 
 ## What I found
 
-- **Speed.** On the clinical system as it is, the readmission report did not finish within 10 minutes; the other three took 2 to 40 seconds and got slower faster than the data grew.
+- **Speed.** On the clinical system as it is, the readmission report did not finish within 10 minutes; the other three took 2 to 40 seconds, and two of them slowed down faster than the data grew.
 - **The readmission rule is not ready for the penalty.** Taken literally, 58% of "discharges" are outpatient visits, 775 "readmissions" follow a patient recorded as having died, and planned returns and transfers count as failures. The literal rate is 25%; counting only unplanned inpatient returns it is 6%. The rule also changes who looks worst: Oncology under the literal rule, General Surgery under the stricter one.
 - **The combinations report was wrong:** codes typed two ways made 300 real combinations look like 555.
 - **Revenue was slightly off both ways:** 420 visits billed twice (0.33% too high); 311 bills linked to no visit silently dropped (0.24%).

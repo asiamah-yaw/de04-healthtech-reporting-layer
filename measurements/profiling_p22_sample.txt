@@ -1,0 +1,6 @@
+﻿SET
+== P22 Procedures performed by a provider other than the visit's provider
+ procedures_on_known_visits | by_other_provider | pct_by_other_provider | other_provider_exists 
+----------------------------+-------------------+-----------------------+-----------------------
+                     126377 |               208 |                  0.16 |                   208
+
