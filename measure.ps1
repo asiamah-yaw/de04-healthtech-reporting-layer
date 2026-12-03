@@ -13,8 +13,8 @@ LIMIT, because both change what the database actually does (Learning Path 10.1).
 Results are appended to measurements\results.csv.
 
 Usage (from the lab folder, in PowerShell):
-  .\measure.ps1 -Db healthtech_x4 -Sql sql\01_before\q1_specialty_volume.sql -Scale x4
-  .\measure.ps1 -Db healthtech_x4 -Sql sql\01_before\q3_readmission_rate.sql -Scale x4 -Warm 0 -TimeoutSec 600
+  .\measure.ps1 -Database healthtech_x4 -Sql sql\01_before\q1_specialty_volume.sql -Scale x4
+  .\measure.ps1 -Database healthtech_x4 -Sql sql\01_before\q3_readmission_rate.sql -Scale x4 -Warm 0 -TimeoutSec 600
 #>
 param(
     [Parameter(Mandatory)] [string] $Database,          # healthtech_x4 or healthtech_x12

@@ -44,6 +44,7 @@ Compliance requires that reports about the past show where a provider was at the
 - **What it costs the client if I am wrong:** pre-upgrade department figures (low confidence) could place some visits in the wrong department. They are labelled `inferred`.
 - **What would make me revisit this:** an HR or rota record of department moves, which would replace the inference.
 - **Limit of tracking from now on:** a move is dated by the refresh that notices it, not the day it happened; with a nightly refresh, the error is at most one day.
+- **Seen on the first refresh:** one provider's current department differs from the last department their visits were recorded in, so the first refresh closed their recorded version and opened a new one dated that day (`history_source = detected_by_refresh`). The real move happened somewhere between their last recorded visit and that refresh; for this provider the date is therefore uncertain by up to a few months (the extract ends on 31 Aug 2026), not one day. This is also the first evidence that the forward Type 2 path works.
 
 ## What this survives
 
