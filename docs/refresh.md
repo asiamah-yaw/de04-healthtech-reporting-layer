@@ -60,7 +60,7 @@ Dimensions before facts, the same order every time, so two parts of the load can
 ## What happens on failure
 
 - **Any error stops the script** (`ON_ERROR_STOP`) and the transaction rolls back: **reports keep showing yesterday's complete numbers**, never a half-loaded mix.
-- The `running` row stays in `reporting.refresh_log`, so `reporting.refresh_health` shows **FAIL** on check 1 at once, and on check 2 if the run is still marked running after an hour.
+- The `running` row stays in `reporting.refresh_log`, so `reporting.refresh_health` shows **FAIL** on check 1 at once, and on check 2 if the run is still marked running after an hour. So a crashed run is caught straight away by check 1 (last attempt did not succeed) and by the 06:30 morning alert, not only on the following run; check 2 is only the extra "still running after an hour" signal.
 - **Fix:** read the error in the scheduler's log, fix the cause, and simply **run the refresh again**. It is safe to run any number of times (`measurements/tests_refresh_twice_x4.txt`: identical fingerprint before and after). The re-run closes the failed run in the log, and the health check returns to all OK.
 - **Tested with a real failure** (`.\run_crash_test.ps1`, output in `measurements/tests_crash_then_rerun_sample.txt`): a refresh stopped half way left the layer identical, the health check showed FAIL, and a normal re-run brought every check back to OK.
 - If someone starts a refresh while another is running, the second one does nothing and says so; no harm done.

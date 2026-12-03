@@ -6,11 +6,11 @@
 
 ## What has changed for you
 
-All four reports now answer in about 2 thousandths of a second, at today's volume and at three times it. Before, they took 2 to 5 seconds today, and up to 40 seconds at three times today's volume. Readmission never finished when worked out the obvious way; even worked out well, it takes 3.5 seconds today and 14 seconds at three times today's volume, on the system nurses and doctors use.
+All four reports now answer in 2 to 3 thousandths of a second, at today's volume and at three times it. Before, they took 2 to 5 seconds, and up to 40 seconds at three times today's volume. Readmission never finished when worked out the obvious way; even worked out well, it takes 3.5 seconds today and 14 seconds at three times today's volume, on the system nurses and doctors use.
 
 ## What I found
 
-- **The readmission rule is not ready for the penalty.** Taken literally, 58% of "discharges" are outpatient visits, 775 "readmissions" follow a recorded death, and planned returns and transfers count as failures. The literal rate is 25%; counting only unplanned inpatient returns, 6%. The rule also changes who looks worst: Oncology under the literal rule, General Surgery under the stricter one.
+- **The readmission rule is not ready for the penalty.** Taken literally, 58% of "discharges" are outpatient visits, 775 follow a recorded death, and planned returns and transfers count as failures. The literal rate is 25%; unplanned inpatient returns only, 6%. The rule also changes who looks worst: Oncology under the literal rule, General Surgery under the stricter one.
 - **The combinations report was wrong:** codes typed two ways made 300 real combinations look like 555.
 - **Revenue was slightly off both ways:** visits billed twice made it 0.33% too high, and bills linked to no visit were silently dropped (0.24%).
 
@@ -31,13 +31,13 @@ All four reports now answer in about 2 thousandths of a second, at today's volum
 
 - **Department history from now on is done:** every change is recorded each night, dated to within a day, so reports about the past show where a doctor was then.
 - **Department history before now:** high confidence for 289 of 318 doctors since July 2025; medium for the 29 who moved (known to within weeks); low before July 2025, where it is an assumption covering 57,434 visits in the extract. The exact day of any move is unknown.
-- The 2-second target is mine; I found no official figure.
+- The 2-second target is my own.
 - Billing and records need to confirm whether the duplicate bills, duplicate patients and negative charges are errors.
 - Readmission rates are quoted from the original extract, because my enlarged test data gives each patient more visits.
 
 ## What I recommend
 
-1. **Choose the readmission rule before the penalty year starts:** which visits count, which specialty owns a return, and whether deaths, planned returns and transfers are excluded. Both are shown; switching is a small change.
+1. **Choose the readmission rule before the penalty year starts:** which visits count, which specialty owns a return, and whether deaths, planned returns and transfers are excluded. Both are shown; switching is easy.
 2. **Ask billing** whether the 420 duplicate bills are errors, and **records** to review 240 possible duplicate patients.
 3. **Name one person** to act on the morning alert.
 4. **Add no shortcuts to the clinical system and do not move it.**

@@ -11,6 +11,9 @@ On the SAMPLE database (healthtech), so it takes seconds, not minutes:
   6. the refresh log and health check: the failed run is closed as "failed", all OK
   7. both fingerprints again: must be identical to step 1 (the clinical data never changed)
 
+For the lab sample only: never run it against a production database (step 2 makes a
+refresh fail on purpose). The fingerprints it prints are hashes, not data.
+
 Output: measurements\tests_crash_then_rerun_sample.txt
 Run from the lab folder:  .\run_crash_test.ps1
 #>

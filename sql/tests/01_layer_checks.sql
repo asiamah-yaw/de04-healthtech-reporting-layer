@@ -28,6 +28,8 @@ WITH dup AS (            -- exact duplicate bill lines (finding F-04)
            (SELECT count(*) FROM fact_encounter),
            (SELECT sum(encounters) FROM agg_specialty_month)
     UNION ALL
+    -- T05 standardises codes with the same rule the refresh uses (02_refresh.sql, step 3,
+    -- dim_diagnosis): upper(replace(icd10_code, '.', '')), so E11.9 and E119 both become E119.
     SELECT 'T05 Q2 pair counts match a direct count from clinical (codes standardised)',
            (SELECT count(*) FROM (SELECT DISTINCT d.encounter_id, upper(replace(d.icd10_code, '.', '')), p.cpt_code
                                   FROM clinical.diagnoses d JOIN clinical.procedures p USING (encounter_id)) x),
@@ -58,7 +60,11 @@ WITH dup AS (            -- exact duplicate bill lines (finding F-04)
     UNION ALL
     SELECT 'T11 clinical schema untouched: only its 8 primary-key indexes exist',
            8,
-           (SELECT count(*) FROM pg_indexes WHERE schemaname = 'clinical')
+           -- 8 indexes in all, and every one a primary key (otherwise -1): a dropped primary
+           -- key plus an added index cannot pass
+           (SELECT CASE WHEN count(*) = count(*) FILTER (WHERE i.indisprimary) THEN count(*) ELSE -1 END
+              FROM pg_index i JOIN pg_class c ON c.oid = i.indrelid
+             WHERE c.relnamespace = 'clinical'::regnamespace)
     UNION ALL
     SELECT 'T12 clinical schema untouched: still 8 tables, no foreign keys, no triggers',
            8,

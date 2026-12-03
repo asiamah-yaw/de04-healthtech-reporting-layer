@@ -8,6 +8,8 @@ BEGIN;
 
 SELECT CASE WHEN actual = expected THEN 'PASS' ELSE 'FAIL' END AS result, check_name, expected, actual
 FROM (VALUES
+  ('R0 both roles exist',                           true,  (SELECT count(*) = 2 FROM pg_roles
+                                                             WHERE rolname IN ('reporting_loader', 'reporting_reader'))),
   ('R1 loader can read clinical visits',            true,  has_table_privilege('reporting_loader', 'clinical.encounters', 'SELECT')),
   ('R2 loader cannot add clinical visits',          false, has_table_privilege('reporting_loader', 'clinical.encounters', 'INSERT')),
   ('R3 loader cannot change clinical bills',        false, has_table_privilege('reporting_loader', 'clinical.billing', 'UPDATE')),

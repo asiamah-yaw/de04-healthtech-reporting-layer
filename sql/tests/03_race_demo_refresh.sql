@@ -4,7 +4,7 @@
 SET search_path TO reporting;
 BEGIN;
 DELETE FROM demo_monthly_visits;
-SELECT pg_sleep(15);                 -- pretend the rebuild takes a while
+SELECT pg_sleep(15) AS paused;       -- pretend the rebuild takes a while
 INSERT INTO demo_monthly_visits
 SELECT d.month_start, count(*) FROM fact_encounter f JOIN dim_date d ON d.date_key = f.admission_date_key
 GROUP BY 1;

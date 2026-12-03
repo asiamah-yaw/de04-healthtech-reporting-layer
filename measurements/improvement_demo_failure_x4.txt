@@ -1,9 +1,10 @@
 ﻿SET
+BEGIN
 INSERT 0 1
  check_no |                            check_name                            | status |                                      detail                                       
 ----------+------------------------------------------------------------------+--------+-----------------------------------------------------------------------------------
-        1 | Last refresh                                                     | FAIL   | last attempt #5 running at 2026-12-03 13:48; last success 00 days 00 h 03 min ago
-        2 | Stuck or crashed refresh                                         | FAIL   | 1 run(s) still marked running since 2026-12-03 13:48
+        1 | Last refresh                                                     | FAIL   | last attempt #6 running at 2026-12-03 14:46; last success 00 days 01 h 01 min ago
+        2 | Stuck or crashed refresh                                         | FAIL   | 1 run(s) still marked running since 2026-12-03 14:46
         3 | Overlapping refresh attempts (last 7 days)                       | OK     | 0 attempt(s) stopped by the lock because another refresh was running
         4 | Visits: layer vs clinical at last refresh                        | OK     | clinical 554752 (refresh #4), layer 554752, difference 0
         5 | Bills: layer vs clinical at last refresh (exact duplicates once) | OK     | clinical 544768, layer 544768, difference 0
@@ -11,7 +12,7 @@ INSERT 0 1
         7 | Most recent visit present in the layer                           | OK     | clinical latest visit 2026-08-31, layer latest visit 2026-08-31
 (7 rows)
 
-DELETE 1
+ROLLBACK
      cleanup      
 ------------------
  demo row removed

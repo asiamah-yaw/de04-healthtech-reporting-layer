@@ -15,7 +15,7 @@ services:
     cpus: 1
     mem_limit: 1g
     ports:
-      - "127.0.0.1:5433:5432"          # this computer only; 5433 because 5432 was already in use here
+      - "127.0.0.1:${HOST_PORT:-5433}:5432"  # this computer only; 5433 unless HOST_PORT is set in .env (5432 was already in use here)
     volumes:
       - pgdata:/var/lib/postgresql/data  # the database itself survives restarts
       - ./:/lab                          # this folder, so psql can read the SQL and CSVs

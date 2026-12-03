@@ -65,11 +65,13 @@ The brief asks for answers "fast enough to pull up mid-meeting" and for "inside 
 | Q1 Busy-ness by specialty, month, visit type | 3.00 s / 14.13 s | 3.0 ms / 2.8 ms | about 1,000x / 5,000x faster |
 | Q2 Diagnosis and procedure combinations | 4.80 s / 40.30 s | 2.2 ms / 2.3 ms | about 2,200x / 17,500x faster; answer also corrected (300 combinations, not 555) |
 | Q3 Readmission rate by specialty | > 10 min written the obvious way; 3.47 s / 14.02 s written well | 2.6 ms / 2.1 ms | against the well-written query, about 1,300x / 6,700x faster |
-| Q4 Revenue by specialty and month | 2.00 s / 5.98 s | 2.0 ms / 1.9 ms | about 1,000x / 3,100x faster; duplicates removed, orphan bills kept |
+| Q4 Revenue by specialty and month | 2.00 s / 5.98 s | 2.0 ms / 1.9 ms | about 1,000x / 3,100x faster; duplicates removed, orphan bills kept (see note below) |
 | Growth when data triples | Q1 4.7x, Q2 8.4x, Q3 written well 4.0x, Q4 3.0x slower | flat | answers no longer grow with the data |
 | Cost moved elsewhere | none | nightly refresh 57 s / 2 min 15 s; 1 min 10 s / 2 min 54 s after the review changes | paid once, overnight |
 
 **Why the before queries were slow (plans in `measurements/plans/before_*`):** they read every row of the large tables on every request. Q2 at x12 joins diagnoses to procedures into 2.84 million pair rows for 555 combinations; the sort does not fit in the default 4 MB of working memory and spills about 75 MB to disk ("external merge"), which is two thirds of its 48 s, and why it grew 8.4x for 3x the data. Q3 written the obvious way searches every visit again for every discharge (about 300 billion comparisons at x4) and never finishes. Written well (`sql/01_before/q3b_readmission_rate_window.sql`), it sorts each patient's visits once and counts admissions in the next 30 days with a window function. That takes 3.47 s at x4 and 14.02 s at x12, and gives exactly the same answer (34,589 readmissions out of 138,123 discharges on the sample, the same as the layer). It misses the 2-second target at both sizes; at x12 its sorts also spill to disk (`measurements/plans/before_q3b_readmission_rate_window_x12.txt`, "external merge Disk").
+
+**Revenue before and after is not meant to be the same number:** the before-query (`sql/01_before/q4_revenue.sql`) sums every bill line as the clinical schema holds them, duplicates included, on purpose, because "before" means the schema as it is. That difference is finding F-04 and is shown in the reconciliation table in `data_findings.md`.
 
 **Why the after queries are fast (plans in `measurements/plans/after_*`):** they read a few hundred to a few thousand pre-computed rows (ADR-003). The heavy work, including finding each discharge's next visit through an index on a temporary copy, happens once in the refresh.
 

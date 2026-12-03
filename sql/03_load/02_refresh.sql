@@ -278,5 +278,7 @@ ANALYZE reporting.fact_encounter, reporting.fact_billing,
         reporting.agg_specialty_month, reporting.agg_dx_px_combination,
         reporting.agg_readmission_month, reporting.agg_revenue_month, reporting.dim_provider;
 
+-- The advisory lock belongs to this session: if the refresh stops anywhere, even in a
+-- crash, the lock is released automatically when the session ends, so it cannot stick.
 SELECT pg_advisory_unlock(20260401) AS released_lock \gset
 SELECT run_id, status, finished_at - started_at AS took, notes FROM refresh_log WHERE run_id = :run_id;
