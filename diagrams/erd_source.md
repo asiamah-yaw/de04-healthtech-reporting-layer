@@ -83,3 +83,27 @@ erDiagram
 ```
 
 Read aloud: one patient has many encounters; one provider sees many encounters; one encounter records many diagnoses and many procedures; one encounter is billed by zero, one or two bills (and 311 bills belong to no encounter at all).
+
+## Normal forms in the source schema
+
+The clinical schema is a normalised transactional design, built to record one visit at a time. Checked table by table:
+
+| Normal form | Rule | Holds? | Evidence |
+|---|---|---|---|
+| 1NF | One value per cell, no repeating groups | Yes | Every column holds a single value; many diagnoses and procedures per visit are separate rows, not lists |
+| 2NF | Every non-key column depends on the whole key | Yes, automatically | Every table has a single-column primary key, so no column can depend on only part of a key |
+| 3NF | No non-key column depends on another non-key column | **No, in two places (deliberate copies)** | See below |
+
+**Where 3NF is broken on purpose, and what it costs:**
+
+| Copy | Depends on | Anomaly it allows | Has it happened? |
+|---|---|---|---|
+| `departments.hospital_name` | `hospital_id`, not the department | Rename a hospital and miss one row: two names for one hospital | No: one spelling per hospital (check P17). Harmless so far |
+| `encounters.specialty_id` | The provider's specialty, already stored on `providers` | The two copies disagree, and nothing says which is right | **Yes: 1,397 visits (1.01%) disagree (P05).** The reporting layer uses the provider's copy (finding F-06) |
+
+Two columns that look like 3NF problems but are not:
+
+- `encounters.department_id` looks like a copy of the provider's department but is not: it records where the visit happened, which can differ from where the provider is today. It is the only source of department history (ADR-004).
+- `patients.region` might be expected to follow from `city`, but in this extract every one of the 7 cities appears with several regions, so there is no dependency to break. None of the four questions uses either column.
+
+**Why the source is normalised and the reporting layer is not:** normalising stops update, insert and delete anomalies when records change one at a time, which is the clinical system's job. Reports never update rows; they read millions of them. So the reporting layer deliberately repeats some facts (specialty on every visit and bill) to save joins, and keeps the copies right by rebuilding them from one source at every refresh (`diagrams/erd_reporting_layer.md`, "Deliberate denormalisations").
