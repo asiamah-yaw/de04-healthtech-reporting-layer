@@ -1,0 +1,50 @@
+RACE CONDITION DEMO - two refreshes of the same table started 3 seconds apart
+Database: healthtech_x4 (default scale). Demo table: reporting.demo_monthly_visits
+Correct state: 24 rows (one per month), 554,752 visits in total.
+Scripts: sql/tests/03_race_demo_setup.sql, 03_race_demo_refresh.sql, 03_race_demo_refresh_locked.sql
+
+=====================================================================
+1) WITHOUT the lock (03_race_demo_refresh.sql run twice at once)
+=====================================================================
+Refresh A finished first:
+ rows | total_visits
+------+--------------
+   24 |       554752
+
+Refresh B finished second:
+ rows | total_visits
+------+--------------
+   48 |      1109504
+
+Final state of the table:
+ rows | total_visits
+------+--------------
+   48 |      1109504
+
+RESULT: every month loaded twice. Totals doubled. No error was raised.
+WHY: B's DELETE waited on A's locked rows; when A committed, B's DELETE only
+re-checked the rows it had already seen (already deleted by A) and could not
+see A's newly inserted rows, so B then inserted a second full copy.
+
+=====================================================================
+2) WITH the lock (03_race_demo_refresh_locked.sql run twice at once)
+=====================================================================
+Refresh B (started 3 seconds after A):
+Another demo refresh is already running. This one did nothing.
+
+Refresh A:
+ pg_advisory_unlock
+--------------------
+ t
+
+ rows | total_visits
+------+--------------
+   24 |       554752
+
+Final state of the table:
+ rows | total_visits
+------+--------------
+   24 |       554752
+
+RESULT: the second refresh found the advisory lock held and stopped.
+Totals correct. The same protection is used by sql/03_load/02_refresh.sql.

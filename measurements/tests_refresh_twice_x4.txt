@@ -1,0 +1,17 @@
+﻿SET
+ encounters | bills  |    revenue    | readmissions | provider_versions |           fingerprint            
+------------+--------+---------------+--------------+-------------------+----------------------------------
+     554752 | 544768 | 1057605545.64 |       272268 |               667 | a688e36e44edcfbf2fb2522801b5aad9
+(1 row)
+
+ run_id |  status   |      took       |             notes              
+--------+-----------+-----------------+--------------------------------
+      2 | succeeded | 00:01:10.557209 | encounters=554752 bills=544768
+(1 row)
+
+SET
+ encounters | bills  |    revenue    | readmissions | provider_versions |           fingerprint            
+------------+--------+---------------+--------------+-------------------+----------------------------------
+     554752 | 544768 | 1057605545.64 |       272268 |               667 | a688e36e44edcfbf2fb2522801b5aad9
+(1 row)
+

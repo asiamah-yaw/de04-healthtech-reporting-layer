@@ -1,0 +1,17 @@
+﻿SET
+ result |                                     test                                      |   expected    |    actual     
+--------+-------------------------------------------------------------------------------+---------------+---------------
+ PASS   | T01 every clinical encounter is in fact_encounter                             |       1664256 |       1664256
+ PASS   | T02 fact_billing = clinical bills minus exact duplicates                      |       1634304 |       1634304
+ PASS   | T03 layer revenue = clinical revenue minus duplicate value                    | 3172816636.92 | 3172816636.92
+ PASS   | T04 Q1 summary encounters add up to fact_encounter                            |       1664256 |       1664256
+ PASS   | T05 Q2 pair counts match a direct count from clinical (codes standardised)    |       2821512 |       2821512
+ PASS   | T06 Q3 summary readmissions add up to fact_encounter flags                    |       1354043 |       1354043
+ PASS   | T07 Q3 discharges = clinical encounters with a discharge date                 |       1657476 |       1657476
+ PASS   | T08 provider history: no two versions of a provider overlap                   |             0 |             0
+ PASS   | T09 provider history: every clinical provider has exactly one current version |           318 |           318
+ PASS   | T10 visits with "Unknown provider" = visits whose provider does not exist     |          2880 |          2880
+ PASS   | T11 clinical schema untouched: only its 8 primary-key indexes exist           |             8 |             8
+ PASS   | T12 clinical schema untouched: still 8 tables, no foreign keys, no triggers   |             8 |             8
+ PASS   | T13 last refresh succeeded                                                    |             1 |             1
+
