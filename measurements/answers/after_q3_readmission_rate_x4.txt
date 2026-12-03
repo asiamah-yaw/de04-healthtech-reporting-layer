@@ -1,0 +1,16 @@
+﻿       specialty_name       | discharges | readmissions | literal_rate_pct | adjusted_discharges | adjusted_readmissions | adjusted_rate_pct 
+----------------------------+------------+--------------+------------------+---------------------+-----------------------+-------------------
+ Oncology                   |      61952 |        31647 |            51.08 |               10180 |                  1410 |             13.85
+ General Surgery            |      29752 |        14824 |            49.83 |                5336 |                   798 |             14.96
+ Pulmonology                |      47888 |        23649 |            49.38 |                8376 |                  1152 |             13.75
+ Nephrology                 |      48360 |        23872 |            49.36 |                8384 |                  1099 |             13.11
+ Neurology                  |      36224 |        17774 |            49.07 |                6208 |                   852 |             13.72
+ General Medicine           |      65104 |        31937 |            49.06 |               11584 |                  1563 |             13.49
+ Psychiatry                 |      44768 |        21924 |            48.97 |                7676 |                  1049 |             13.67
+ Cardiology                 |      36220 |        17720 |            48.92 |                6384 |                   888 |             13.91
+ Paediatrics                |      53016 |        25926 |            48.90 |                9268 |                  1180 |             12.73
+ Emergency Medicine         |      48076 |        23457 |            48.79 |                8060 |                  1131 |             14.03
+ Obstetrics and Gynaecology |      38760 |        18905 |            48.77 |                6712 |                   907 |             13.51
+ Orthopaedics               |      42372 |        20633 |            48.69 |                7556 |                  1092 |             14.45
+(12 rows)
+

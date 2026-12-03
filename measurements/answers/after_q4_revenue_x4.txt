@@ -1,0 +1,316 @@
+﻿       specialty_name       |   month    |  revenue   | bills 
+----------------------------+------------+------------+-------
+ Cardiology                 | 2024-09-01 | 3070346.20 |  1448
+ Cardiology                 | 2024-10-01 | 2922849.20 |  1420
+ Cardiology                 | 2024-11-01 | 2841651.68 |  1468
+ Cardiology                 | 2024-12-01 | 2849482.48 |  1668
+ Cardiology                 | 2025-01-01 | 3591381.20 |  1604
+ Cardiology                 | 2025-02-01 | 2276950.84 |  1276
+ Cardiology                 | 2025-03-01 | 3147522.56 |  1540
+ Cardiology                 | 2025-04-01 | 3019376.92 |  1508
+ Cardiology                 | 2025-05-01 | 3280689.04 |  1576
+ Cardiology                 | 2025-06-01 | 2648540.68 |  1468
+ Cardiology                 | 2025-07-01 | 2136321.84 |  1452
+ Cardiology                 | 2025-08-01 | 3503851.68 |  1496
+ Cardiology                 | 2025-09-01 | 3362047.20 |  1460
+ Cardiology                 | 2025-10-01 | 2217104.32 |  1440
+ Cardiology                 | 2025-11-01 | 2619094.92 |  1536
+ Cardiology                 | 2025-12-01 | 3076464.96 |  1532
+ Cardiology                 | 2026-01-01 | 3230428.88 |  1520
+ Cardiology                 | 2026-02-01 | 2747806.96 |  1248
+ Cardiology                 | 2026-03-01 | 2584370.36 |  1480
+ Cardiology                 | 2026-04-01 | 3034323.60 |  1448
+ Cardiology                 | 2026-05-01 | 2583452.16 |  1460
+ Cardiology                 | 2026-06-01 | 2516390.08 |  1412
+ Cardiology                 | 2026-07-01 | 3338163.36 |  1624
+ Cardiology                 | 2026-08-01 | 2861273.84 |  1560
+ Emergency Medicine         | 2024-09-01 | 3511384.92 |  1972
+ Emergency Medicine         | 2024-10-01 | 3962915.64 |  1996
+ Emergency Medicine         | 2024-11-01 | 3882246.76 |  2024
+ Emergency Medicine         | 2024-12-01 | 3552823.04 |  2016
+ Emergency Medicine         | 2025-01-01 | 3730808.32 |  2064
+ Emergency Medicine         | 2025-02-01 | 3041940.04 |  1804
+ Emergency Medicine         | 2025-03-01 | 3083582.12 |  1908
+ Emergency Medicine         | 2025-04-01 | 4026074.60 |  1948
+ Emergency Medicine         | 2025-05-01 | 3678742.00 |  1992
+ Emergency Medicine         | 2025-06-01 | 4304815.36 |  1936
+ Emergency Medicine         | 2025-07-01 | 4008487.96 |  1992
+ Emergency Medicine         | 2025-08-01 | 3826556.92 |  2064
+ Emergency Medicine         | 2025-09-01 | 3459517.84 |  2000
+ Emergency Medicine         | 2025-10-01 | 4428024.00 |  1980
+ Emergency Medicine         | 2025-11-01 | 3631631.24 |  1720
+ Emergency Medicine         | 2025-12-01 | 3721968.12 |  2016
+ Emergency Medicine         | 2026-01-01 | 3359116.32 |  1956
+ Emergency Medicine         | 2026-02-01 | 3776096.28 |  1880
+ Emergency Medicine         | 2026-03-01 | 3943201.00 |  2076
+ Emergency Medicine         | 2026-04-01 | 3822089.36 |  1948
+ Emergency Medicine         | 2026-05-01 | 4551337.08 |  2152
+ Emergency Medicine         | 2026-06-01 | 4353280.88 |  1888
+ Emergency Medicine         | 2026-07-01 | 3332170.96 |  1980
+ Emergency Medicine         | 2026-08-01 | 3989861.40 |  2024
+ General Medicine           | 2024-09-01 | 4908759.84 |  2448
+ General Medicine           | 2024-10-01 | 4937102.24 |  2688
+ General Medicine           | 2024-11-01 | 5531629.72 |  2648
+ General Medicine           | 2024-12-01 | 5317265.88 |  2708
+ General Medicine           | 2025-01-01 | 5147184.00 |  2632
+ General Medicine           | 2025-02-01 | 4543571.84 |  2556
+ General Medicine           | 2025-03-01 | 6401719.92 |  2784
+ General Medicine           | 2025-04-01 | 5355894.56 |  2704
+ General Medicine           | 2025-05-01 | 5289041.68 |  2720
+ General Medicine           | 2025-06-01 | 5848390.08 |  2756
+ General Medicine           | 2025-07-01 | 5387591.88 |  2760
+ General Medicine           | 2025-08-01 | 5010222.84 |  2684
+ General Medicine           | 2025-09-01 | 5745764.80 |  2660
+ General Medicine           | 2025-10-01 | 5430420.80 |  2880
+ General Medicine           | 2025-11-01 | 4891385.92 |  2608
+ General Medicine           | 2025-12-01 | 4677783.72 |  2652
+ General Medicine           | 2026-01-01 | 4904796.48 |  2644
+ General Medicine           | 2026-02-01 | 5095400.32 |  2408
+ General Medicine           | 2026-03-01 | 4817778.84 |  2588
+ General Medicine           | 2026-04-01 | 6051038.40 |  2684
+ General Medicine           | 2026-05-01 | 5055091.40 |  2660
+ General Medicine           | 2026-06-01 | 5113354.60 |  2672
+ General Medicine           | 2026-07-01 | 5180576.56 |  2792
+ General Medicine           | 2026-08-01 | 5437081.96 |  2768
+ General Surgery            | 2024-09-01 | 2578308.44 |  1208
+ General Surgery            | 2024-10-01 | 2252311.60 |  1332
+ General Surgery            | 2024-11-01 | 2815241.24 |  1228
+ General Surgery            | 2024-12-01 | 2636069.36 |  1320
+ General Surgery            | 2025-01-01 | 2376637.40 |  1188
+ General Surgery            | 2025-02-01 | 2215805.44 |  1044
+ General Surgery            | 2025-03-01 | 3019238.88 |  1280
+ General Surgery            | 2025-04-01 | 2314355.96 |  1148
+ General Surgery            | 2025-05-01 | 1711597.88 |  1176
+ General Surgery            | 2025-06-01 | 2414327.88 |  1240
+ General Surgery            | 2025-07-01 | 2254894.72 |  1144
+ General Surgery            | 2025-08-01 | 2521761.20 |  1192
+ General Surgery            | 2025-09-01 | 2484814.48 |  1220
+ General Surgery            | 2025-10-01 | 2076772.16 |  1304
+ General Surgery            | 2025-11-01 | 2453972.36 |  1264
+ General Surgery            | 2025-12-01 | 2704952.36 |  1248
+ General Surgery            | 2026-01-01 | 2137125.44 |  1104
+ General Surgery            | 2026-02-01 | 2494850.20 |  1172
+ General Surgery            | 2026-03-01 | 2292532.16 |  1196
+ General Surgery            | 2026-04-01 | 2001605.40 |  1136
+ General Surgery            | 2026-05-01 | 2976894.48 |  1328
+ General Surgery            | 2026-06-01 | 2294658.64 |  1140
+ General Surgery            | 2026-07-01 | 2344522.96 |  1268
+ General Surgery            | 2026-08-01 | 2839992.28 |  1388
+ Nephrology                 | 2024-09-01 | 3405795.96 |  1840
+ Nephrology                 | 2024-10-01 | 4059809.88 |  2132
+ Nephrology                 | 2024-11-01 | 4217561.08 |  1932
+ Nephrology                 | 2024-12-01 | 3791227.40 |  1956
+ Nephrology                 | 2025-01-01 | 4178057.56 |  2036
+ Nephrology                 | 2025-02-01 | 3625617.28 |  1856
+ Nephrology                 | 2025-03-01 | 3810798.12 |  1936
+ Nephrology                 | 2025-04-01 | 3584099.12 |  1952
+ Nephrology                 | 2025-05-01 | 3441081.00 |  1984
+ Nephrology                 | 2025-06-01 | 3399008.16 |  1892
+ Nephrology                 | 2025-07-01 | 3389683.48 |  1964
+ Nephrology                 | 2025-08-01 | 4233184.56 |  2140
+ Nephrology                 | 2025-09-01 | 3609195.08 |  1800
+ Nephrology                 | 2025-10-01 | 4102108.64 |  2116
+ Nephrology                 | 2025-11-01 | 3487308.52 |  1988
+ Nephrology                 | 2025-12-01 | 3630371.60 |  1868
+ Nephrology                 | 2026-01-01 | 4031853.88 |  2132
+ Nephrology                 | 2026-02-01 | 3725483.96 |  1760
+ Nephrology                 | 2026-03-01 | 4729945.84 |  2128
+ Nephrology                 | 2026-04-01 | 3895736.76 |  1916
+ Nephrology                 | 2026-05-01 | 3685812.64 |  2060
+ Nephrology                 | 2026-06-01 | 3694717.28 |  1996
+ Nephrology                 | 2026-07-01 | 3611561.96 |  2104
+ Nephrology                 | 2026-08-01 | 3719220.20 |  1960
+ Neurology                  | 2024-09-01 | 1885252.08 |  1348
+ Neurology                  | 2024-10-01 | 2987396.36 |  1416
+ Neurology                  | 2024-11-01 | 2501424.20 |  1320
+ Neurology                  | 2024-12-01 | 3088281.04 |  1600
+ Neurology                  | 2025-01-01 | 2672605.72 |  1468
+ Neurology                  | 2025-02-01 | 3063517.64 |  1348
+ Neurology                  | 2025-03-01 | 3014056.44 |  1512
+ Neurology                  | 2025-04-01 | 2747227.52 |  1552
+ Neurology                  | 2025-05-01 | 3007976.80 |  1572
+ Neurology                  | 2025-06-01 | 2898726.52 |  1492
+ Neurology                  | 2025-07-01 | 3188515.32 |  1656
+ Neurology                  | 2025-08-01 | 2697529.08 |  1452
+ Neurology                  | 2025-09-01 | 2740085.64 |  1580
+ Neurology                  | 2025-10-01 | 3016174.60 |  1456
+ Neurology                  | 2025-11-01 | 2966309.44 |  1452
+ Neurology                  | 2025-12-01 | 2780745.28 |  1528
+ Neurology                  | 2026-01-01 | 3262547.76 |  1628
+ Neurology                  | 2026-02-01 | 2075563.52 |  1340
+ Neurology                  | 2026-03-01 | 3005095.76 |  1456
+ Neurology                  | 2026-04-01 | 2935975.56 |  1484
+ Neurology                  | 2026-05-01 | 2999680.08 |  1472
+ Neurology                  | 2026-06-01 | 2609642.84 |  1516
+ Neurology                  | 2026-07-01 | 3158127.40 |  1656
+ Neurology                  | 2026-08-01 | 2905212.16 |  1456
+ Obstetrics and Gynaecology | 2024-09-01 | 2527162.76 |  1508
+ Obstetrics and Gynaecology | 2024-10-01 | 3040395.52 |  1580
+ Obstetrics and Gynaecology | 2024-11-01 | 2841332.64 |  1488
+ Obstetrics and Gynaecology | 2024-12-01 | 3312258.52 |  1720
+ Obstetrics and Gynaecology | 2025-01-01 | 2953707.12 |  1504
+ Obstetrics and Gynaecology | 2025-02-01 | 2840734.36 |  1568
+ Obstetrics and Gynaecology | 2025-03-01 | 2676468.00 |  1484
+ Obstetrics and Gynaecology | 2025-04-01 | 3470404.64 |  1696
+ Obstetrics and Gynaecology | 2025-05-01 | 3146253.92 |  1528
+ Obstetrics and Gynaecology | 2025-06-01 | 2992941.16 |  1548
+ Obstetrics and Gynaecology | 2025-07-01 | 3110118.76 |  1648
+ Obstetrics and Gynaecology | 2025-08-01 | 3237329.40 |  1680
+ Obstetrics and Gynaecology | 2025-09-01 | 2954657.44 |  1468
+ Obstetrics and Gynaecology | 2025-10-01 | 3012892.88 |  1572
+ Obstetrics and Gynaecology | 2025-11-01 | 3872253.00 |  1712
+ Obstetrics and Gynaecology | 2025-12-01 | 2692894.40 |  1644
+ Obstetrics and Gynaecology | 2026-01-01 | 2932608.16 |  1480
+ Obstetrics and Gynaecology | 2026-02-01 | 3026438.72 |  1612
+ Obstetrics and Gynaecology | 2026-03-01 | 3140501.00 |  1520
+ Obstetrics and Gynaecology | 2026-04-01 | 3513581.04 |  1584
+ Obstetrics and Gynaecology | 2026-05-01 | 3410869.20 |  1660
+ Obstetrics and Gynaecology | 2026-06-01 | 3711986.24 |  1512
+ Obstetrics and Gynaecology | 2026-07-01 | 3050687.64 |  1688
+ Obstetrics and Gynaecology | 2026-08-01 | 2903709.24 |  1612
+ Oncology                   | 2024-09-01 | 5094749.80 |  2556
+ Oncology                   | 2024-10-01 | 5071907.24 |  2344
+ Oncology                   | 2024-11-01 | 5006722.28 |  2440
+ Oncology                   | 2024-12-01 | 5520907.04 |  2648
+ Oncology                   | 2025-01-01 | 4973957.96 |  2684
+ Oncology                   | 2025-02-01 | 3618333.24 |  2312
+ Oncology                   | 2025-03-01 | 5024571.48 |  2588
+ Oncology                   | 2025-04-01 | 4693948.48 |  2636
+ Oncology                   | 2025-05-01 | 5030063.04 |  2500
+ Oncology                   | 2025-06-01 | 4575215.56 |  2560
+ Oncology                   | 2025-07-01 | 5617507.04 |  2664
+ Oncology                   | 2025-08-01 | 5154785.44 |  2568
+ Oncology                   | 2025-09-01 | 4924718.20 |  2392
+ Oncology                   | 2025-10-01 | 5263265.32 |  2568
+ Oncology                   | 2025-11-01 | 4279400.80 |  2604
+ Oncology                   | 2025-12-01 | 5082095.04 |  2692
+ Oncology                   | 2026-01-01 | 5295481.64 |  2684
+ Oncology                   | 2026-02-01 | 3894337.16 |  2244
+ Oncology                   | 2026-03-01 | 4858254.84 |  2744
+ Oncology                   | 2026-04-01 | 4450132.08 |  2616
+ Oncology                   | 2026-05-01 | 5301321.08 |  2660
+ Oncology                   | 2026-06-01 | 5112117.40 |  2496
+ Oncology                   | 2026-07-01 | 4688124.36 |  2336
+ Oncology                   | 2026-08-01 | 5316770.84 |  2476
+ Orthopaedics               | 2024-09-01 | 3208156.36 |  1604
+ Orthopaedics               | 2024-10-01 | 3669174.44 |  1800
+ Orthopaedics               | 2024-11-01 | 3142054.40 |  1768
+ Orthopaedics               | 2024-12-01 | 3708529.32 |  1692
+ Orthopaedics               | 2025-01-01 | 4080930.04 |  1952
+ Orthopaedics               | 2025-02-01 | 3154272.12 |  1604
+ Orthopaedics               | 2025-03-01 | 3926628.40 |  1776
+ Orthopaedics               | 2025-04-01 | 3251292.96 |  1792
+ Orthopaedics               | 2025-05-01 | 3623893.80 |  1688
+ Orthopaedics               | 2025-06-01 | 2950599.24 |  1676
+ Orthopaedics               | 2025-07-01 | 3344935.20 |  1856
+ Orthopaedics               | 2025-08-01 | 3138649.68 |  1712
+ Orthopaedics               | 2025-09-01 | 3195556.32 |  1664
+ Orthopaedics               | 2025-10-01 | 3003848.32 |  1724
+ Orthopaedics               | 2025-11-01 | 3312638.52 |  1788
+ Orthopaedics               | 2025-12-01 | 2989847.40 |  1584
+ Orthopaedics               | 2026-01-01 | 3305838.20 |  1800
+ Orthopaedics               | 2026-02-01 | 2538446.36 |  1556
+ Orthopaedics               | 2026-03-01 | 4610449.08 |  1992
+ Orthopaedics               | 2026-04-01 | 3807706.48 |  1700
+ Orthopaedics               | 2026-05-01 | 3457824.60 |  1772
+ Orthopaedics               | 2026-06-01 | 3727982.84 |  1760
+ Orthopaedics               | 2026-07-01 | 3438534.60 |  1664
+ Orthopaedics               | 2026-08-01 | 2865142.92 |  1784
+ Paediatrics                | 2024-09-01 | 4272912.72 |  2100
+ Paediatrics                | 2024-10-01 | 4476158.84 |  2284
+ Paediatrics                | 2024-11-01 | 4398804.72 |  2088
+ Paediatrics                | 2024-12-01 | 5039208.12 |  2344
+ Paediatrics                | 2025-01-01 | 4132988.80 |  2304
+ Paediatrics                | 2025-02-01 | 3413795.84 |  1952
+ Paediatrics                | 2025-03-01 | 3604688.20 |  2096
+ Paediatrics                | 2025-04-01 | 4662548.36 |  2108
+ Paediatrics                | 2025-05-01 | 3676333.20 |  2232
+ Paediatrics                | 2025-06-01 | 4140528.24 |  2032
+ Paediatrics                | 2025-07-01 | 4277135.68 |  2104
+ Paediatrics                | 2025-08-01 | 3592656.24 |  2036
+ Paediatrics                | 2025-09-01 | 4250372.76 |  2104
+ Paediatrics                | 2025-10-01 | 5022467.32 |  2352
+ Paediatrics                | 2025-11-01 | 3862186.88 |  2156
+ Paediatrics                | 2025-12-01 | 4862929.52 |  2468
+ Paediatrics                | 2026-01-01 | 4127496.60 |  2176
+ Paediatrics                | 2026-02-01 | 3752195.00 |  2008
+ Paediatrics                | 2026-03-01 | 3920542.00 |  2128
+ Paediatrics                | 2026-04-01 | 4015486.68 |  2196
+ Paediatrics                | 2026-05-01 | 4074646.60 |  2272
+ Paediatrics                | 2026-06-01 | 3998725.48 |  2152
+ Paediatrics                | 2026-07-01 | 4035806.72 |  2260
+ Paediatrics                | 2026-08-01 | 4372247.56 |  2144
+ Psychiatry                 | 2024-09-01 | 3521991.80 |  1860
+ Psychiatry                 | 2024-10-01 | 3553269.72 |  2028
+ Psychiatry                 | 2024-11-01 | 2994181.16 |  1668
+ Psychiatry                 | 2024-12-01 | 3847883.56 |  1852
+ Psychiatry                 | 2025-01-01 | 3572756.60 |  1772
+ Psychiatry                 | 2025-02-01 | 3548117.24 |  1680
+ Psychiatry                 | 2025-03-01 | 3438799.12 |  1988
+ Psychiatry                 | 2025-04-01 | 3003968.16 |  1816
+ Psychiatry                 | 2025-05-01 | 3375481.44 |  1828
+ Psychiatry                 | 2025-06-01 | 3504967.96 |  1952
+ Psychiatry                 | 2025-07-01 | 2945059.00 |  1736
+ Psychiatry                 | 2025-08-01 | 3930437.56 |  1752
+ Psychiatry                 | 2025-09-01 | 3300878.60 |  1736
+ Psychiatry                 | 2025-10-01 | 3693305.44 |  1968
+ Psychiatry                 | 2025-11-01 | 2961151.48 |  1784
+ Psychiatry                 | 2025-12-01 | 3769881.68 |  1864
+ Psychiatry                 | 2026-01-01 | 3762096.12 |  1936
+ Psychiatry                 | 2026-02-01 | 3889922.68 |  1680
+ Psychiatry                 | 2026-03-01 | 3396184.00 |  1912
+ Psychiatry                 | 2026-04-01 | 4078282.64 |  1796
+ Psychiatry                 | 2026-05-01 | 3828407.80 |  1892
+ Psychiatry                 | 2026-06-01 | 3612220.84 |  1916
+ Psychiatry                 | 2026-07-01 | 4544621.56 |  1852
+ Psychiatry                 | 2026-08-01 | 3093220.40 |  1824
+ Pulmonology                | 2024-09-01 | 4085891.64 |  2024
+ Pulmonology                | 2024-10-01 | 3619357.64 |  1876
+ Pulmonology                | 2024-11-01 | 4022259.28 |  1920
+ Pulmonology                | 2024-12-01 | 4566977.92 |  2016
+ Pulmonology                | 2025-01-01 | 3833970.00 |  2004
+ Pulmonology                | 2025-02-01 | 3603771.32 |  1816
+ Pulmonology                | 2025-03-01 | 3487552.96 |  2004
+ Pulmonology                | 2025-04-01 | 3829817.36 |  1912
+ Pulmonology                | 2025-05-01 | 4654478.56 |  2084
+ Pulmonology                | 2025-06-01 | 3637753.72 |  1876
+ Pulmonology                | 2025-07-01 | 3587912.04 |  1924
+ Pulmonology                | 2025-08-01 | 4031628.80 |  1972
+ Pulmonology                | 2025-09-01 | 3807425.52 |  1828
+ Pulmonology                | 2025-10-01 | 4654571.44 |  2176
+ Pulmonology                | 2025-11-01 | 3790787.32 |  1916
+ Pulmonology                | 2025-12-01 | 3928626.72 |  2000
+ Pulmonology                | 2026-01-01 | 3687969.60 |  2040
+ Pulmonology                | 2026-02-01 | 3080967.32 |  1820
+ Pulmonology                | 2026-03-01 | 3858597.44 |  2012
+ Pulmonology                | 2026-04-01 | 3311770.92 |  1812
+ Pulmonology                | 2026-05-01 | 3626323.08 |  2224
+ Pulmonology                | 2026-06-01 | 3717709.20 |  1900
+ Pulmonology                | 2026-07-01 | 4535386.72 |  2056
+ Pulmonology                | 2026-08-01 | 3288841.56 |  1832
+ Unknown                    | 2024-09-01 |   96082.08 |    36
+ Unknown                    | 2024-10-01 |   93847.16 |    32
+ Unknown                    | 2024-11-01 |   87799.56 |    32
+ Unknown                    | 2024-12-01 |  170877.88 |    72
+ Unknown                    | 2025-01-01 |  141839.04 |    76
+ Unknown                    | 2025-02-01 |  130047.88 |    48
+ Unknown                    | 2025-03-01 |   99661.84 |    56
+ Unknown                    | 2025-04-01 |   57632.88 |    40
+ Unknown                    | 2025-05-01 |   88902.96 |    56
+ Unknown                    | 2025-06-01 |   88795.04 |    40
+ Unknown                    | 2025-07-01 |  107440.32 |    56
+ Unknown                    | 2025-08-01 |  141224.96 |    76
+ Unknown                    | 2025-09-01 |  114007.44 |    48
+ Unknown                    | 2025-10-01 |  133550.96 |    76
+ Unknown                    | 2025-11-01 |   84262.12 |    40
+ Unknown                    | 2025-12-01 |   86536.24 |    52
+ Unknown                    | 2026-01-01 |  132526.92 |    60
+ Unknown                    | 2026-02-01 |   94976.36 |    52
+ Unknown                    | 2026-03-01 |   90168.96 |    40
+ Unknown                    | 2026-04-01 |  118806.56 |    64
+ Unknown                    | 2026-05-01 |  114643.80 |    52
+ Unknown                    | 2026-06-01 |   59413.68 |    36
+ Unknown                    | 2026-07-01 |   86827.76 |    52
+ Unknown                    | 2026-08-01 |  114014.76 |    48
+(312 rows)
+

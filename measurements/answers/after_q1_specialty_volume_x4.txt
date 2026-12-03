@@ -1,0 +1,868 @@
+﻿       specialty_name       |   month    | visit_type | encounters | distinct_patients 
+----------------------------+------------+------------+------------+-------------------
+ Cardiology                 | 2024-09-01 | emergency  |        300 |               299
+ Cardiology                 | 2024-09-01 | inpatient  |        344 |               344
+ Cardiology                 | 2024-09-01 | outpatient |        812 |               807
+ Cardiology                 | 2024-10-01 | emergency  |        296 |               291
+ Cardiology                 | 2024-10-01 | inpatient  |        304 |               300
+ Cardiology                 | 2024-10-01 | outpatient |        860 |               848
+ Cardiology                 | 2024-11-01 | emergency  |        324 |               323
+ Cardiology                 | 2024-11-01 | inpatient  |        320 |               320
+ Cardiology                 | 2024-11-01 | outpatient |        860 |               855
+ Cardiology                 | 2024-12-01 | emergency  |        320 |               316
+ Cardiology                 | 2024-12-01 | inpatient  |        316 |               314
+ Cardiology                 | 2024-12-01 | outpatient |       1056 |              1032
+ Cardiology                 | 2025-01-01 | emergency  |        276 |               276
+ Cardiology                 | 2025-01-01 | inpatient  |        388 |               388
+ Cardiology                 | 2025-01-01 | outpatient |        976 |               961
+ Cardiology                 | 2025-02-01 | emergency  |        280 |               279
+ Cardiology                 | 2025-02-01 | inpatient  |        244 |               243
+ Cardiology                 | 2025-02-01 | outpatient |        776 |               758
+ Cardiology                 | 2025-03-01 | emergency  |        344 |               341
+ Cardiology                 | 2025-03-01 | inpatient  |        328 |               326
+ Cardiology                 | 2025-03-01 | outpatient |        896 |               867
+ Cardiology                 | 2025-04-01 | emergency  |        284 |               284
+ Cardiology                 | 2025-04-01 | inpatient  |        368 |               367
+ Cardiology                 | 2025-04-01 | outpatient |        896 |               866
+ Cardiology                 | 2025-05-01 | emergency  |        372 |               372
+ Cardiology                 | 2025-05-01 | inpatient  |        292 |               287
+ Cardiology                 | 2025-05-01 | outpatient |        948 |               936
+ Cardiology                 | 2025-06-01 | emergency  |        328 |               326
+ Cardiology                 | 2025-06-01 | inpatient  |        252 |               252
+ Cardiology                 | 2025-06-01 | outpatient |        908 |               899
+ Cardiology                 | 2025-07-01 | emergency  |        284 |               284
+ Cardiology                 | 2025-07-01 | inpatient  |        248 |               248
+ Cardiology                 | 2025-07-01 | outpatient |        932 |               918
+ Cardiology                 | 2025-08-01 | emergency  |        292 |               292
+ Cardiology                 | 2025-08-01 | inpatient  |        420 |               412
+ Cardiology                 | 2025-08-01 | outpatient |        824 |               797
+ Cardiology                 | 2025-09-01 | emergency  |        324 |               317
+ Cardiology                 | 2025-09-01 | inpatient  |        344 |               343
+ Cardiology                 | 2025-09-01 | outpatient |        828 |               815
+ Cardiology                 | 2025-10-01 | emergency  |        328 |               327
+ Cardiology                 | 2025-10-01 | inpatient  |        236 |               235
+ Cardiology                 | 2025-10-01 | outpatient |        904 |               894
+ Cardiology                 | 2025-11-01 | emergency  |        344 |               339
+ Cardiology                 | 2025-11-01 | inpatient  |        312 |               308
+ Cardiology                 | 2025-11-01 | outpatient |        912 |               901
+ Cardiology                 | 2025-12-01 | emergency  |        332 |               330
+ Cardiology                 | 2025-12-01 | inpatient  |        292 |               292
+ Cardiology                 | 2025-12-01 | outpatient |        944 |               930
+ Cardiology                 | 2026-01-01 | emergency  |        280 |               275
+ Cardiology                 | 2026-01-01 | inpatient  |        348 |               346
+ Cardiology                 | 2026-01-01 | outpatient |        932 |               916
+ Cardiology                 | 2026-02-01 | emergency  |        252 |               247
+ Cardiology                 | 2026-02-01 | inpatient  |        272 |               272
+ Cardiology                 | 2026-02-01 | outpatient |        748 |               732
+ Cardiology                 | 2026-03-01 | emergency  |        308 |               300
+ Cardiology                 | 2026-03-01 | inpatient  |        288 |               282
+ Cardiology                 | 2026-03-01 | outpatient |        916 |               904
+ Cardiology                 | 2026-04-01 | emergency  |        304 |               301
+ Cardiology                 | 2026-04-01 | inpatient  |        352 |               348
+ Cardiology                 | 2026-04-01 | outpatient |        820 |               815
+ Cardiology                 | 2026-05-01 | emergency  |        300 |               294
+ Cardiology                 | 2026-05-01 | inpatient  |        328 |               328
+ Cardiology                 | 2026-05-01 | outpatient |        848 |               836
+ Cardiology                 | 2026-06-01 | emergency  |        336 |               335
+ Cardiology                 | 2026-06-01 | inpatient  |        264 |               263
+ Cardiology                 | 2026-06-01 | outpatient |        840 |               835
+ Cardiology                 | 2026-07-01 | emergency  |        332 |               332
+ Cardiology                 | 2026-07-01 | inpatient  |        352 |               346
+ Cardiology                 | 2026-07-01 | outpatient |        980 |               949
+ Cardiology                 | 2026-08-01 | emergency  |        340 |               334
+ Cardiology                 | 2026-08-01 | inpatient  |        328 |               328
+ Cardiology                 | 2026-08-01 | outpatient |        928 |               910
+ Emergency Medicine         | 2024-09-01 | emergency  |        416 |               414
+ Emergency Medicine         | 2024-09-01 | inpatient  |        360 |               359
+ Emergency Medicine         | 2024-09-01 | outpatient |       1200 |              1161
+ Emergency Medicine         | 2024-10-01 | emergency  |        488 |               477
+ Emergency Medicine         | 2024-10-01 | inpatient  |        376 |               375
+ Emergency Medicine         | 2024-10-01 | outpatient |       1156 |              1136
+ Emergency Medicine         | 2024-11-01 | emergency  |        380 |               379
+ Emergency Medicine         | 2024-11-01 | inpatient  |        408 |               406
+ Emergency Medicine         | 2024-11-01 | outpatient |       1276 |              1242
+ Emergency Medicine         | 2024-12-01 | emergency  |        416 |               415
+ Emergency Medicine         | 2024-12-01 | inpatient  |        400 |               398
+ Emergency Medicine         | 2024-12-01 | outpatient |       1244 |              1221
+ Emergency Medicine         | 2025-01-01 | emergency  |        468 |               465
+ Emergency Medicine         | 2025-01-01 | inpatient  |        408 |               407
+ Emergency Medicine         | 2025-01-01 | outpatient |       1228 |              1198
+ Emergency Medicine         | 2025-02-01 | emergency  |        452 |               439
+ Emergency Medicine         | 2025-02-01 | inpatient  |        324 |               324
+ Emergency Medicine         | 2025-02-01 | outpatient |       1036 |              1017
+ Emergency Medicine         | 2025-03-01 | emergency  |        436 |               436
+ Emergency Medicine         | 2025-03-01 | inpatient  |        356 |               355
+ Emergency Medicine         | 2025-03-01 | outpatient |       1140 |              1113
+ Emergency Medicine         | 2025-04-01 | emergency  |        416 |               411
+ Emergency Medicine         | 2025-04-01 | inpatient  |        404 |               401
+ Emergency Medicine         | 2025-04-01 | outpatient |       1140 |              1116
+ Emergency Medicine         | 2025-05-01 | emergency  |        416 |               413
+ Emergency Medicine         | 2025-05-01 | inpatient  |        388 |               385
+ Emergency Medicine         | 2025-05-01 | outpatient |       1220 |              1189
+ Emergency Medicine         | 2025-06-01 | emergency  |        400 |               398
+ Emergency Medicine         | 2025-06-01 | inpatient  |        488 |               486
+ Emergency Medicine         | 2025-06-01 | outpatient |       1092 |              1077
+ Emergency Medicine         | 2025-07-01 | emergency  |        444 |               440
+ Emergency Medicine         | 2025-07-01 | inpatient  |        440 |               433
+ Emergency Medicine         | 2025-07-01 | outpatient |       1152 |              1126
+ Emergency Medicine         | 2025-08-01 | emergency  |        472 |               468
+ Emergency Medicine         | 2025-08-01 | inpatient  |        404 |               404
+ Emergency Medicine         | 2025-08-01 | outpatient |       1220 |              1185
+ Emergency Medicine         | 2025-09-01 | emergency  |        420 |               419
+ Emergency Medicine         | 2025-09-01 | inpatient  |        356 |               356
+ Emergency Medicine         | 2025-09-01 | outpatient |       1280 |              1247
+ Emergency Medicine         | 2025-10-01 | emergency  |        440 |               431
+ Emergency Medicine         | 2025-10-01 | inpatient  |        452 |               448
+ Emergency Medicine         | 2025-10-01 | outpatient |       1140 |              1113
+ Emergency Medicine         | 2025-11-01 | emergency  |        372 |               372
+ Emergency Medicine         | 2025-11-01 | inpatient  |        372 |               370
+ Emergency Medicine         | 2025-11-01 | outpatient |       1028 |              1014
+ Emergency Medicine         | 2025-12-01 | emergency  |        440 |               435
+ Emergency Medicine         | 2025-12-01 | inpatient  |        436 |               435
+ Emergency Medicine         | 2025-12-01 | outpatient |       1172 |              1160
+ Emergency Medicine         | 2026-01-01 | emergency  |        460 |               453
+ Emergency Medicine         | 2026-01-01 | inpatient  |        392 |               388
+ Emergency Medicine         | 2026-01-01 | outpatient |       1144 |              1097
+ Emergency Medicine         | 2026-02-01 | emergency  |        416 |               416
+ Emergency Medicine         | 2026-02-01 | inpatient  |        364 |               357
+ Emergency Medicine         | 2026-02-01 | outpatient |       1140 |              1115
+ Emergency Medicine         | 2026-03-01 | emergency  |        436 |               435
+ Emergency Medicine         | 2026-03-01 | inpatient  |        400 |               400
+ Emergency Medicine         | 2026-03-01 | outpatient |       1288 |              1257
+ Emergency Medicine         | 2026-04-01 | emergency  |        404 |               403
+ Emergency Medicine         | 2026-04-01 | inpatient  |        412 |               407
+ Emergency Medicine         | 2026-04-01 | outpatient |       1168 |              1143
+ Emergency Medicine         | 2026-05-01 | emergency  |        416 |               414
+ Emergency Medicine         | 2026-05-01 | inpatient  |        480 |               471
+ Emergency Medicine         | 2026-05-01 | outpatient |       1300 |              1279
+ Emergency Medicine         | 2026-06-01 | emergency  |        440 |               431
+ Emergency Medicine         | 2026-06-01 | inpatient  |        444 |               443
+ Emergency Medicine         | 2026-06-01 | outpatient |       1068 |              1058
+ Emergency Medicine         | 2026-07-01 | emergency  |        388 |               387
+ Emergency Medicine         | 2026-07-01 | inpatient  |        396 |               392
+ Emergency Medicine         | 2026-07-01 | outpatient |       1256 |              1234
+ Emergency Medicine         | 2026-08-01 | emergency  |        472 |               464
+ Emergency Medicine         | 2026-08-01 | inpatient  |        412 |               408
+ Emergency Medicine         | 2026-08-01 | outpatient |       1200 |              1172
+ General Medicine           | 2024-09-01 | emergency  |        500 |               500
+ General Medicine           | 2024-09-01 | inpatient  |        528 |               523
+ General Medicine           | 2024-09-01 | outpatient |       1424 |              1382
+ General Medicine           | 2024-10-01 | emergency  |        532 |               525
+ General Medicine           | 2024-10-01 | inpatient  |        596 |               582
+ General Medicine           | 2024-10-01 | outpatient |       1624 |              1576
+ General Medicine           | 2024-11-01 | emergency  |        544 |               529
+ General Medicine           | 2024-11-01 | inpatient  |        592 |               580
+ General Medicine           | 2024-11-01 | outpatient |       1564 |              1514
+ General Medicine           | 2024-12-01 | emergency  |        592 |               587
+ General Medicine           | 2024-12-01 | inpatient  |        592 |               586
+ General Medicine           | 2024-12-01 | outpatient |       1580 |              1536
+ General Medicine           | 2025-01-01 | emergency  |        452 |               452
+ General Medicine           | 2025-01-01 | inpatient  |        640 |               632
+ General Medicine           | 2025-01-01 | outpatient |       1596 |              1554
+ General Medicine           | 2025-02-01 | emergency  |        564 |               553
+ General Medicine           | 2025-02-01 | inpatient  |        488 |               482
+ General Medicine           | 2025-02-01 | outpatient |       1564 |              1518
+ General Medicine           | 2025-03-01 | emergency  |        664 |               655
+ General Medicine           | 2025-03-01 | inpatient  |        588 |               584
+ General Medicine           | 2025-03-01 | outpatient |       1592 |              1562
+ General Medicine           | 2025-04-01 | emergency  |        552 |               551
+ General Medicine           | 2025-04-01 | inpatient  |        640 |               610
+ General Medicine           | 2025-04-01 | outpatient |       1536 |              1496
+ General Medicine           | 2025-05-01 | emergency  |        504 |               503
+ General Medicine           | 2025-05-01 | inpatient  |        612 |               609
+ General Medicine           | 2025-05-01 | outpatient |       1660 |              1628
+ General Medicine           | 2025-06-01 | emergency  |        608 |               592
+ General Medicine           | 2025-06-01 | inpatient  |        620 |               604
+ General Medicine           | 2025-06-01 | outpatient |       1584 |              1549
+ General Medicine           | 2025-07-01 | emergency  |        532 |               525
+ General Medicine           | 2025-07-01 | inpatient  |        636 |               633
+ General Medicine           | 2025-07-01 | outpatient |       1668 |              1637
+ General Medicine           | 2025-08-01 | emergency  |        556 |               554
+ General Medicine           | 2025-08-01 | inpatient  |        536 |               533
+ General Medicine           | 2025-08-01 | outpatient |       1648 |              1604
+ General Medicine           | 2025-09-01 | emergency  |        516 |               507
+ General Medicine           | 2025-09-01 | inpatient  |        620 |               615
+ General Medicine           | 2025-09-01 | outpatient |       1588 |              1545
+ General Medicine           | 2025-10-01 | emergency  |        640 |               635
+ General Medicine           | 2025-10-01 | inpatient  |        620 |               612
+ General Medicine           | 2025-10-01 | outpatient |       1668 |              1608
+ General Medicine           | 2025-11-01 | emergency  |        544 |               540
+ General Medicine           | 2025-11-01 | inpatient  |        532 |               526
+ General Medicine           | 2025-11-01 | outpatient |       1596 |              1545
+ General Medicine           | 2025-12-01 | emergency  |        516 |               503
+ General Medicine           | 2025-12-01 | inpatient  |        516 |               512
+ General Medicine           | 2025-12-01 | outpatient |       1656 |              1616
+ General Medicine           | 2026-01-01 | emergency  |        568 |               561
+ General Medicine           | 2026-01-01 | inpatient  |        552 |               536
+ General Medicine           | 2026-01-01 | outpatient |       1564 |              1523
+ General Medicine           | 2026-02-01 | emergency  |        476 |               473
+ General Medicine           | 2026-02-01 | inpatient  |        536 |               531
+ General Medicine           | 2026-02-01 | outpatient |       1428 |              1398
+ General Medicine           | 2026-03-01 | emergency  |        500 |               499
+ General Medicine           | 2026-03-01 | inpatient  |        588 |               577
+ General Medicine           | 2026-03-01 | outpatient |       1540 |              1497
+ General Medicine           | 2026-04-01 | emergency  |        536 |               532
+ General Medicine           | 2026-04-01 | inpatient  |        640 |               639
+ General Medicine           | 2026-04-01 | outpatient |       1580 |              1533
+ General Medicine           | 2026-05-01 | emergency  |        616 |               609
+ General Medicine           | 2026-05-01 | inpatient  |        476 |               466
+ General Medicine           | 2026-05-01 | outpatient |       1636 |              1580
+ General Medicine           | 2026-06-01 | emergency  |        512 |               501
+ General Medicine           | 2026-06-01 | inpatient  |        584 |               577
+ General Medicine           | 2026-06-01 | outpatient |       1652 |              1611
+ General Medicine           | 2026-07-01 | emergency  |        564 |               553
+ General Medicine           | 2026-07-01 | inpatient  |        540 |               532
+ General Medicine           | 2026-07-01 | outpatient |       1728 |              1680
+ General Medicine           | 2026-08-01 | emergency  |        520 |               515
+ General Medicine           | 2026-08-01 | inpatient  |        624 |               611
+ General Medicine           | 2026-08-01 | outpatient |       1680 |              1638
+ General Surgery            | 2024-09-01 | emergency  |        244 |               244
+ General Surgery            | 2024-09-01 | inpatient  |        296 |               296
+ General Surgery            | 2024-09-01 | outpatient |        708 |               700
+ General Surgery            | 2024-10-01 | emergency  |        332 |               330
+ General Surgery            | 2024-10-01 | inpatient  |        248 |               240
+ General Surgery            | 2024-10-01 | outpatient |        772 |               759
+ General Surgery            | 2024-11-01 | emergency  |        220 |               220
+ General Surgery            | 2024-11-01 | inpatient  |        264 |               264
+ General Surgery            | 2024-11-01 | outpatient |        776 |               763
+ General Surgery            | 2024-12-01 | emergency  |        272 |               271
+ General Surgery            | 2024-12-01 | inpatient  |        328 |               328
+ General Surgery            | 2024-12-01 | outpatient |        760 |               740
+ General Surgery            | 2025-01-01 | emergency  |        264 |               264
+ General Surgery            | 2025-01-01 | inpatient  |        220 |               220
+ General Surgery            | 2025-01-01 | outpatient |        724 |               716
+ General Surgery            | 2025-02-01 | emergency  |        256 |               255
+ General Surgery            | 2025-02-01 | inpatient  |        204 |               204
+ General Surgery            | 2025-02-01 | outpatient |        592 |               587
+ General Surgery            | 2025-03-01 | emergency  |        252 |               252
+ General Surgery            | 2025-03-01 | inpatient  |        348 |               342
+ General Surgery            | 2025-03-01 | outpatient |        708 |               697
+ General Surgery            | 2025-04-01 | emergency  |        196 |               191
+ General Surgery            | 2025-04-01 | inpatient  |        284 |               282
+ General Surgery            | 2025-04-01 | outpatient |        708 |               700
+ General Surgery            | 2025-05-01 | emergency  |        244 |               243
+ General Surgery            | 2025-05-01 | inpatient  |        220 |               216
+ General Surgery            | 2025-05-01 | outpatient |        736 |               722
+ General Surgery            | 2025-06-01 | emergency  |        204 |               204
+ General Surgery            | 2025-06-01 | inpatient  |        280 |               280
+ General Surgery            | 2025-06-01 | outpatient |        768 |               762
+ General Surgery            | 2025-07-01 | emergency  |        264 |               264
+ General Surgery            | 2025-07-01 | inpatient  |        268 |               268
+ General Surgery            | 2025-07-01 | outpatient |        632 |               625
+ General Surgery            | 2025-08-01 | emergency  |        260 |               257
+ General Surgery            | 2025-08-01 | inpatient  |        288 |               287
+ General Surgery            | 2025-08-01 | outpatient |        668 |               659
+ General Surgery            | 2025-09-01 | emergency  |        236 |               235
+ General Surgery            | 2025-09-01 | inpatient  |        256 |               256
+ General Surgery            | 2025-09-01 | outpatient |        752 |               739
+ General Surgery            | 2025-10-01 | emergency  |        276 |               275
+ General Surgery            | 2025-10-01 | inpatient  |        280 |               279
+ General Surgery            | 2025-10-01 | outpatient |        772 |               761
+ General Surgery            | 2025-11-01 | emergency  |        204 |               204
+ General Surgery            | 2025-11-01 | inpatient  |        276 |               271
+ General Surgery            | 2025-11-01 | outpatient |        796 |               789
+ General Surgery            | 2025-12-01 | emergency  |        296 |               283
+ General Surgery            | 2025-12-01 | inpatient  |        268 |               267
+ General Surgery            | 2025-12-01 | outpatient |        720 |               710
+ General Surgery            | 2026-01-01 | emergency  |        268 |               266
+ General Surgery            | 2026-01-01 | inpatient  |        216 |               216
+ General Surgery            | 2026-01-01 | outpatient |        652 |               644
+ General Surgery            | 2026-02-01 | emergency  |        224 |               224
+ General Surgery            | 2026-02-01 | inpatient  |        244 |               244
+ General Surgery            | 2026-02-01 | outpatient |        716 |               712
+ General Surgery            | 2026-03-01 | emergency  |        236 |               236
+ General Surgery            | 2026-03-01 | inpatient  |        268 |               262
+ General Surgery            | 2026-03-01 | outpatient |        724 |               712
+ General Surgery            | 2026-04-01 | emergency  |        188 |               188
+ General Surgery            | 2026-04-01 | inpatient  |        208 |               208
+ General Surgery            | 2026-04-01 | outpatient |        768 |               754
+ General Surgery            | 2026-05-01 | emergency  |        304 |               297
+ General Surgery            | 2026-05-01 | inpatient  |        308 |               307
+ General Surgery            | 2026-05-01 | outpatient |        748 |               744
+ General Surgery            | 2026-06-01 | emergency  |        196 |               196
+ General Surgery            | 2026-06-01 | inpatient  |        248 |               248
+ General Surgery            | 2026-06-01 | outpatient |        720 |               697
+ General Surgery            | 2026-07-01 | emergency  |        248 |               248
+ General Surgery            | 2026-07-01 | inpatient  |        288 |               287
+ General Surgery            | 2026-07-01 | outpatient |        764 |               742
+ General Surgery            | 2026-08-01 | emergency  |        304 |               303
+ General Surgery            | 2026-08-01 | inpatient  |        324 |               319
+ General Surgery            | 2026-08-01 | outpatient |        772 |               766
+ Nephrology                 | 2024-09-01 | emergency  |        416 |               413
+ Nephrology                 | 2024-09-01 | inpatient  |        356 |               353
+ Nephrology                 | 2024-09-01 | outpatient |       1080 |              1062
+ Nephrology                 | 2024-10-01 | emergency  |        504 |               502
+ Nephrology                 | 2024-10-01 | inpatient  |        452 |               450
+ Nephrology                 | 2024-10-01 | outpatient |       1204 |              1175
+ Nephrology                 | 2024-11-01 | emergency  |        408 |               402
+ Nephrology                 | 2024-11-01 | inpatient  |        384 |               378
+ Nephrology                 | 2024-11-01 | outpatient |       1200 |              1155
+ Nephrology                 | 2024-12-01 | emergency  |        432 |               430
+ Nephrology                 | 2024-12-01 | inpatient  |        396 |               395
+ Nephrology                 | 2024-12-01 | outpatient |       1180 |              1167
+ Nephrology                 | 2025-01-01 | emergency  |        416 |               411
+ Nephrology                 | 2025-01-01 | inpatient  |        464 |               458
+ Nephrology                 | 2025-01-01 | outpatient |       1216 |              1190
+ Nephrology                 | 2025-02-01 | emergency  |        364 |               363
+ Nephrology                 | 2025-02-01 | inpatient  |        392 |               390
+ Nephrology                 | 2025-02-01 | outpatient |       1148 |              1117
+ Nephrology                 | 2025-03-01 | emergency  |        444 |               434
+ Nephrology                 | 2025-03-01 | inpatient  |        412 |               403
+ Nephrology                 | 2025-03-01 | outpatient |       1140 |              1104
+ Nephrology                 | 2025-04-01 | emergency  |        452 |               452
+ Nephrology                 | 2025-04-01 | inpatient  |        380 |               376
+ Nephrology                 | 2025-04-01 | outpatient |       1160 |              1134
+ Nephrology                 | 2025-05-01 | emergency  |        440 |               428
+ Nephrology                 | 2025-05-01 | inpatient  |        408 |               404
+ Nephrology                 | 2025-05-01 | outpatient |       1168 |              1145
+ Nephrology                 | 2025-06-01 | emergency  |        500 |               500
+ Nephrology                 | 2025-06-01 | inpatient  |        384 |               380
+ Nephrology                 | 2025-06-01 | outpatient |       1068 |              1036
+ Nephrology                 | 2025-07-01 | emergency  |        364 |               359
+ Nephrology                 | 2025-07-01 | inpatient  |        408 |               400
+ Nephrology                 | 2025-07-01 | outpatient |       1244 |              1222
+ Nephrology                 | 2025-08-01 | emergency  |        460 |               453
+ Nephrology                 | 2025-08-01 | inpatient  |        428 |               427
+ Nephrology                 | 2025-08-01 | outpatient |       1276 |              1247
+ Nephrology                 | 2025-09-01 | emergency  |        424 |               418
+ Nephrology                 | 2025-09-01 | inpatient  |        392 |               391
+ Nephrology                 | 2025-09-01 | outpatient |       1012 |               996
+ Nephrology                 | 2025-10-01 | emergency  |        448 |               443
+ Nephrology                 | 2025-10-01 | inpatient  |        492 |               488
+ Nephrology                 | 2025-10-01 | outpatient |       1224 |              1210
+ Nephrology                 | 2025-11-01 | emergency  |        424 |               423
+ Nephrology                 | 2025-11-01 | inpatient  |        444 |               437
+ Nephrology                 | 2025-11-01 | outpatient |       1168 |              1143
+ Nephrology                 | 2025-12-01 | emergency  |        404 |               401
+ Nephrology                 | 2025-12-01 | inpatient  |        372 |               371
+ Nephrology                 | 2025-12-01 | outpatient |       1136 |              1106
+ Nephrology                 | 2026-01-01 | emergency  |        500 |               492
+ Nephrology                 | 2026-01-01 | inpatient  |        472 |               468
+ Nephrology                 | 2026-01-01 | outpatient |       1212 |              1183
+ Nephrology                 | 2026-02-01 | emergency  |        420 |               415
+ Nephrology                 | 2026-02-01 | inpatient  |        372 |               364
+ Nephrology                 | 2026-02-01 | outpatient |       1028 |              1017
+ Nephrology                 | 2026-03-01 | emergency  |        420 |               413
+ Nephrology                 | 2026-03-01 | inpatient  |        532 |               525
+ Nephrology                 | 2026-03-01 | outpatient |       1216 |              1171
+ Nephrology                 | 2026-04-01 | emergency  |        360 |               359
+ Nephrology                 | 2026-04-01 | inpatient  |        492 |               488
+ Nephrology                 | 2026-04-01 | outpatient |       1128 |              1106
+ Nephrology                 | 2026-05-01 | emergency  |        428 |               422
+ Nephrology                 | 2026-05-01 | inpatient  |        452 |               440
+ Nephrology                 | 2026-05-01 | outpatient |       1272 |              1243
+ Nephrology                 | 2026-06-01 | emergency  |        352 |               347
+ Nephrology                 | 2026-06-01 | inpatient  |        404 |               403
+ Nephrology                 | 2026-06-01 | outpatient |       1288 |              1249
+ Nephrology                 | 2026-07-01 | emergency  |        452 |               452
+ Nephrology                 | 2026-07-01 | inpatient  |        384 |               382
+ Nephrology                 | 2026-07-01 | outpatient |       1280 |              1254
+ Nephrology                 | 2026-08-01 | emergency  |        372 |               367
+ Nephrology                 | 2026-08-01 | inpatient  |        392 |               387
+ Nephrology                 | 2026-08-01 | outpatient |       1216 |              1199
+ Neurology                  | 2024-09-01 | emergency  |        324 |               319
+ Neurology                  | 2024-09-01 | inpatient  |        216 |               215
+ Neurology                  | 2024-09-01 | outpatient |        816 |               803
+ Neurology                  | 2024-10-01 | emergency  |        312 |               310
+ Neurology                  | 2024-10-01 | inpatient  |        280 |               280
+ Neurology                  | 2024-10-01 | outpatient |        836 |               822
+ Neurology                  | 2024-11-01 | emergency  |        304 |               301
+ Neurology                  | 2024-11-01 | inpatient  |        280 |               279
+ Neurology                  | 2024-11-01 | outpatient |        756 |               746
+ Neurology                  | 2024-12-01 | emergency  |        348 |               343
+ Neurology                  | 2024-12-01 | inpatient  |        340 |               336
+ Neurology                  | 2024-12-01 | outpatient |        924 |               901
+ Neurology                  | 2025-01-01 | emergency  |        316 |               316
+ Neurology                  | 2025-01-01 | inpatient  |        320 |               319
+ Neurology                  | 2025-01-01 | outpatient |        852 |               829
+ Neurology                  | 2025-02-01 | emergency  |        280 |               279
+ Neurology                  | 2025-02-01 | inpatient  |        336 |               334
+ Neurology                  | 2025-02-01 | outpatient |        764 |               754
+ Neurology                  | 2025-03-01 | emergency  |        316 |               316
+ Neurology                  | 2025-03-01 | inpatient  |        300 |               298
+ Neurology                  | 2025-03-01 | outpatient |        924 |               899
+ Neurology                  | 2025-04-01 | emergency  |        288 |               277
+ Neurology                  | 2025-04-01 | inpatient  |        316 |               315
+ Neurology                  | 2025-04-01 | outpatient |        988 |               978
+ Neurology                  | 2025-05-01 | emergency  |        300 |               300
+ Neurology                  | 2025-05-01 | inpatient  |        368 |               364
+ Neurology                  | 2025-05-01 | outpatient |        944 |               929
+ Neurology                  | 2025-06-01 | emergency  |        324 |               324
+ Neurology                  | 2025-06-01 | inpatient  |        316 |               316
+ Neurology                  | 2025-06-01 | outpatient |        884 |               873
+ Neurology                  | 2025-07-01 | emergency  |        308 |               302
+ Neurology                  | 2025-07-01 | inpatient  |        384 |               380
+ Neurology                  | 2025-07-01 | outpatient |        996 |               989
+ Neurology                  | 2025-08-01 | emergency  |        316 |               315
+ Neurology                  | 2025-08-01 | inpatient  |        308 |               299
+ Neurology                  | 2025-08-01 | outpatient |        860 |               851
+ Neurology                  | 2025-09-01 | emergency  |        304 |               304
+ Neurology                  | 2025-09-01 | inpatient  |        268 |               268
+ Neurology                  | 2025-09-01 | outpatient |       1024 |              1006
+ Neurology                  | 2025-10-01 | emergency  |        352 |               349
+ Neurology                  | 2025-10-01 | inpatient  |        312 |               312
+ Neurology                  | 2025-10-01 | outpatient |        808 |               807
+ Neurology                  | 2025-11-01 | emergency  |        288 |               287
+ Neurology                  | 2025-11-01 | inpatient  |        332 |               331
+ Neurology                  | 2025-11-01 | outpatient |        840 |               831
+ Neurology                  | 2025-12-01 | emergency  |        328 |               327
+ Neurology                  | 2025-12-01 | inpatient  |        272 |               272
+ Neurology                  | 2025-12-01 | outpatient |        980 |               965
+ Neurology                  | 2026-01-01 | emergency  |        408 |               406
+ Neurology                  | 2026-01-01 | inpatient  |        324 |               324
+ Neurology                  | 2026-01-01 | outpatient |        948 |               927
+ Neurology                  | 2026-02-01 | emergency  |        296 |               295
+ Neurology                  | 2026-02-01 | inpatient  |        240 |               240
+ Neurology                  | 2026-02-01 | outpatient |        828 |               813
+ Neurology                  | 2026-03-01 | emergency  |        300 |               300
+ Neurology                  | 2026-03-01 | inpatient  |        304 |               304
+ Neurology                  | 2026-03-01 | outpatient |        876 |               857
+ Neurology                  | 2026-04-01 | emergency  |        372 |               368
+ Neurology                  | 2026-04-01 | inpatient  |        320 |               320
+ Neurology                  | 2026-04-01 | outpatient |        820 |               812
+ Neurology                  | 2026-05-01 | emergency  |        336 |               336
+ Neurology                  | 2026-05-01 | inpatient  |        296 |               294
+ Neurology                  | 2026-05-01 | outpatient |        860 |               848
+ Neurology                  | 2026-06-01 | emergency  |        404 |               395
+ Neurology                  | 2026-06-01 | inpatient  |        272 |               266
+ Neurology                  | 2026-06-01 | outpatient |        872 |               869
+ Neurology                  | 2026-07-01 | emergency  |        340 |               326
+ Neurology                  | 2026-07-01 | inpatient  |        340 |               334
+ Neurology                  | 2026-07-01 | outpatient |       1008 |               990
+ Neurology                  | 2026-08-01 | emergency  |        288 |               287
+ Neurology                  | 2026-08-01 | inpatient  |        296 |               295
+ Neurology                  | 2026-08-01 | outpatient |        888 |               881
+ Obstetrics and Gynaecology | 2024-09-01 | emergency  |        300 |               299
+ Obstetrics and Gynaecology | 2024-09-01 | inpatient  |        304 |               303
+ Obstetrics and Gynaecology | 2024-09-01 | outpatient |        908 |               896
+ Obstetrics and Gynaecology | 2024-10-01 | emergency  |        364 |               364
+ Obstetrics and Gynaecology | 2024-10-01 | inpatient  |        296 |               295
+ Obstetrics and Gynaecology | 2024-10-01 | outpatient |        964 |               949
+ Obstetrics and Gynaecology | 2024-11-01 | emergency  |        340 |               337
+ Obstetrics and Gynaecology | 2024-11-01 | inpatient  |        260 |               255
+ Obstetrics and Gynaecology | 2024-11-01 | outpatient |        904 |               887
+ Obstetrics and Gynaecology | 2024-12-01 | emergency  |        336 |               331
+ Obstetrics and Gynaecology | 2024-12-01 | inpatient  |        364 |               362
+ Obstetrics and Gynaecology | 2024-12-01 | outpatient |       1048 |              1034
+ Obstetrics and Gynaecology | 2025-01-01 | emergency  |        244 |               240
+ Obstetrics and Gynaecology | 2025-01-01 | inpatient  |        340 |               330
+ Obstetrics and Gynaecology | 2025-01-01 | outpatient |        940 |               921
+ Obstetrics and Gynaecology | 2025-02-01 | emergency  |        296 |               296
+ Obstetrics and Gynaecology | 2025-02-01 | inpatient  |        288 |               288
+ Obstetrics and Gynaecology | 2025-02-01 | outpatient |       1024 |              1004
+ Obstetrics and Gynaecology | 2025-03-01 | emergency  |        300 |               300
+ Obstetrics and Gynaecology | 2025-03-01 | inpatient  |        288 |               288
+ Obstetrics and Gynaecology | 2025-03-01 | outpatient |        924 |               908
+ Obstetrics and Gynaecology | 2025-04-01 | emergency  |        404 |               393
+ Obstetrics and Gynaecology | 2025-04-01 | inpatient  |        340 |               340
+ Obstetrics and Gynaecology | 2025-04-01 | outpatient |        972 |               957
+ Obstetrics and Gynaecology | 2025-05-01 | emergency  |        300 |               300
+ Obstetrics and Gynaecology | 2025-05-01 | inpatient  |        348 |               344
+ Obstetrics and Gynaecology | 2025-05-01 | outpatient |        932 |               916
+ Obstetrics and Gynaecology | 2025-06-01 | emergency  |        284 |               282
+ Obstetrics and Gynaecology | 2025-06-01 | inpatient  |        352 |               346
+ Obstetrics and Gynaecology | 2025-06-01 | outpatient |        952 |               933
+ Obstetrics and Gynaecology | 2025-07-01 | emergency  |        352 |               348
+ Obstetrics and Gynaecology | 2025-07-01 | inpatient  |        376 |               372
+ Obstetrics and Gynaecology | 2025-07-01 | outpatient |        976 |               956
+ Obstetrics and Gynaecology | 2025-08-01 | emergency  |        408 |               407
+ Obstetrics and Gynaecology | 2025-08-01 | inpatient  |        332 |               331
+ Obstetrics and Gynaecology | 2025-08-01 | outpatient |        968 |               951
+ Obstetrics and Gynaecology | 2025-09-01 | emergency  |        256 |               256
+ Obstetrics and Gynaecology | 2025-09-01 | inpatient  |        348 |               347
+ Obstetrics and Gynaecology | 2025-09-01 | outpatient |        904 |               892
+ Obstetrics and Gynaecology | 2025-10-01 | emergency  |        328 |               327
+ Obstetrics and Gynaecology | 2025-10-01 | inpatient  |        336 |               332
+ Obstetrics and Gynaecology | 2025-10-01 | outpatient |        944 |               928
+ Obstetrics and Gynaecology | 2025-11-01 | emergency  |        388 |               379
+ Obstetrics and Gynaecology | 2025-11-01 | inpatient  |        380 |               371
+ Obstetrics and Gynaecology | 2025-11-01 | outpatient |        992 |               957
+ Obstetrics and Gynaecology | 2025-12-01 | emergency  |        392 |               387
+ Obstetrics and Gynaecology | 2025-12-01 | inpatient  |        336 |               330
+ Obstetrics and Gynaecology | 2025-12-01 | outpatient |        960 |               938
+ Obstetrics and Gynaecology | 2026-01-01 | emergency  |        320 |               320
+ Obstetrics and Gynaecology | 2026-01-01 | inpatient  |        316 |               312
+ Obstetrics and Gynaecology | 2026-01-01 | outpatient |        880 |               873
+ Obstetrics and Gynaecology | 2026-02-01 | emergency  |        304 |               303
+ Obstetrics and Gynaecology | 2026-02-01 | inpatient  |        324 |               321
+ Obstetrics and Gynaecology | 2026-02-01 | outpatient |       1012 |               995
+ Obstetrics and Gynaecology | 2026-03-01 | emergency  |        332 |               323
+ Obstetrics and Gynaecology | 2026-03-01 | inpatient  |        336 |               330
+ Obstetrics and Gynaecology | 2026-03-01 | outpatient |        904 |               880
+ Obstetrics and Gynaecology | 2026-04-01 | emergency  |        348 |               346
+ Obstetrics and Gynaecology | 2026-04-01 | inpatient  |        400 |               391
+ Obstetrics and Gynaecology | 2026-04-01 | outpatient |        884 |               874
+ Obstetrics and Gynaecology | 2026-05-01 | emergency  |        376 |               376
+ Obstetrics and Gynaecology | 2026-05-01 | inpatient  |        368 |               364
+ Obstetrics and Gynaecology | 2026-05-01 | outpatient |        976 |               955
+ Obstetrics and Gynaecology | 2026-06-01 | emergency  |        356 |               355
+ Obstetrics and Gynaecology | 2026-06-01 | inpatient  |        348 |               348
+ Obstetrics and Gynaecology | 2026-06-01 | outpatient |        844 |               823
+ Obstetrics and Gynaecology | 2026-07-01 | emergency  |        364 |               364
+ Obstetrics and Gynaecology | 2026-07-01 | inpatient  |        344 |               343
+ Obstetrics and Gynaecology | 2026-07-01 | outpatient |       1012 |               989
+ Obstetrics and Gynaecology | 2026-08-01 | emergency  |        320 |               317
+ Obstetrics and Gynaecology | 2026-08-01 | inpatient  |        336 |               335
+ Obstetrics and Gynaecology | 2026-08-01 | outpatient |        988 |               965
+ Oncology                   | 2024-09-01 | emergency  |        504 |               496
+ Oncology                   | 2024-09-01 | inpatient  |        608 |               584
+ Oncology                   | 2024-09-01 | outpatient |       1460 |              1422
+ Oncology                   | 2024-10-01 | emergency  |        496 |               494
+ Oncology                   | 2024-10-01 | inpatient  |        620 |               581
+ Oncology                   | 2024-10-01 | outpatient |       1280 |              1249
+ Oncology                   | 2024-11-01 | emergency  |        484 |               473
+ Oncology                   | 2024-11-01 | inpatient  |        644 |               608
+ Oncology                   | 2024-11-01 | outpatient |       1352 |              1306
+ Oncology                   | 2024-12-01 | emergency  |        496 |               492
+ Oncology                   | 2024-12-01 | inpatient  |        712 |               666
+ Oncology                   | 2024-12-01 | outpatient |       1480 |              1444
+ Oncology                   | 2025-01-01 | emergency  |        560 |               547
+ Oncology                   | 2025-01-01 | inpatient  |        692 |               659
+ Oncology                   | 2025-01-01 | outpatient |       1480 |              1444
+ Oncology                   | 2025-02-01 | emergency  |        472 |               466
+ Oncology                   | 2025-02-01 | inpatient  |        584 |               568
+ Oncology                   | 2025-02-01 | outpatient |       1296 |              1267
+ Oncology                   | 2025-03-01 | emergency  |        508 |               506
+ Oncology                   | 2025-03-01 | inpatient  |        728 |               671
+ Oncology                   | 2025-03-01 | outpatient |       1396 |              1373
+ Oncology                   | 2025-04-01 | emergency  |        564 |               560
+ Oncology                   | 2025-04-01 | inpatient  |        660 |               608
+ Oncology                   | 2025-04-01 | outpatient |       1464 |              1418
+ Oncology                   | 2025-05-01 | emergency  |        452 |               447
+ Oncology                   | 2025-05-01 | inpatient  |        696 |               658
+ Oncology                   | 2025-05-01 | outpatient |       1440 |              1397
+ Oncology                   | 2025-06-01 | emergency  |        516 |               513
+ Oncology                   | 2025-06-01 | inpatient  |        608 |               563
+ Oncology                   | 2025-06-01 | outpatient |       1480 |              1435
+ Oncology                   | 2025-07-01 | emergency  |        532 |               517
+ Oncology                   | 2025-07-01 | inpatient  |        764 |               711
+ Oncology                   | 2025-07-01 | outpatient |       1424 |              1364
+ Oncology                   | 2025-08-01 | emergency  |        472 |               463
+ Oncology                   | 2025-08-01 | inpatient  |        668 |               627
+ Oncology                   | 2025-08-01 | outpatient |       1456 |              1416
+ Oncology                   | 2025-09-01 | emergency  |        464 |               458
+ Oncology                   | 2025-09-01 | inpatient  |        716 |               667
+ Oncology                   | 2025-09-01 | outpatient |       1260 |              1227
+ Oncology                   | 2025-10-01 | emergency  |        508 |               508
+ Oncology                   | 2025-10-01 | inpatient  |        684 |               626
+ Oncology                   | 2025-10-01 | outpatient |       1420 |              1371
+ Oncology                   | 2025-11-01 | emergency  |        516 |               513
+ Oncology                   | 2025-11-01 | inpatient  |        628 |               595
+ Oncology                   | 2025-11-01 | outpatient |       1508 |              1472
+ Oncology                   | 2025-12-01 | emergency  |        488 |               481
+ Oncology                   | 2025-12-01 | inpatient  |        656 |               614
+ Oncology                   | 2025-12-01 | outpatient |       1604 |              1568
+ Oncology                   | 2026-01-01 | emergency  |        524 |               521
+ Oncology                   | 2026-01-01 | inpatient  |        784 |               739
+ Oncology                   | 2026-01-01 | outpatient |       1448 |              1408
+ Oncology                   | 2026-02-01 | emergency  |        432 |               430
+ Oncology                   | 2026-02-01 | inpatient  |        564 |               527
+ Oncology                   | 2026-02-01 | outpatient |       1288 |              1261
+ Oncology                   | 2026-03-01 | emergency  |        480 |               479
+ Oncology                   | 2026-03-01 | inpatient  |        672 |               608
+ Oncology                   | 2026-03-01 | outpatient |       1652 |              1593
+ Oncology                   | 2026-04-01 | emergency  |        420 |               416
+ Oncology                   | 2026-04-01 | inpatient  |        672 |               620
+ Oncology                   | 2026-04-01 | outpatient |       1596 |              1558
+ Oncology                   | 2026-05-01 | emergency  |        668 |               661
+ Oncology                   | 2026-05-01 | inpatient  |        660 |               625
+ Oncology                   | 2026-05-01 | outpatient |       1388 |              1350
+ Oncology                   | 2026-06-01 | emergency  |        424 |               422
+ Oncology                   | 2026-06-01 | inpatient  |        636 |               600
+ Oncology                   | 2026-06-01 | outpatient |       1496 |              1461
+ Oncology                   | 2026-07-01 | emergency  |        428 |               426
+ Oncology                   | 2026-07-01 | inpatient  |        556 |               539
+ Oncology                   | 2026-07-01 | outpatient |       1416 |              1379
+ Oncology                   | 2026-08-01 | emergency  |        504 |               492
+ Oncology                   | 2026-08-01 | inpatient  |        600 |               596
+ Oncology                   | 2026-08-01 | outpatient |       1444 |              1410
+ Orthopaedics               | 2024-09-01 | emergency  |        348 |               346
+ Orthopaedics               | 2024-09-01 | inpatient  |        356 |               354
+ Orthopaedics               | 2024-09-01 | outpatient |        908 |               893
+ Orthopaedics               | 2024-10-01 | emergency  |        356 |               347
+ Orthopaedics               | 2024-10-01 | inpatient  |        388 |               388
+ Orthopaedics               | 2024-10-01 | outpatient |       1076 |              1063
+ Orthopaedics               | 2024-11-01 | emergency  |        460 |               460
+ Orthopaedics               | 2024-11-01 | inpatient  |        340 |               339
+ Orthopaedics               | 2024-11-01 | outpatient |        996 |               980
+ Orthopaedics               | 2024-12-01 | emergency  |        328 |               327
+ Orthopaedics               | 2024-12-01 | inpatient  |        372 |               370
+ Orthopaedics               | 2024-12-01 | outpatient |       1020 |              1005
+ Orthopaedics               | 2025-01-01 | emergency  |        388 |               388
+ Orthopaedics               | 2025-01-01 | inpatient  |        436 |               434
+ Orthopaedics               | 2025-01-01 | outpatient |       1168 |              1142
+ Orthopaedics               | 2025-02-01 | emergency  |        372 |               368
+ Orthopaedics               | 2025-02-01 | inpatient  |        348 |               347
+ Orthopaedics               | 2025-02-01 | outpatient |        928 |               916
+ Orthopaedics               | 2025-03-01 | emergency  |        340 |               336
+ Orthopaedics               | 2025-03-01 | inpatient  |        388 |               388
+ Orthopaedics               | 2025-03-01 | outpatient |       1084 |              1069
+ Orthopaedics               | 2025-04-01 | emergency  |        368 |               366
+ Orthopaedics               | 2025-04-01 | inpatient  |        368 |               366
+ Orthopaedics               | 2025-04-01 | outpatient |       1112 |              1091
+ Orthopaedics               | 2025-05-01 | emergency  |        352 |               347
+ Orthopaedics               | 2025-05-01 | inpatient  |        404 |               403
+ Orthopaedics               | 2025-05-01 | outpatient |        964 |               939
+ Orthopaedics               | 2025-06-01 | emergency  |        348 |               344
+ Orthopaedics               | 2025-06-01 | inpatient  |        344 |               344
+ Orthopaedics               | 2025-06-01 | outpatient |       1012 |               998
+ Orthopaedics               | 2025-07-01 | emergency  |        400 |               400
+ Orthopaedics               | 2025-07-01 | inpatient  |        336 |               331
+ Orthopaedics               | 2025-07-01 | outpatient |       1140 |              1131
+ Orthopaedics               | 2025-08-01 | emergency  |        364 |               364
+ Orthopaedics               | 2025-08-01 | inpatient  |        332 |               327
+ Orthopaedics               | 2025-08-01 | outpatient |       1044 |              1025
+ Orthopaedics               | 2025-09-01 | emergency  |        348 |               347
+ Orthopaedics               | 2025-09-01 | inpatient  |        356 |               355
+ Orthopaedics               | 2025-09-01 | outpatient |       1016 |               995
+ Orthopaedics               | 2025-10-01 | emergency  |        336 |               325
+ Orthopaedics               | 2025-10-01 | inpatient  |        344 |               344
+ Orthopaedics               | 2025-10-01 | outpatient |       1084 |              1068
+ Orthopaedics               | 2025-11-01 | emergency  |        340 |               340
+ Orthopaedics               | 2025-11-01 | inpatient  |        368 |               363
+ Orthopaedics               | 2025-11-01 | outpatient |       1116 |              1095
+ Orthopaedics               | 2025-12-01 | emergency  |        364 |               360
+ Orthopaedics               | 2025-12-01 | inpatient  |        364 |               364
+ Orthopaedics               | 2025-12-01 | outpatient |        892 |               884
+ Orthopaedics               | 2026-01-01 | emergency  |        404 |               395
+ Orthopaedics               | 2026-01-01 | inpatient  |        344 |               342
+ Orthopaedics               | 2026-01-01 | outpatient |       1092 |              1082
+ Orthopaedics               | 2026-02-01 | emergency  |        380 |               378
+ Orthopaedics               | 2026-02-01 | inpatient  |        276 |               276
+ Orthopaedics               | 2026-02-01 | outpatient |        932 |               923
+ Orthopaedics               | 2026-03-01 | emergency  |        448 |               446
+ Orthopaedics               | 2026-03-01 | inpatient  |        512 |               502
+ Orthopaedics               | 2026-03-01 | outpatient |       1080 |              1065
+ Orthopaedics               | 2026-04-01 | emergency  |        336 |               335
+ Orthopaedics               | 2026-04-01 | inpatient  |        408 |               407
+ Orthopaedics               | 2026-04-01 | outpatient |       1000 |               981
+ Orthopaedics               | 2026-05-01 | emergency  |        412 |               412
+ Orthopaedics               | 2026-05-01 | inpatient  |        372 |               369
+ Orthopaedics               | 2026-05-01 | outpatient |       1052 |              1029
+ Orthopaedics               | 2026-06-01 | emergency  |        400 |               400
+ Orthopaedics               | 2026-06-01 | inpatient  |        452 |               450
+ Orthopaedics               | 2026-06-01 | outpatient |        940 |               924
+ Orthopaedics               | 2026-07-01 | emergency  |        388 |               388
+ Orthopaedics               | 2026-07-01 | inpatient  |        332 |               332
+ Orthopaedics               | 2026-07-01 | outpatient |        976 |               962
+ Orthopaedics               | 2026-08-01 | emergency  |        436 |               434
+ Orthopaedics               | 2026-08-01 | inpatient  |        368 |               364
+ Orthopaedics               | 2026-08-01 | outpatient |       1016 |              1000
+ Paediatrics                | 2024-09-01 | emergency  |        444 |               443
+ Paediatrics                | 2024-09-01 | inpatient  |        496 |               483
+ Paediatrics                | 2024-09-01 | outpatient |       1204 |              1184
+ Paediatrics                | 2024-10-01 | emergency  |        504 |               502
+ Paediatrics                | 2024-10-01 | inpatient  |        484 |               477
+ Paediatrics                | 2024-10-01 | outpatient |       1320 |              1287
+ Paediatrics                | 2024-11-01 | emergency  |        464 |               462
+ Paediatrics                | 2024-11-01 | inpatient  |        488 |               484
+ Paediatrics                | 2024-11-01 | outpatient |       1208 |              1178
+ Paediatrics                | 2024-12-01 | emergency  |        540 |               537
+ Paediatrics                | 2024-12-01 | inpatient  |        548 |               538
+ Paediatrics                | 2024-12-01 | outpatient |       1296 |              1257
+ Paediatrics                | 2025-01-01 | emergency  |        548 |               539
+ Paediatrics                | 2025-01-01 | inpatient  |        476 |               475
+ Paediatrics                | 2025-01-01 | outpatient |       1344 |              1305
+ Paediatrics                | 2025-02-01 | emergency  |        396 |               394
+ Paediatrics                | 2025-02-01 | inpatient  |        420 |               419
+ Paediatrics                | 2025-02-01 | outpatient |       1200 |              1171
+ Paediatrics                | 2025-03-01 | emergency  |        384 |               379
+ Paediatrics                | 2025-03-01 | inpatient  |        412 |               405
+ Paediatrics                | 2025-03-01 | outpatient |       1348 |              1314
+ Paediatrics                | 2025-04-01 | emergency  |        428 |               427
+ Paediatrics                | 2025-04-01 | inpatient  |        492 |               481
+ Paediatrics                | 2025-04-01 | outpatient |       1248 |              1220
+ Paediatrics                | 2025-05-01 | emergency  |        488 |               486
+ Paediatrics                | 2025-05-01 | inpatient  |        424 |               420
+ Paediatrics                | 2025-05-01 | outpatient |       1360 |              1341
+ Paediatrics                | 2025-06-01 | emergency  |        452 |               451
+ Paediatrics                | 2025-06-01 | inpatient  |        468 |               467
+ Paediatrics                | 2025-06-01 | outpatient |       1160 |              1139
+ Paediatrics                | 2025-07-01 | emergency  |        460 |               454
+ Paediatrics                | 2025-07-01 | inpatient  |        420 |               419
+ Paediatrics                | 2025-07-01 | outpatient |       1248 |              1219
+ Paediatrics                | 2025-08-01 | emergency  |        432 |               423
+ Paediatrics                | 2025-08-01 | inpatient  |        396 |               392
+ Paediatrics                | 2025-08-01 | outpatient |       1268 |              1232
+ Paediatrics                | 2025-09-01 | emergency  |        492 |               489
+ Paediatrics                | 2025-09-01 | inpatient  |        444 |               443
+ Paediatrics                | 2025-09-01 | outpatient |       1224 |              1201
+ Paediatrics                | 2025-10-01 | emergency  |        440 |               436
+ Paediatrics                | 2025-10-01 | inpatient  |        528 |               517
+ Paediatrics                | 2025-10-01 | outpatient |       1420 |              1374
+ Paediatrics                | 2025-11-01 | emergency  |        564 |               558
+ Paediatrics                | 2025-11-01 | inpatient  |        436 |               430
+ Paediatrics                | 2025-11-01 | outpatient |       1220 |              1182
+ Paediatrics                | 2025-12-01 | emergency  |        448 |               447
+ Paediatrics                | 2025-12-01 | inpatient  |        528 |               521
+ Paediatrics                | 2025-12-01 | outpatient |       1520 |              1485
+ Paediatrics                | 2026-01-01 | emergency  |        460 |               460
+ Paediatrics                | 2026-01-01 | inpatient  |        472 |               471
+ Paediatrics                | 2026-01-01 | outpatient |       1324 |              1271
+ Paediatrics                | 2026-02-01 | emergency  |        476 |               469
+ Paediatrics                | 2026-02-01 | inpatient  |        384 |               379
+ Paediatrics                | 2026-02-01 | outpatient |       1172 |              1153
+ Paediatrics                | 2026-03-01 | emergency  |        444 |               434
+ Paediatrics                | 2026-03-01 | inpatient  |        432 |               419
+ Paediatrics                | 2026-03-01 | outpatient |       1284 |              1252
+ Paediatrics                | 2026-04-01 | emergency  |        420 |               420
+ Paediatrics                | 2026-04-01 | inpatient  |        468 |               468
+ Paediatrics                | 2026-04-01 | outpatient |       1340 |              1297
+ Paediatrics                | 2026-05-01 | emergency  |        460 |               456
+ Paediatrics                | 2026-05-01 | inpatient  |        420 |               406
+ Paediatrics                | 2026-05-01 | outpatient |       1436 |              1406
+ Paediatrics                | 2026-06-01 | emergency  |        472 |               468
+ Paediatrics                | 2026-06-01 | inpatient  |        444 |               443
+ Paediatrics                | 2026-06-01 | outpatient |       1260 |              1239
+ Paediatrics                | 2026-07-01 | emergency  |        416 |               408
+ Paediatrics                | 2026-07-01 | inpatient  |        476 |               472
+ Paediatrics                | 2026-07-01 | outpatient |       1416 |              1385
+ Paediatrics                | 2026-08-01 | emergency  |        456 |               449
+ Paediatrics                | 2026-08-01 | inpatient  |        488 |               482
+ Paediatrics                | 2026-08-01 | outpatient |       1252 |              1223
+ Psychiatry                 | 2024-09-01 | emergency  |        400 |               389
+ Psychiatry                 | 2024-09-01 | inpatient  |        364 |               358
+ Psychiatry                 | 2024-09-01 | outpatient |       1116 |              1086
+ Psychiatry                 | 2024-10-01 | emergency  |        400 |               394
+ Psychiatry                 | 2024-10-01 | inpatient  |        412 |               408
+ Psychiatry                 | 2024-10-01 | outpatient |       1264 |              1234
+ Psychiatry                 | 2024-11-01 | emergency  |        372 |               367
+ Psychiatry                 | 2024-11-01 | inpatient  |        328 |               323
+ Psychiatry                 | 2024-11-01 | outpatient |       1004 |               987
+ Psychiatry                 | 2024-12-01 | emergency  |        404 |               396
+ Psychiatry                 | 2024-12-01 | inpatient  |        396 |               392
+ Psychiatry                 | 2024-12-01 | outpatient |       1080 |              1057
+ Psychiatry                 | 2025-01-01 | emergency  |        380 |               375
+ Psychiatry                 | 2025-01-01 | inpatient  |        404 |               399
+ Psychiatry                 | 2025-01-01 | outpatient |       1040 |              1025
+ Psychiatry                 | 2025-02-01 | emergency  |        332 |               327
+ Psychiatry                 | 2025-02-01 | inpatient  |        372 |               371
+ Psychiatry                 | 2025-02-01 | outpatient |       1016 |               991
+ Psychiatry                 | 2025-03-01 | emergency  |        428 |               427
+ Psychiatry                 | 2025-03-01 | inpatient  |        356 |               353
+ Psychiatry                 | 2025-03-01 | outpatient |       1248 |              1225
+ Psychiatry                 | 2025-04-01 | emergency  |        328 |               327
+ Psychiatry                 | 2025-04-01 | inpatient  |        380 |               379
+ Psychiatry                 | 2025-04-01 | outpatient |       1144 |              1123
+ Psychiatry                 | 2025-05-01 | emergency  |        412 |               405
+ Psychiatry                 | 2025-05-01 | inpatient  |        376 |               376
+ Psychiatry                 | 2025-05-01 | outpatient |       1060 |              1035
+ Psychiatry                 | 2025-06-01 | emergency  |        376 |               375
+ Psychiatry                 | 2025-06-01 | inpatient  |        376 |               367
+ Psychiatry                 | 2025-06-01 | outpatient |       1228 |              1214
+ Psychiatry                 | 2025-07-01 | emergency  |        420 |               415
+ Psychiatry                 | 2025-07-01 | inpatient  |        308 |               303
+ Psychiatry                 | 2025-07-01 | outpatient |       1032 |              1023
+ Psychiatry                 | 2025-08-01 | emergency  |        428 |               420
+ Psychiatry                 | 2025-08-01 | inpatient  |        384 |               379
+ Psychiatry                 | 2025-08-01 | outpatient |        972 |               950
+ Psychiatry                 | 2025-09-01 | emergency  |        356 |               355
+ Psychiatry                 | 2025-09-01 | inpatient  |        356 |               353
+ Psychiatry                 | 2025-09-01 | outpatient |       1044 |              1028
+ Psychiatry                 | 2025-10-01 | emergency  |        432 |               430
+ Psychiatry                 | 2025-10-01 | inpatient  |        408 |               404
+ Psychiatry                 | 2025-10-01 | outpatient |       1160 |              1133
+ Psychiatry                 | 2025-11-01 | emergency  |        376 |               376
+ Psychiatry                 | 2025-11-01 | inpatient  |        328 |               324
+ Psychiatry                 | 2025-11-01 | outpatient |       1112 |              1101
+ Psychiatry                 | 2025-12-01 | emergency  |        448 |               445
+ Psychiatry                 | 2025-12-01 | inpatient  |        416 |               411
+ Psychiatry                 | 2025-12-01 | outpatient |       1036 |              1023
+ Psychiatry                 | 2026-01-01 | emergency  |        412 |               406
+ Psychiatry                 | 2026-01-01 | inpatient  |        368 |               367
+ Psychiatry                 | 2026-01-01 | outpatient |       1192 |              1160
+ Psychiatry                 | 2026-02-01 | emergency  |        372 |               372
+ Psychiatry                 | 2026-02-01 | inpatient  |        380 |               372
+ Psychiatry                 | 2026-02-01 | outpatient |        984 |               948
+ Psychiatry                 | 2026-03-01 | emergency  |        352 |               351
+ Psychiatry                 | 2026-03-01 | inpatient  |        368 |               359
+ Psychiatry                 | 2026-03-01 | outpatient |       1220 |              1188
+ Psychiatry                 | 2026-04-01 | emergency  |        396 |               383
+ Psychiatry                 | 2026-04-01 | inpatient  |        380 |               379
+ Psychiatry                 | 2026-04-01 | outpatient |       1052 |              1028
+ Psychiatry                 | 2026-05-01 | emergency  |        404 |               392
+ Psychiatry                 | 2026-05-01 | inpatient  |        428 |               422
+ Psychiatry                 | 2026-05-01 | outpatient |       1112 |              1091
+ Psychiatry                 | 2026-06-01 | emergency  |        424 |               420
+ Psychiatry                 | 2026-06-01 | inpatient  |        384 |               376
+ Psychiatry                 | 2026-06-01 | outpatient |       1136 |              1111
+ Psychiatry                 | 2026-07-01 | emergency  |        380 |               379
+ Psychiatry                 | 2026-07-01 | inpatient  |        472 |               466
+ Psychiatry                 | 2026-07-01 | outpatient |       1044 |              1036
+ Psychiatry                 | 2026-08-01 | emergency  |        448 |               429
+ Psychiatry                 | 2026-08-01 | inpatient  |        296 |               287
+ Psychiatry                 | 2026-08-01 | outpatient |       1136 |              1113
+ Pulmonology                | 2024-09-01 | emergency  |        444 |               443
+ Pulmonology                | 2024-09-01 | inpatient  |        436 |               433
+ Pulmonology                | 2024-09-01 | outpatient |       1152 |              1130
+ Pulmonology                | 2024-10-01 | emergency  |        376 |               372
+ Pulmonology                | 2024-10-01 | inpatient  |        376 |               375
+ Pulmonology                | 2024-10-01 | outpatient |       1184 |              1159
+ Pulmonology                | 2024-11-01 | emergency  |        476 |               470
+ Pulmonology                | 2024-11-01 | inpatient  |        432 |               423
+ Pulmonology                | 2024-11-01 | outpatient |       1084 |              1058
+ Pulmonology                | 2024-12-01 | emergency  |        444 |               441
+ Pulmonology                | 2024-12-01 | inpatient  |        492 |               489
+ Pulmonology                | 2024-12-01 | outpatient |       1128 |              1101
+ Pulmonology                | 2025-01-01 | emergency  |        440 |               432
+ Pulmonology                | 2025-01-01 | inpatient  |        468 |               464
+ Pulmonology                | 2025-01-01 | outpatient |       1148 |              1119
+ Pulmonology                | 2025-02-01 | emergency  |        396 |               396
+ Pulmonology                | 2025-02-01 | inpatient  |        404 |               404
+ Pulmonology                | 2025-02-01 | outpatient |       1064 |              1042
+ Pulmonology                | 2025-03-01 | emergency  |        400 |               397
+ Pulmonology                | 2025-03-01 | inpatient  |        384 |               382
+ Pulmonology                | 2025-03-01 | outpatient |       1244 |              1230
+ Pulmonology                | 2025-04-01 | emergency  |        416 |               415
+ Pulmonology                | 2025-04-01 | inpatient  |        400 |               396
+ Pulmonology                | 2025-04-01 | outpatient |       1140 |              1115
+ Pulmonology                | 2025-05-01 | emergency  |        404 |               399
+ Pulmonology                | 2025-05-01 | inpatient  |        516 |               514
+ Pulmonology                | 2025-05-01 | outpatient |       1220 |              1191
+ Pulmonology                | 2025-06-01 | emergency  |        376 |               364
+ Pulmonology                | 2025-06-01 | inpatient  |        384 |               384
+ Pulmonology                | 2025-06-01 | outpatient |       1148 |              1107
+ Pulmonology                | 2025-07-01 | emergency  |        384 |               380
+ Pulmonology                | 2025-07-01 | inpatient  |        412 |               412
+ Pulmonology                | 2025-07-01 | outpatient |       1180 |              1154
+ Pulmonology                | 2025-08-01 | emergency  |        412 |               408
+ Pulmonology                | 2025-08-01 | inpatient  |        416 |               415
+ Pulmonology                | 2025-08-01 | outpatient |       1192 |              1168
+ Pulmonology                | 2025-09-01 | emergency  |        376 |               375
+ Pulmonology                | 2025-09-01 | inpatient  |        368 |               366
+ Pulmonology                | 2025-09-01 | outpatient |       1120 |              1103
+ Pulmonology                | 2025-10-01 | emergency  |        440 |               440
+ Pulmonology                | 2025-10-01 | inpatient  |        484 |               473
+ Pulmonology                | 2025-10-01 | outpatient |       1288 |              1266
+ Pulmonology                | 2025-11-01 | emergency  |        392 |               391
+ Pulmonology                | 2025-11-01 | inpatient  |        400 |               394
+ Pulmonology                | 2025-11-01 | outpatient |       1172 |              1155
+ Pulmonology                | 2025-12-01 | emergency  |        336 |               331
+ Pulmonology                | 2025-12-01 | inpatient  |        464 |               459
+ Pulmonology                | 2025-12-01 | outpatient |       1244 |              1215
+ Pulmonology                | 2026-01-01 | emergency  |        404 |               395
+ Pulmonology                | 2026-01-01 | inpatient  |        396 |               390
+ Pulmonology                | 2026-01-01 | outpatient |       1292 |              1256
+ Pulmonology                | 2026-02-01 | emergency  |        344 |               343
+ Pulmonology                | 2026-02-01 | inpatient  |        380 |               379
+ Pulmonology                | 2026-02-01 | outpatient |       1140 |              1120
+ Pulmonology                | 2026-03-01 | emergency  |        460 |               453
+ Pulmonology                | 2026-03-01 | inpatient  |        468 |               462
+ Pulmonology                | 2026-03-01 | outpatient |       1132 |              1113
+ Pulmonology                | 2026-04-01 | emergency  |        404 |               401
+ Pulmonology                | 2026-04-01 | inpatient  |        372 |               367
+ Pulmonology                | 2026-04-01 | outpatient |       1068 |              1045
+ Pulmonology                | 2026-05-01 | emergency  |        544 |               535
+ Pulmonology                | 2026-05-01 | inpatient  |        380 |               375
+ Pulmonology                | 2026-05-01 | outpatient |       1360 |              1336
+ Pulmonology                | 2026-06-01 | emergency  |        424 |               419
+ Pulmonology                | 2026-06-01 | inpatient  |        376 |               376
+ Pulmonology                | 2026-06-01 | outpatient |       1128 |              1103
+ Pulmonology                | 2026-07-01 | emergency  |        388 |               384
+ Pulmonology                | 2026-07-01 | inpatient  |        484 |               479
+ Pulmonology                | 2026-07-01 | outpatient |       1224 |              1207
+ Pulmonology                | 2026-08-01 | emergency  |        340 |               339
+ Pulmonology                | 2026-08-01 | inpatient  |        380 |               379
+ Pulmonology                | 2026-08-01 | outpatient |       1156 |              1117
+(864 rows)
+
